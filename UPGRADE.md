@@ -207,6 +207,7 @@ A Jane model has the same name as the old model when the old model came from a n
 | `CoreApi\Model\PhysicalPropertiesHeightV2`, `PhysicalPropertiesLengthV2`, `PhysicalPropertiesWidthV2` and `PhysicalPropertiesWeightV2` | `Jane\CoreApi\Model\CapabilitiesPostCapabilitiesRequestV2PhysicalPropertiesHeight`, `...Length`, `...Width` and `...Weight` |
 | `CoreApi\Model\FixedShipmentRecipient`, and `FixedShipment` of the v12 betas | `Jane\CoreApi\Model\ShipmentDefsShipment` and `ShipmentDefsShipmentRecipient`. Jane reads every region and street that the spec allows, so the overrides are not needed |
 | `IamApi\Model\FixedPrincipal` | `Jane\IamApi\Model\PrincipalShop` or `PrincipalUser`, which `ApiKeyService::getPrincipal()` returns |
+| `Jane\EcommerceApi\Model\CommandEnvelope` of the v12 betas | `Jane\EcommerceApi\Model\Command`, which `CommandReader::read()` returns. The fields are the same |
 
 #### The legacy e-commerce client
 
