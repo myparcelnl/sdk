@@ -27,7 +27,7 @@ class AbstractValidatorTest extends TestCase
     /**
      * @return array
      */
-    public function provideValidatorData(): array
+    public static function provideValidatorData(): array
     {
         return [
             [

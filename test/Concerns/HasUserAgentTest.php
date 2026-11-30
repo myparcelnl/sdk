@@ -9,15 +9,11 @@ use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
 
 class HasUserAgentTest extends TestCase
 {
-    /**
-     * @throws \ReflectionException
-     */
     public function testSetUserAgents(): void
     {
-        /**
-         * @var HasUserAgent $trait
-         */
-        $trait = $this->getObjectForTrait(HasUserAgent::class);
+        $trait = new class {
+            use HasUserAgent;
+        };
 
         $trait->setUserAgents(['PlatformName' => '3.2.1']);
         self::assertStringMatchesFormat('PlatformName/3.2.1 MyParcelNL-SDK/%d.%d.%d%S', $trait->getUserAgentHeader());

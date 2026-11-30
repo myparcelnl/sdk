@@ -361,7 +361,7 @@ final class ShipmentServicesLiveSmokeTest extends TestCase
     /**
      * All 5 hook types that the old webhook web services covered.
      */
-    public function provideWebhookHooks(): array
+    public static function provideWebhookHooks(): array
     {
         return [
             'shipment_status_change'             => [WebhookService::HOOK_SHIPMENT_STATUS_CHANGE],

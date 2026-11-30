@@ -13,7 +13,7 @@ class CollectionTest extends TestCase
      * @return array
      * @throws \Exception
      */
-    public function provideToArrayWithoutNullData(): array
+    public static function provideToArrayWithoutNullData(): array
     {
         return [
             'plain array'        => [

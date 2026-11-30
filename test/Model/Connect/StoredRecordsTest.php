@@ -82,9 +82,9 @@ class StoredRecordsTest extends TestCase
         self::assertSame($expected, $restored->getRefreshTokenExpiresAt());
     }
 
-    public function provideStoredRefreshTokenExpiries(): array
+    public static function provideStoredRefreshTokenExpiries(): array
     {
-        return $this->createProviderDataset([
+        return self::createProviderDataset([
             'an integer'                          => [1790000000, 1790000000],
             'a string from per-column storage'    => ['1790000000', 1790000000],
             'not a number'                        => ['abc', null],
@@ -273,7 +273,7 @@ class StoredRecordsTest extends TestCase
         self::assertSame($record->toArray(), $class::fromArray($decoded)->toArray());
     }
 
-    public function provideRecordClasses(): array
+    public static function provideRecordClasses(): array
     {
         return [
             'installation' => [ConnectInstallation::class, ['envelope', 'a-connection-id'], 3],
@@ -315,9 +315,9 @@ class StoredRecordsTest extends TestCase
         ]));
     }
 
-    public function provideUnusableKeyEnvelopes(): array
+    public static function provideUnusableKeyEnvelopes(): array
     {
-        return $this->createProviderDataset([
+        return self::createProviderDataset([
             'an integer'  => [0],
             'a boolean'   => [true],
             'an array'    => [['envelope']],
@@ -353,9 +353,9 @@ class StoredRecordsTest extends TestCase
         self::assertNull(ConnectToken::fromArray($row));
     }
 
-    public function provideUnusableTokenRows(): array
+    public static function provideUnusableTokenRows(): array
     {
-        return $this->createProviderDataset([
+        return self::createProviderDataset([
             'an empty token'        => [['encryptedAccessToken' => '']],
             'a token that is an array' => [['encryptedAccessToken' => ['envelope']]],
             'a token that is a number' => [['encryptedAccessToken' => 0]],

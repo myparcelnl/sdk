@@ -4,28 +4,11 @@ declare(strict_types=1);
 
 namespace MyParcelNL\Sdk\Test\Model\PhysicalProperties;
 
-use Faker\Factory;
 use MyParcelNL\Sdk\Model\PhysicalProperties;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
 
 class PhysicalPropertiesTest extends TestCase
 {
-    /**
-     * @var \Faker\Factory
-     */
-    protected $faker;
-
-    /**
-     * @param string $name
-     * @param array $data
-     * @param string $dataName
-     */
-    public function __construct($name = null, array $data = [], $dataName = '')
-    {
-        $this->faker = Factory::create('nl_NL');
-        parent::__construct($name, $data, $dataName);
-    }
-
     public function testDefaults()
     {
         $physicalProperties = new PhysicalProperties();

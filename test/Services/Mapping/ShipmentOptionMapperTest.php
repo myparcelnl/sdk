@@ -25,7 +25,7 @@ final class ShipmentOptionMapperTest extends TestCase
     /**
      * @return array<string, array{string, null|string}>
      */
-    public function provideTestV2PropertyFromNameData(): array
+    public static function provideTestV2PropertyFromNameData(): array
     {
         return [
             'legacy name'        => ['signature', 'requiresSignature'],

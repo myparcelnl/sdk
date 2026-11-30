@@ -175,7 +175,7 @@ final class JwksProviderTest extends TestCase
         self::assertNull($this->provider()->findKey(self::KID));
     }
 
-    public function provideKeysThatAreNotEs256OnP256(): array
+    public static function provideKeysThatAreNotEs256OnP256(): array
     {
         return [
             'RSA'          => [['kty' => 'RSA']],
@@ -200,7 +200,7 @@ final class JwksProviderTest extends TestCase
         }
     }
 
-    public function provideFailedFetches(): array
+    public static function provideFailedFetches(): array
     {
         return [
             'network'       => [new GuzzleConnectException('timed out', new Request('GET', '/'))],

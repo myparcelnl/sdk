@@ -21,7 +21,7 @@ final class CommandResponseInterfaceTest extends TestCase
         self::assertSame($status, $exception->getStatusCode());
     }
 
-    public function provideExceptions(): array
+    public static function provideExceptions(): array
     {
         return [
             'unauthorized' => [new UnauthorizedCommandException('x'), 401],

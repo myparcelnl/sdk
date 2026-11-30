@@ -121,7 +121,7 @@ class InterimTypesTest extends TestCase
         ConnectTokenResponse::fromExchange(new ConnectTokenPost200Response($body));
     }
 
-    public function provideIncompleteExchangeBodies(): array
+    public static function provideIncompleteExchangeBodies(): array
     {
         $complete = [
             'access_token'       => 'a.b.c',
@@ -141,7 +141,7 @@ class InterimTypesTest extends TestCase
             $sets["without $missing"] = [$body];
         }
 
-        return $this->createProviderDataset($sets);
+        return self::createProviderDataset($sets);
     }
 
     public function testTokenResponseRejectsAnEmptyAccessToken(): void
@@ -197,9 +197,9 @@ class InterimTypesTest extends TestCase
         ConnectTokenResponse::fromRefresh(self::refreshBody(['refresh_expires_in' => $refreshExpiresIn]));
     }
 
-    public function provideUnusableExpiries(): array
+    public static function provideUnusableExpiries(): array
     {
-        return $this->createProviderDataset([
+        return self::createProviderDataset([
             'zero'         => [0],
             'negative'     => [-1],
             'zero string'  => ['0'],
@@ -220,9 +220,9 @@ class InterimTypesTest extends TestCase
         ConnectTokenResponse::fromRefresh(self::refreshBody(['token_type' => $tokenType]));
     }
 
-    public function provideWrongTokenTypes(): array
+    public static function provideWrongTokenTypes(): array
     {
-        return $this->createProviderDataset([
+        return self::createProviderDataset([
             'another scheme' => ['Bearer'],
             'lowercase'      => ['dpop'],
             'uppercase'      => ['DPOP'],

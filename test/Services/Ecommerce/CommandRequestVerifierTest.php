@@ -179,7 +179,7 @@ final class CommandRequestVerifierTest extends ConnectServiceTestCase
         self::assertTrue(true);
     }
 
-    public function provideTimes(): array
+    public static function provideTimes(): array
     {
         // Offsets leave a margin of a few seconds for the test's own run time.
         return [
@@ -205,7 +205,7 @@ final class CommandRequestVerifierTest extends ConnectServiceTestCase
         $this->verifier()->verify('POST', $headers, self::BODY);
     }
 
-    public function provideBrokenHeaders(): array
+    public static function provideBrokenHeaders(): array
     {
         $params = ';created=1791806400;expires=1791806460;keyid="k";alg="ecdsa-p256-sha256"';
         $list   = '("@method" "@target-uri" "content-type" "content-digest")';
@@ -256,7 +256,7 @@ final class CommandRequestVerifierTest extends ConnectServiceTestCase
         }
     }
 
-    public function provideRequestsThatFailBeforeTheKeyLookup(): array
+    public static function provideRequestsThatFailBeforeTheKeyLookup(): array
     {
         // The last one does reach the lookup, which proves the fetch happens there and not earlier.
         return [

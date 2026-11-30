@@ -38,7 +38,7 @@ class CarrierFactoryTest extends TestCase
     /**
      * @return \Generator<string, array{class-string<AbstractCarrier>}>
      */
-    public function provideConfiguredCarriers(): \Generator
+    public static function provideConfiguredCarriers(): \Generator
     {
         foreach (CarrierFactory::CARRIER_CLASSES as $carrierClass) {
             /** @var class-string<AbstractCarrier> $carrierClass */

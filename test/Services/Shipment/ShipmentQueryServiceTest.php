@@ -381,7 +381,7 @@ final class ShipmentQueryServiceTest extends TestCase
      *
      * @return array<string, array{string}>
      */
-    public function provideRegions(): array
+    public static function provideRegions(): array
     {
         return ['EU' => ['EU'], 'NL' => ['NL'], 'BE' => ['BE'], 'Wereld' => ['Wereld']];
     }

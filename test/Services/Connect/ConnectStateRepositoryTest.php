@@ -95,9 +95,9 @@ class ConnectStateRepositoryTest extends TestCase
         self::assertGreaterThan($afterWrite, $this->reads(), "$writer did not forget");
     }
 
-    public function provideWriters(): array
+    public static function provideWriters(): array
     {
-        return $this->createProviderDataset([
+        return self::createProviderDataset([
             'saveInstallation' => ['saveInstallation'],
             'saveToken'        => ['saveToken'],
             'saveStartNonce'   => ['saveStartNonce'],

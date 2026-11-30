@@ -108,9 +108,9 @@ class ConnectConfigTest extends TestCase
         new ConnectConfig($platform, self::KEY);
     }
 
-    public function provideBadPlatforms(): array
+    public static function provideBadPlatforms(): array
     {
-        return $this->createProviderDataset([
+        return self::createProviderDataset([
             'empty'         => [''],
             'the host label rather than the platform' => ['woo'],
             'lowercase'     => ['shopify'],

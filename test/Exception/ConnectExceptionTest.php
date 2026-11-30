@@ -75,9 +75,9 @@ class ConnectExceptionTest extends TestCase
         self::assertNotSame('', ConnectException::$case()->getMessage(), "$case has no message");
     }
 
-    public function provideCasesWithoutArguments(): array
+    public static function provideCasesWithoutArguments(): array
     {
-        return $this->createProviderDataset([
+        return self::createProviderDataset([
             ['accessDenied'],
             ['sessionExpired'],
             ['invalidSalesChannel'],

@@ -34,7 +34,7 @@ final class JwksCacheTest extends TestCase
         self::assertNull(JwksCache::fromArray($row));
     }
 
-    public function provideUnusableRows(): array
+    public static function provideUnusableRows(): array
     {
         return [
             'nothing'        => [null],

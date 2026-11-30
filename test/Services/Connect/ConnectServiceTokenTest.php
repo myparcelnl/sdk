@@ -429,7 +429,7 @@ class ConnectServiceTokenTest extends ConnectServiceTestCase
         }
     }
 
-    public function provideExchangeFailures(): array
+    public static function provideExchangeFailures(): array
     {
         return [
             'a spent code'         => ['invalid_grant', ConnectException::sessionExpired()->getMessage()],

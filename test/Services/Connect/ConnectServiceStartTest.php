@@ -126,9 +126,9 @@ class ConnectServiceStartTest extends ConnectServiceTestCase
         $this->service()->start('My Shop', 'https://shop.example.test', null, $commandEndpoint);
     }
 
-    public function provideUnusableCommandEndpoints(): array
+    public static function provideUnusableCommandEndpoints(): array
     {
-        return $this->createProviderDataset([
+        return self::createProviderDataset([
             'not https'  => ['http://shop.example.test/commands'],
             'a fragment' => ['https://shop.example.test/commands#x'],
             'empty'      => [''],
@@ -325,9 +325,9 @@ class ConnectServiceStartTest extends ConnectServiceTestCase
         $this->service()->start('My Shop', $shopUrl);
     }
 
-    public function provideUnusableShopUrls(): array
+    public static function provideUnusableShopUrls(): array
     {
-        return $this->createProviderDataset([
+        return self::createProviderDataset([
             'not https'      => ['http://shop.example.test'],
             'a query'        => ['https://shop.example.test?a=1'],
             'a fragment'     => ['https://shop.example.test#x'],
@@ -347,10 +347,10 @@ class ConnectServiceStartTest extends ConnectServiceTestCase
         $this->service()->start($shopName, 'https://shop.example.test');
     }
 
-    public function provideUnusableShopNames(): array
+    public static function provideUnusableShopNames(): array
     {
         // Everything else is trimmed to fit. A name the caller never supplied cannot be.
-        return $this->createProviderDataset([
+        return self::createProviderDataset([
             'empty'                    => [''],
             'nothing but a newline'    => ["\n"],
         ]);
@@ -543,7 +543,7 @@ class ConnectServiceStartTest extends ConnectServiceTestCase
         }
     }
 
-    public function provideCallbackErrors(): array
+    public static function provideCallbackErrors(): array
     {
         return [
             'access denied'         => ['access_denied', 'access_denied'],
@@ -577,9 +577,9 @@ class ConnectServiceStartTest extends ConnectServiceTestCase
         }
     }
 
-    public function provideUnusableChallenges(): array
+    public static function provideUnusableChallenges(): array
     {
-        return $this->createProviderDataset([
+        return self::createProviderDataset([
             'a query'      => ['POST', self::HTU . '?a=1'],
             'a fragment'   => ['POST', self::HTU . '#x'],
             'not a url'    => ['POST', 'not-a-url'],

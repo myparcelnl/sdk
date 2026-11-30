@@ -56,9 +56,9 @@ final class CommandReaderTest extends TestCase
         (new CommandReader())->read($body);
     }
 
-    public function provideInvalidBodies(): array
+    public static function provideInvalidBodies(): array
     {
-        return $this->createProviderDataset([
+        return self::createProviderDataset([
             'not json'                 => ['not json'],
             'a json string'            => ['"ORDER_SHIPMENTS"'],
             'a json list'              => ['[1, 2]'],
