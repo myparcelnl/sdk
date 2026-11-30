@@ -232,7 +232,7 @@ class StoredRecordsTest extends TestCase
         self::assertSame($version, $record->toArray()['version'], "$class must write version $version");
     }
 
-    #[DataProvider('provideRecords')]
+    #[DataProvider('provideRecordClassesWithoutVersion')]
     public function testEveryRecordReadsAsAbsentOnAnUnknownVersion(string $class, array $arguments): void
     {
         // A state written by a newer SDK must read as "not there" rather than be misread. The
@@ -245,7 +245,7 @@ class StoredRecordsTest extends TestCase
         self::assertNull($class::fromArray($array));
     }
 
-    #[DataProvider('provideRecords')]
+    #[DataProvider('provideRecordClassesWithoutVersion')]
     public function testEveryRecordReadsAsAbsentWithoutAVersion(string $class, array $arguments): void
     {
         $record = new $class(...$arguments);
@@ -256,7 +256,7 @@ class StoredRecordsTest extends TestCase
         self::assertNull($class::fromArray($array));
     }
 
-    #[DataProvider('provideRecords')]
+    #[DataProvider('provideRecordClassesWithoutVersion')]
     public function testEveryRecordSurvivesJsonEncoding(string $class, array $arguments): void
     {
         // A consumer stores the array as JSON, so it has to come back through that unchanged.
@@ -278,7 +278,7 @@ class StoredRecordsTest extends TestCase
     /**
      * The records of `provideRecordClasses()`, without the version that they write.
      */
-    public static function provideRecords(): array
+    public static function provideRecordClassesWithoutVersion(): array
     {
         return array_map(
             static fn (array $dataset): array => array_slice($dataset, 0, 2),

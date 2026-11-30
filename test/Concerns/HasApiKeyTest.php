@@ -13,6 +13,7 @@ class HasApiKeyTest extends TestCase
     public function testEnsureHasApiKeyThrowsWithoutApiKey(): void
     {
         $this->expectException(Exception::class);
+        $this->expectExceptionMessage('API key is missing');
 
         $this->createApiKeyHolder()->ensureHasApiKey();
     }

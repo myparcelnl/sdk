@@ -9,12 +9,7 @@
          failOnNotice="true"
          failOnWarning="true"
          failOnPhpunitDeprecation="true"
-         failOnPhpunitNotice="true"
-         displayDetailsOnTestsThatTriggerDeprecations="true"
-         displayDetailsOnTestsThatTriggerNotices="true"
-         displayDetailsOnTestsThatTriggerWarnings="true"
-         displayDetailsOnPhpunitDeprecations="true"
-         displayDetailsOnPhpunitNotices="true">
+         failOnPhpunitNotice="true">
   <testsuites>
     <testsuite name="Unit">
       <directory>test</directory>

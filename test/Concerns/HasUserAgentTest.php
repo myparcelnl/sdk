@@ -11,24 +11,24 @@ class HasUserAgentTest extends TestCase
 {
     public function testSetUserAgents(): void
     {
-        $trait = new class {
+        $holder = new class {
             use HasUserAgent;
         };
 
-        $trait->setUserAgents(['PlatformName' => '3.2.1']);
-        self::assertStringMatchesFormat('PlatformName/3.2.1 MyParcelNL-SDK/%d.%d.%d%S', $trait->getUserAgentHeader());
+        $holder->setUserAgents(['PlatformName' => '3.2.1']);
+        self::assertStringMatchesFormat('PlatformName/3.2.1 MyParcelNL-SDK/%d.%d.%d%S', $holder->getUserAgentHeader());
 
-        $trait->setUserAgent('OtherPlatformName', '4.5.6');
+        $holder->setUserAgent('OtherPlatformName', '4.5.6');
         self::assertStringMatchesFormat(
             'PlatformName/3.2.1 OtherPlatformName/4.5.6 MyParcelNL-SDK/%d.%d.%d%S',
-            $trait->getUserAgentHeader()
+            $holder->getUserAgentHeader()
         );
 
-        $trait->resetUserAgent();
-        $trait->setUserAgent('OtherPlatformName', '4.5.6');
+        $holder->resetUserAgent();
+        $holder->setUserAgent('OtherPlatformName', '4.5.6');
         self::assertStringMatchesFormat(
             'OtherPlatformName/4.5.6 MyParcelNL-SDK/%d.%d.%d%S',
-            $trait->getUserAgentHeader()
+            $holder->getUserAgentHeader()
         );
     }
 }
