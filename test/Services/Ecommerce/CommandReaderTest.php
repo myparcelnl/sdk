@@ -10,6 +10,7 @@ use MyParcelNL\Sdk\Exception\InvalidCommandException;
 use MyParcelNL\Sdk\Exception\UnknownCommandException;
 use MyParcelNL\Sdk\Services\Ecommerce\CommandReader;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 final class CommandReaderTest extends TestCase
 {
@@ -46,9 +47,7 @@ final class CommandReaderTest extends TestCase
         }
     }
 
-    /**
-     * @dataProvider provideInvalidBodies
-     */
+    #[DataProvider('provideInvalidBodies')]
     public function testABodyThatIsNotACommandThrows(string $body): void
     {
         $this->expectException(InvalidCommandException::class);

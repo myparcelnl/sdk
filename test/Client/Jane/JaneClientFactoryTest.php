@@ -10,6 +10,7 @@ use MyParcelNL\Sdk\Client\Jane\JaneClientFactory;
 use MyParcelNL\Sdk\Test\Bootstrap\BuildsShipmentsResponse;
 use MyParcelNL\Sdk\Test\Bootstrap\MocksHttpClient;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionMethod;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
@@ -108,11 +109,10 @@ final class JaneClientFactoryTest extends TestCase
      * The factory gives each client the host of its constant, so the constant must be the server URL
      * that the spec gives and that the generated `Client::create()` uses.
      *
-     * @dataProvider provideGeneratedClients
-     *
      * @param class-string $clientClass
      * @param string       $host        The host constant of the factory for this client
      */
+    #[DataProvider('provideGeneratedClients')]
     public function testTheHostConstantIsTheServerUrlOfTheGeneratedClient(string $clientClass, string $host): void
     {
         $create = new ReflectionMethod($clientClass, 'create');

@@ -7,6 +7,7 @@ namespace MyParcelNL\Sdk\Test\Exception;
 use Exception;
 use MyParcelNL\Sdk\Exception\ConnectException;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class ConnectExceptionTest extends TestCase
 {
@@ -67,9 +68,7 @@ class ConnectExceptionTest extends TestCase
         self::assertNull($exception->getResponseBody());
     }
 
-    /**
-     * @dataProvider provideCasesWithoutArguments
-     */
+    #[DataProvider('provideCasesWithoutArguments')]
     public function testEveryCaseHasAMessage(string $case): void
     {
         self::assertNotSame('', ConnectException::$case()->getMessage(), "$case has no message");

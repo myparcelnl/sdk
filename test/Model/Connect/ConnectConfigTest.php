@@ -10,6 +10,7 @@ use MyParcelNL\Sdk\Model\Connect\ConnectConfig;
 use MyParcelNL\Sdk\Model\Connect\ConnectPlatform;
 use MyParcelNL\Sdk\Model\Connect\ConnectScope;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class ConnectConfigTest extends TestCase
 {
@@ -98,9 +99,7 @@ class ConnectConfigTest extends TestCase
         self::assertSame(['integration'], $changed->getScopes());
     }
 
-    /**
-     * @dataProvider provideBadPlatforms
-     */
+    #[DataProvider('provideBadPlatforms')]
     public function testRejectsAValueThatIsNotAPlatform(string $platform): void
     {
         $this->expectException(ConnectException::class);

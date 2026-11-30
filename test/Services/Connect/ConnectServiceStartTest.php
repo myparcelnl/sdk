@@ -11,6 +11,7 @@ use MyParcelNL\Sdk\Model\Connect\ConnectPlatform;
 use MyParcelNL\Sdk\Model\Connect\ConnectState;
 use MyParcelNL\Sdk\Services\Connect\ConnectService;
 use MyParcelNL\Sdk\Support\Str;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * start() and handleCallback(): everything that happens while the merchant is in a browser.
@@ -116,9 +117,7 @@ class ConnectServiceStartTest extends ConnectServiceTestCase
         self::assertArrayNotHasKey('commandEndpoint', $this->configPayload($query));
     }
 
-    /**
-     * @dataProvider provideUnusableCommandEndpoints
-     */
+    #[DataProvider('provideUnusableCommandEndpoints')]
     public function testStartRefusesSomethingThatIsNotAUsableCommandEndpoint(string $commandEndpoint): void
     {
         $this->expectException(ConnectException::class);
@@ -315,9 +314,7 @@ class ConnectServiceStartTest extends ConnectServiceTestCase
         self::assertExpiresIn(3600, $this->storage->row('nonces')['startNonceExpiresAt']);
     }
 
-    /**
-     * @dataProvider provideUnusableShopUrls
-     */
+    #[DataProvider('provideUnusableShopUrls')]
     public function testStartRefusesSomethingThatIsNotAUsableShopUrl(string $shopUrl): void
     {
         $this->expectException(ConnectException::class);
@@ -337,9 +334,7 @@ class ConnectServiceStartTest extends ConnectServiceTestCase
         ]);
     }
 
-    /**
-     * @dataProvider provideUnusableShopNames
-     */
+    #[DataProvider('provideUnusableShopNames')]
     public function testStartRefusesSomethingThatIsNotAUsableShopName(string $shopName): void
     {
         $this->expectException(ConnectException::class);
@@ -526,9 +521,7 @@ class ConnectServiceStartTest extends ConnectServiceTestCase
         ]));
     }
 
-    /**
-     * @dataProvider provideCallbackErrors
-     */
+    #[DataProvider('provideCallbackErrors')]
     public function testACallbackErrorBecomesItsOwnCase(string $error, string $expectedCode): void
     {
         $service = $this->service();
@@ -554,9 +547,7 @@ class ConnectServiceStartTest extends ConnectServiceTestCase
         ];
     }
 
-    /**
-     * @dataProvider provideUnusableChallenges
-     */
+    #[DataProvider('provideUnusableChallenges')]
     public function testACallbackWithAnUnusableChallengeIsRefusedRatherThanStored(string $htm, string $htu): void
     {
         // htu with a query cannot be signed, and storing it would make every later refresh fail with

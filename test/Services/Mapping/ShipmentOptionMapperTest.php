@@ -6,17 +6,17 @@ namespace MyParcelNL\Sdk\Test\Services\Mapping;
 
 use MyParcelNL\Sdk\Services\Mapping\ShipmentOptionMapper;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 final class ShipmentOptionMapperTest extends TestCase
 {
     /**
-     * @dataProvider provideTestV2PropertyFromNameData
-     *
      * @param  string      $name
      * @param  null|string $expected
      *
      * @return void
      */
+    #[DataProvider('provideTestV2PropertyFromNameData')]
     public function testV2PropertyFromName(string $name, ?string $expected): void
     {
         $this->assertSame($expected, (new ShipmentOptionMapper())->v2PropertyFromName($name));

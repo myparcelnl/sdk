@@ -10,6 +10,7 @@ use MyParcelNL\Sdk\Client\Jane\JaneClientFactory;
 use MyParcelNL\Sdk\Services\Shipment\ShipmentPrintService;
 use MyParcelNL\Sdk\Test\Bootstrap\BuildsShipmentItem;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 
@@ -71,9 +72,7 @@ final class ShipmentPrintServiceTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider provideResponsesWithoutShipments
-     */
+    #[DataProvider('provideResponsesWithoutShipments')]
     public function testPrintThrowsForAResponseWithoutShipments(string $body): void
     {
         $service = $this->createService($body);
@@ -97,9 +96,7 @@ final class ShipmentPrintServiceTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider provideErrorResponses
-     */
+    #[DataProvider('provideErrorResponses')]
     public function testAnErrorResponseThrowsTheGeneratedException(string $body, string $contentType): void
     {
         $service = $this->createService($body, 404, $contentType);

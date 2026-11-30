@@ -12,6 +12,7 @@ use MyParcelNL\Sdk\Exception\UnauthorizedCommandException;
 use MyParcelNL\Sdk\Services\Ecommerce\CommandRequestVerifier;
 use MyParcelNL\Sdk\Test\Bootstrap\InMemoryJwksStorage;
 use MyParcelNL\Sdk\Test\Services\Connect\ConnectServiceTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Signs requests the way MyParcel does, with a key the test serves as MyParcel's JWKS, and checks
@@ -163,9 +164,7 @@ final class CommandRequestVerifierTest extends ConnectServiceTestCase
         $this->verifier()->verify('POST', $this->sign(['body' => $body]), $body);
     }
 
-    /**
-     * @dataProvider provideTimes
-     */
+    #[DataProvider('provideTimes')]
     public function testTheTimeWindowHasNoTolerance(int $createdOffset, int $lifetime, ?string $failure): void
     {
         $headers = $this->sign(['created' => time() + $createdOffset, 'lifetime' => $lifetime]);
@@ -193,9 +192,7 @@ final class CommandRequestVerifierTest extends ConnectServiceTestCase
         ];
     }
 
-    /**
-     * @dataProvider provideBrokenHeaders
-     */
+    #[DataProvider('provideBrokenHeaders')]
     public function testBrokenSignatureHeadersAreUnauthorized(array $changes, string $failure): void
     {
         $headers = array_merge($this->sign(), $changes);
@@ -238,9 +235,7 @@ final class CommandRequestVerifierTest extends ConnectServiceTestCase
         ];
     }
 
-    /**
-     * @dataProvider provideRequestsThatFailBeforeTheKeyLookup
-     */
+    #[DataProvider('provideRequestsThatFailBeforeTheKeyLookup')]
     public function testACheckThatFailsBeforeTheKeyLookupCostsNoFetch(array $signOverrides, array $changes, string $failure): void
     {
         // Nothing stored, so a key lookup would fetch. None of these may get that far.

@@ -1,13 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.3/phpunit.xsd" colors="true" cacheResult="true" convertDeprecationsToExceptions="true" executionOrder="depends,defects">
-  <coverage>
-    <include>
-      <directory suffix=".php">./src</directory>
-    </include>
-    <exclude>
-      <directory suffix=".php">./src/Client/Generated</directory>
-    </exclude>
-  </coverage>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/12.5/phpunit.xsd" colors="true" cacheResult="true" executionOrder="depends,defects" cacheDirectory=".phpunit.cache" failOnDeprecation="true" failOnNotice="true" failOnWarning="true">
   <testsuites>
     <testsuite name="Unit">
       <directory>test</directory>
@@ -22,4 +14,12 @@
   <php>
     <env name="TEST" value="true"/>
   </php>
+  <source>
+    <include>
+      <directory suffix=".php">./src</directory>
+    </include>
+    <exclude>
+      <directory suffix=".php">./src/Client/Generated</directory>
+    </exclude>
+  </source>
 </phpunit>

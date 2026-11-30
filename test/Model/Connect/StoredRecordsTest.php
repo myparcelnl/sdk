@@ -9,6 +9,7 @@ use MyParcelNL\Sdk\Model\Connect\ConnectInstallation;
 use MyParcelNL\Sdk\Model\Connect\ConnectNonces;
 use MyParcelNL\Sdk\Model\Connect\ConnectToken;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class StoredRecordsTest extends TestCase
 {
@@ -68,9 +69,9 @@ class StoredRecordsTest extends TestCase
     }
 
     /**
-     * @dataProvider provideStoredRefreshTokenExpiries
      * @param mixed $stored
      */
+    #[DataProvider('provideStoredRefreshTokenExpiries')]
     public function testInstallationReadsTheStoredRefreshTokenExpiry($stored, ?int $expected): void
     {
         $restored = ConnectInstallation::fromArray([
@@ -223,9 +224,7 @@ class StoredRecordsTest extends TestCase
         self::assertSame('new', $nonces->getDpopNonce());
     }
 
-    /**
-     * @dataProvider provideRecordClasses
-     */
+    #[DataProvider('provideRecordClasses')]
     public function testEveryRecordWritesItsCurrentVersion(string $class, array $arguments, int $version): void
     {
         $record = new $class(...$arguments);
@@ -233,9 +232,7 @@ class StoredRecordsTest extends TestCase
         self::assertSame($version, $record->toArray()['version'], "$class must write version $version");
     }
 
-    /**
-     * @dataProvider provideRecordClasses
-     */
+    #[DataProvider('provideRecords')]
     public function testEveryRecordReadsAsAbsentOnAnUnknownVersion(string $class, array $arguments): void
     {
         // A state written by a newer SDK must read as "not there" rather than be misread. The
@@ -248,9 +245,7 @@ class StoredRecordsTest extends TestCase
         self::assertNull($class::fromArray($array));
     }
 
-    /**
-     * @dataProvider provideRecordClasses
-     */
+    #[DataProvider('provideRecords')]
     public function testEveryRecordReadsAsAbsentWithoutAVersion(string $class, array $arguments): void
     {
         $record = new $class(...$arguments);
@@ -261,9 +256,7 @@ class StoredRecordsTest extends TestCase
         self::assertNull($class::fromArray($array));
     }
 
-    /**
-     * @dataProvider provideRecordClasses
-     */
+    #[DataProvider('provideRecords')]
     public function testEveryRecordSurvivesJsonEncoding(string $class, array $arguments): void
     {
         // A consumer stores the array as JSON, so it has to come back through that unchanged.
@@ -280,6 +273,17 @@ class StoredRecordsTest extends TestCase
             'token'        => [ConnectToken::class, ['envelope', 1735689600, 'write:orders'], 1],
             'nonces'       => [ConnectNonces::class, ['start-nonce', 1735689600, 'dpop-nonce'], 2],
         ];
+    }
+
+    /**
+     * The records of `provideRecordClasses()`, without the version that they write.
+     */
+    public static function provideRecords(): array
+    {
+        return array_map(
+            static fn (array $dataset): array => array_slice($dataset, 0, 2),
+            self::provideRecordClasses()
+        );
     }
 
     public function testInstallationRejectsAnEmptyKeyEnvelope(): void
@@ -302,9 +306,9 @@ class StoredRecordsTest extends TestCase
     }
 
     /**
-     * @dataProvider provideUnusableKeyEnvelopes
      * @param mixed $envelope
      */
+    #[DataProvider('provideUnusableKeyEnvelopes')]
     public function testInstallationReadsAsAbsentWhenTheStoredKeyEnvelopeIsNotAString($envelope): void
     {
         // Casting these gave an installation carrying '0', '1' or 'Array', and the failure then
@@ -336,9 +340,9 @@ class StoredRecordsTest extends TestCase
     }
 
     /**
-     * @dataProvider provideUnusableTokenRows
      * @param array<string, mixed> $override
      */
+    #[DataProvider('provideUnusableTokenRows')]
     public function testTokenReadsAsAbsentWhenAStoredFieldIsUnusable(array $override): void
     {
         // A truncated or half-written row. Casting instead gave a token of 'Array', a scope of

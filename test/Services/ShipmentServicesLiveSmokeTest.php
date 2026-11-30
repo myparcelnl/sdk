@@ -23,11 +23,11 @@ use MyParcelNL\Sdk\Model\Fulfilment\OrderLine;
 use MyParcelNL\Sdk\Model\Fulfilment\Product;
 use MyParcelNL\Sdk\Model\Recipient;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 
 /**
- * @group live
- *
  * Runs the services against a real API, in the account of the API key. The tests create concept
  * shipments, multi-collo shipments and return shipments, request the labels of concept shipments,
  * subscribe to webhooks and unsubscribe again, and save a fulfilment order.
@@ -35,6 +35,7 @@ use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
  * They run only on request, and only on a test host, see `TestCase::liveApiHost()` and
  * "Live smoke tests" in `CONTRIBUTING.md`.
  */
+#[Group('live')]
 final class ShipmentServicesLiveSmokeTest extends TestCase
 {
     private string $liveApiKey;
@@ -264,9 +265,8 @@ final class ShipmentServicesLiveSmokeTest extends TestCase
      * Covers all 5 legacy webhook hook types: subscribe, getById, getAll (filtered), unsubscribe.
      * This replaces the old per-class webhook web service tests with full coverage of the new
      * unified WebhookService.
-     *
-     * @dataProvider provideWebhookHooks
      */
+    #[DataProvider('provideWebhookHooks')]
     public function testWebhookSubscribeGetAndUnsubscribe(string $hook): void
     {
         $createdId = null;

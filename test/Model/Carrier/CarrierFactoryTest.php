@@ -7,16 +7,16 @@ namespace MyParcelNL\Sdk\Test\Model\Carrier;
 use MyParcelNL\Sdk\Model\Carrier\AbstractCarrier;
 use MyParcelNL\Sdk\Model\Carrier\CarrierFactory;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class CarrierFactoryTest extends TestCase
 {
     /**
-     * @dataProvider provideConfiguredCarriers
-     *
      * @param class-string<AbstractCarrier> $carrierClass
      *
      * @throws \Exception
      */
+    #[DataProvider('provideConfiguredCarriers')]
     public function testCreatesConfiguredCarrierFromIdAndName(string $carrierClass): void
     {
         $id    = $carrierClass::ID;

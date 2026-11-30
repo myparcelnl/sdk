@@ -50,7 +50,7 @@
     "require-dev": {
         "fakerphp/faker": "^v1.16.0",
         "mockery/mockery": "^1.6",
-        "phpunit/phpunit": "^9.6.22",
+        "phpunit/phpunit": "^12",
         "psr/container": "~2.0.2",
         "friendsofphp/php-cs-fixer": "^3.95",
         "jane-php/open-api-3-1": "^8.1.2",

@@ -11,6 +11,7 @@ use MyParcelNL\Sdk\Model\Connect\ConnectCallbackError;
 use MyParcelNL\Sdk\Model\Connect\ConnectErrorCode;
 use MyParcelNL\Sdk\Model\Connect\ConnectTokenResponse;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class InterimTypesTest extends TestCase
 {
@@ -111,9 +112,7 @@ class InterimTypesTest extends TestCase
         self::assertNull(ConnectTokenResponse::fromRefresh(self::refreshBody())->getDpopNonce());
     }
 
-    /**
-     * @dataProvider provideIncompleteExchangeBodies
-     */
+    #[DataProvider('provideIncompleteExchangeBodies')]
     public function testTokenResponseRejectsAnExchangeBodyMissingARequiredField(array $body): void
     {
         $this->expectException(ConnectException::class);
@@ -175,9 +174,7 @@ class InterimTypesTest extends TestCase
         self::assertSame(3600, $response->getExpiresIn());
     }
 
-    /**
-     * @dataProvider provideUnusableExpiries
-     */
+    #[DataProvider('provideUnusableExpiries')]
     public function testTokenResponseRejectsAnExpiryItCannotUse($expiresIn): void
     {
         // The spec puts exclusiveMinimum 0 on expiresIn, but the generated model only checks for
@@ -187,9 +184,7 @@ class InterimTypesTest extends TestCase
         ConnectTokenResponse::fromRefresh(self::refreshBody(['expires_in' => $expiresIn]));
     }
 
-    /**
-     * @dataProvider provideUnusableExpiries
-     */
+    #[DataProvider('provideUnusableExpiries')]
     public function testTokenResponseRejectsARefreshExpiryItCannotUse($refreshExpiresIn): void
     {
         $this->expectException(ConnectException::class);
@@ -208,9 +203,7 @@ class InterimTypesTest extends TestCase
         ]);
     }
 
-    /**
-     * @dataProvider provideWrongTokenTypes
-     */
+    #[DataProvider('provideWrongTokenTypes')]
     public function testTokenResponseRejectsATokenTypeThatIsNotExactlyDpop(string $tokenType): void
     {
         // The generated model matches the spec's one value exactly, casing included. MyParcel

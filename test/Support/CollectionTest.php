@@ -6,6 +6,7 @@ namespace MyParcelNL\Sdk\Test\Support;
 
 use MyParcelNL\Sdk\Support\Collection;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class CollectionTest extends TestCase
 {
@@ -50,9 +51,8 @@ class CollectionTest extends TestCase
     /**
      * @param  array $input
      * @param  array $output
-     *
-     * @dataProvider provideToArrayWithoutNullData
      */
+    #[DataProvider('provideToArrayWithoutNullData')]
     public function testToArrayWithoutNull(array $input, array $output): void
     {
         self::assertSame(((new Collection($input))->toArrayWithoutNull()), $output);

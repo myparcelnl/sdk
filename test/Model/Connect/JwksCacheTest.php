@@ -6,6 +6,7 @@ namespace MyParcelNL\Sdk\Test\Model\Connect;
 
 use MyParcelNL\Sdk\Model\Connect\JwksCache;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 final class JwksCacheTest extends TestCase
 {
@@ -26,9 +27,7 @@ final class JwksCacheTest extends TestCase
         self::assertSame(1791806400, $record->getFetchedAt());
     }
 
-    /**
-     * @dataProvider provideUnusableRows
-     */
+    #[DataProvider('provideUnusableRows')]
     public function testAnUnusableRowReadsAsAbsent(?array $row): void
     {
         self::assertNull(JwksCache::fromArray($row));

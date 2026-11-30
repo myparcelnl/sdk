@@ -13,6 +13,7 @@ use MyParcelNL\Sdk\Exception\ApiException;
 use MyParcelNL\Sdk\Exception\MissingFieldException;
 use MyParcelNL\Sdk\Services\Labels\ShipmentLabelsService;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 
@@ -74,9 +75,7 @@ final class ShipmentLabelsServiceTest extends TestCase
         self::assertSame('https://api.myparcel.nl/shipment_labels/' . implode('%3B', range(1, 26)) . '?format=A6', $this->requests[0]['url']);
     }
 
-    /**
-     * @dataProvider provideInvalidLinkResponseBodies
-     */
+    #[DataProvider('provideInvalidLinkResponseBodies')]
     public function testSetLinkOfLabelsThrowsOnInvalidResponseBody(string $body): void
     {
         $service = $this->createService($body);
