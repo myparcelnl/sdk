@@ -63,6 +63,7 @@ class ShipmentOptionsCommon implements ModelInterface, ArrayAccess, \JsonSeriali
         'fresh_food' => 'object',
         'frozen' => 'object',
         'hide_sender' => 'object',
+        'incoterms' => '\MyParcelNL\Sdk\Client\Generated\OrderApi\Model\ShipmentOptionsCommonIncoterms',
         'insurance' => '\MyParcelNL\Sdk\Client\Generated\OrderApi\Model\ShipmentOptionsCommonInsurance',
         'no_tracking' => 'object',
         'oversized_package' => 'object',
@@ -93,6 +94,7 @@ class ShipmentOptionsCommon implements ModelInterface, ArrayAccess, \JsonSeriali
         'fresh_food' => null,
         'frozen' => null,
         'hide_sender' => null,
+        'incoterms' => null,
         'insurance' => null,
         'no_tracking' => null,
         'oversized_package' => null,
@@ -121,6 +123,7 @@ class ShipmentOptionsCommon implements ModelInterface, ArrayAccess, \JsonSeriali
         'fresh_food' => false,
         'frozen' => false,
         'hide_sender' => false,
+        'incoterms' => false,
         'insurance' => false,
         'no_tracking' => false,
         'oversized_package' => false,
@@ -229,6 +232,7 @@ class ShipmentOptionsCommon implements ModelInterface, ArrayAccess, \JsonSeriali
         'fresh_food' => 'freshFood',
         'frozen' => 'frozen',
         'hide_sender' => 'hideSender',
+        'incoterms' => 'incoterms',
         'insurance' => 'insurance',
         'no_tracking' => 'noTracking',
         'oversized_package' => 'oversizedPackage',
@@ -257,6 +261,7 @@ class ShipmentOptionsCommon implements ModelInterface, ArrayAccess, \JsonSeriali
         'fresh_food' => 'setFreshFood',
         'frozen' => 'setFrozen',
         'hide_sender' => 'setHideSender',
+        'incoterms' => 'setIncoterms',
         'insurance' => 'setInsurance',
         'no_tracking' => 'setNoTracking',
         'oversized_package' => 'setOversizedPackage',
@@ -285,6 +290,7 @@ class ShipmentOptionsCommon implements ModelInterface, ArrayAccess, \JsonSeriali
         'fresh_food' => 'getFreshFood',
         'frozen' => 'getFrozen',
         'hide_sender' => 'getHideSender',
+        'incoterms' => 'getIncoterms',
         'insurance' => 'getInsurance',
         'no_tracking' => 'getNoTracking',
         'oversized_package' => 'getOversizedPackage',
@@ -364,6 +370,7 @@ class ShipmentOptionsCommon implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('fresh_food', $data ?? [], null);
         $this->setIfExists('frozen', $data ?? [], null);
         $this->setIfExists('hide_sender', $data ?? [], null);
+        $this->setIfExists('incoterms', $data ?? [], null);
         $this->setIfExists('insurance', $data ?? [], null);
         $this->setIfExists('no_tracking', $data ?? [], null);
         $this->setIfExists('oversized_package', $data ?? [], null);
@@ -554,6 +561,33 @@ class ShipmentOptionsCommon implements ModelInterface, ArrayAccess, \JsonSeriali
             throw new \InvalidArgumentException('non-nullable hide_sender cannot be null');
         }
         $this->container['hide_sender'] = $hide_sender;
+
+        return $this;
+    }
+
+    /**
+     * Gets incoterms
+     *
+     * @return \MyParcelNL\Sdk\Client\Generated\OrderApi\Model\ShipmentOptionsCommonIncoterms|null
+     */
+    public function getIncoterms()
+    {
+        return $this->container['incoterms'];
+    }
+
+    /**
+     * Sets incoterms
+     *
+     * @param \MyParcelNL\Sdk\Client\Generated\OrderApi\Model\ShipmentOptionsCommonIncoterms|null $incoterms incoterms
+     *
+     * @return self
+     */
+    public function setIncoterms($incoterms)
+    {
+        if (is_null($incoterms)) {
+            throw new \InvalidArgumentException('non-nullable incoterms cannot be null');
+        }
+        $this->container['incoterms'] = $incoterms;
 
         return $this;
     }
