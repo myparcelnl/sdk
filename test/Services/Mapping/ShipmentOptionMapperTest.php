@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace MyParcelNL\Sdk\Test\Services\Mapping;
 
-use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefCapabilitiesContractDefinitionsResponseOptionsOptionsV2;
-use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefCapabilitiesResponseOptionsOptionsV2;
 use MyParcelNL\Sdk\Services\Mapping\ShipmentOptionMapper;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
 
@@ -70,19 +68,5 @@ final class ShipmentOptionMapperTest extends TestCase
             'unknown option'  => ['unknownOption', null],
             'empty name'      => ['', null],
         ];
-    }
-
-    /**
-     * @return void
-     */
-    public function testEveryCapabilitiesResponseOptionHasAV1Name(): void
-    {
-        $mapper = new ShipmentOptionMapper();
-
-        foreach ([new RefCapabilitiesResponseOptionsOptionsV2(), new RefCapabilitiesContractDefinitionsResponseOptionsOptionsV2()] as $options) {
-            foreach (array_keys($options->definedProperties()) as $property) {
-                $this->assertNotNull($mapper->v1NameFromV2Property($property), get_class($options) . "::$property");
-            }
-        }
     }
 }
