@@ -75,14 +75,18 @@ final class ShipmentOptionMapperTest extends TestCase
     /**
      * @return void
      */
-    public function testEveryCapabilitiesResponseOptionHasAV1Name(): void
+    public function testV1NameFromV2PropertyResolvesTheJsonNameOfEachResponseModel(): void
     {
         $mapper = new ShipmentOptionMapper();
         $models = [RefCapabilitiesResponseOptionsOptionsV2::class, RefCapabilitiesContractDefinitionsResponseOptionsOptionsV2::class];
 
         foreach ($models as $model) {
-            foreach (array_keys($model::openAPITypes()) as $property) {
-                $this->assertNotNull($mapper->v1NameFromV2Property($property), "$model::$property");
+            foreach ($model::attributeMap() as $property => $jsonName) {
+                $this->assertSame(
+                    $mapper->v1NameFromV2Property($property),
+                    $mapper->v1NameFromV2Property($jsonName),
+                    "$model::$jsonName"
+                );
             }
         }
     }
