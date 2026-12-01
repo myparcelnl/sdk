@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.4.0](https://github.com/myparcelnl/sdk/compare/v11.3.3...v11.4.0) (2026-12-01)
+
+### :sparkles: New Features
+
+* **api:** add a helper to serialize models with unknown enum values ([#744](https://github.com/myparcelnl/sdk/issues/744)) ([178433e](https://github.com/myparcelnl/sdk/commit/178433efe5df5301aa064f2f83b8e375844528fa))
+* **capabilities:** add a class to filter unsupported shipment endpoint values ([#746](https://github.com/myparcelnl/sdk/issues/746)) ([fa4edd7](https://github.com/myparcelnl/sdk/commit/fa4edd7839075576cfdbae345ca0fe303640b4e5))
+* **mapping:** add a method to map capabilities options to v1 names ([#745](https://github.com/myparcelnl/sdk/issues/745)) ([cd9002a](https://github.com/myparcelnl/sdk/commit/cd9002ac0dc93d6f79d4e788aff56784dff4eb9b))
+
 ## [11.3.3](https://github.com/myparcelnl/sdk/compare/v11.3.2...v11.3.3) (2026-11-26)
 
 ### :bug: Bug Fixes
