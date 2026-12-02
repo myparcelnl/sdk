@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [12.0.0-beta.11](https://github.com/myparcelnl/sdk/compare/v12.0.0-beta.10...v12.0.0-beta.11) (2026-12-02)
+
+### :sparkles: New Features
+
+* **capabilities:** add a class to filter unsupported capabilities ([#748](https://github.com/myparcelnl/sdk/issues/748)) ([835b8a6](https://github.com/myparcelnl/sdk/commit/835b8a64135c20f73d14309669401215d6be1300)), closes [myparcelnl/sdk#744](https://github.com/myparcelnl/sdk/issues/744) [myparcelnl/sdk#745](https://github.com/myparcelnl/sdk/issues/745)
+
 ## [12.0.0-beta.10](https://github.com/myparcelnl/sdk/compare/v12.0.0-beta.9...v12.0.0-beta.10) (2026-11-23)
 
 ### ⚠ BREAKING CHANGES
