@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "myparcel-claude-code-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "mypadev/ai-plugins"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "external-integrations-basekit@myparcel-claude-code-marketplace": true
+  }
+}
