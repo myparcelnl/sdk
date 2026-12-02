@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **fresh_food** | **object** | Designates the shipment as containing perishable, non-frozen food items, ensuring appropriate handling procedures are applied to maintain freshness and prevent spoilage during transit. | [optional]
 **frozen** | **object** | Specifies that the shipment contains items that must remain frozen, necessitating strict, continuous temperature-controlled environments throughout the transit process to prevent thawing. | [optional]
 **hide_sender** | **object** | Omits the sender&#39;s information from the shipping label, maintaining sender anonymity in the delivery process. | [optional]
+**incoterms** | [**\MyParcelNL\Sdk\Client\Generated\OrderApi\Model\ShipmentOptionsCommonIncoterms**](ShipmentOptionsCommonIncoterms.md) |  | [optional]
 **insurance** | [**\MyParcelNL\Sdk\Client\Generated\OrderApi\Model\ShipmentOptionsCommonInsurance**](ShipmentOptionsCommonInsurance.md) |  | [optional]
 **no_tracking** | **object** | Disables all tracking and tracing capabilities for the shipment. | [optional]
 **oversized_package** | **object** | Designates the shipment as exceeding standard size limitations, requiring special handling procedures and potentially incurring additional fees. | [optional]
