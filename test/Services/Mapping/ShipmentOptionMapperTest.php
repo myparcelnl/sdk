@@ -40,4 +40,33 @@ final class ShipmentOptionMapperTest extends TestCase
             'empty name'         => ['', null],
         ];
     }
+
+    /**
+     * @dataProvider provideTestV1NameFromV2PropertyData
+     *
+     * @param  string      $property
+     * @param  null|string $expected
+     *
+     * @return void
+     */
+    public function testV1NameFromV2Property(string $property, ?string $expected): void
+    {
+        $this->assertSame($expected, (new ShipmentOptionMapper())->v1NameFromV2Property($property));
+    }
+
+    /**
+     * @return array<string, array{string, null|string}>
+     */
+    public function provideTestV1NameFromV2PropertyData(): array
+    {
+        return [
+            'v2 property'     => ['requiresSignature', 'signature'],
+            'snake_case name' => ['requires_signature', 'signature'],
+            'shared name'     => ['sameDayDelivery', 'same_day_delivery'],
+            'returns option'  => ['printReturnLabelAtDropOff', 'printerless_return'],
+            'tracked'         => ['tracked', 'tracked'],
+            'unknown option'  => ['unknownOption', null],
+            'empty name'      => ['', null],
+        ];
+    }
 }
