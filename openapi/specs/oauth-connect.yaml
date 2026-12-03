@@ -368,8 +368,8 @@ paths:
                 $ref: "#/components/schemas/CommandResponseDeferredCreationalBody"
         # A local change, not in the spec of `mypadev/oauth-connect-library`. The service answers
         # an order push with HTTP 200, seen on acceptance on 2026-11-27. The spec says HTTP 202.
-        # @todo remove this response when the service answers with HTTP 202, or when the spec of
-        # the service has the 200 itself.
+        # @todo INT-2442: remove this response when the spec of the service has the 200 itself. OFF
+        # confirmed on 2026-12-03 that the service answers 200 and that the spec changes.
         "200": *ordersAccepted
         "400":
           description: Invalid request syntax
@@ -444,8 +444,8 @@ paths:
                 $ref: "#/components/schemas/CommandResponseDeferredCreationalBody"
         # A local change, the same as for `/webhook/orders`. The product push is not tested on
         # acceptance.
-        # @todo remove this response when the service answers with HTTP 202, or when the spec of
-        # the service has the 200 itself.
+        # @todo INT-2442: remove this response when the spec of the service has the 200 itself. OFF
+        # confirmed on 2026-12-03 that the service answers 200 and that the spec changes.
         "200": *productsAccepted
         "400":
           description: Invalid request syntax
