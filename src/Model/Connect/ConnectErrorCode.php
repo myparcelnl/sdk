@@ -18,8 +18,8 @@ use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectTokenPostResp
  * as the spec has them. The 401 and the 500 have a generated enum each, and their constants point
  * at it.
  *
- * @todo Point the four at a generated enum when the spec names the values of a 400 in a schema of
- *       its own.
+ * @todo janephp#1187: when Jane makes a model per inline `anyOf` branch, point the four at the
+ *       generated enums.
  */
 class ConnectErrorCode
 {

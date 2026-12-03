@@ -107,10 +107,12 @@ class ConnectException extends Exception
 
     /**
      * The callback did not belong to a flow this shop started, or it arrived twice.
+     *
+     * @param \Throwable|null $previous The check that refused the callback, if it threw.
      */
-    public static function invalidCallback(string $reason): self
+    public static function invalidCallback(string $reason, ?Throwable $previous = null): self
     {
-        return new self(sprintf('The connect callback was refused: %s', $reason));
+        return new self(sprintf('The connect callback was refused: %s', $reason), 0, $previous);
     }
 
     /**
@@ -185,9 +187,7 @@ class ConnectException extends Exception
      * @param int                          $statusCode
      * @param array<string, string[]>      $headers    One list of values per header.
      * @param array<string, mixed>|null    $body       The decoded response body.
-     * @param \Throwable|null              $previous   What the HTTP layer raised. Its message names
-     *                                                 the method, the URL and part of the body,
-     *                                                 which this message does not carry.
+     * @param \Throwable|null              $previous   What failed while the SDK read the response, if anything.
      */
     public static function httpError(
         int $statusCode,
@@ -207,23 +207,18 @@ class ConnectException extends Exception
     }
 
     /**
-     * A call to MyParcel got an answer that is not a success. Reads the status and the headers from
-     * the answer of the HTTP client, and the body from `$content`.
-     *
-     * The SDK reads a failed connect call itself and does not use the generated exceptions for it.
-     * The generated client throws a `TypeError`, not an exception, for a 400 with the content type
-     * `application/json`, and that is the answer that carries `use_dpop_nonce` and `invalid_grant`.
+     * Make the exception for a connect call whose response is not a 200. Reads the status and the
+     * headers from `$response`, and the body from `$content`.
      *
      * The header names are in lower case, as the Symfony HTTP client reports them: `dpop-nonce`.
      *
-     * @todo janephp#1179: when the generated client throws its own exception for this answer, check
-     *       if `ConnectService` can use the generated exceptions for the connect calls.
+     * @todo janephp#1179: for a 400 of `/connect/token` with the content type `application/json`, the
+     *       generated client throws a `TypeError`. When a Jane release fixes this, check if
+     *       `ConnectService` can use the generated exceptions for the connect calls.
      *
-     * @param ResponseInterface $response The answer, with any status.
-     * @param string            $content  The body of the answer, as the caller read it. This method
-     *                                    does not read the body again: with `buffer => false`, the
-     *                                    HTTP client gives the body only once.
-     * @param \Throwable|null   $previous What failed while the SDK read the answer, if anything.
+     * @param ResponseInterface $response The response, with any status.
+     * @param string            $content  The body of the response, as the caller read it.
+     * @param \Throwable|null   $previous What failed while the SDK read the response, if anything.
      */
     public static function fromResponse(ResponseInterface $response, string $content, ?Throwable $previous = null): self
     {
@@ -258,10 +253,12 @@ class ConnectException extends Exception
 
     /**
      * The call never reached MyParcel: no DNS, no route, no TLS, or it timed out.
+     *
+     * @param \Throwable|null $previous The exception of the HTTP client, such as a timeout.
      */
-    public static function networkFailure(string $reason): self
+    public static function networkFailure(string $reason, ?Throwable $previous = null): self
     {
-        $exception             = new self(sprintf('Could not reach MyParcel: %s', $reason));
+        $exception             = new self(sprintf('Could not reach MyParcel: %s', $reason), 0, $previous);
         $exception->statusCode = 0;
 
         return $exception;
