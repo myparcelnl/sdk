@@ -7,10 +7,10 @@ namespace MyParcelNL\Sdk\Services\Ecommerce;
 use Jane\Component\OpenApiRuntime\Client\Plugin\AuthenticationRegistry;
 use Jane\Component\OpenApiRuntime\Client\Plugin\ServerUrlHttpClient;
 use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Client;
+use MyParcelNL\Sdk\Client\Jane\JaneClientFactory;
 use MyParcelNL\Sdk\Services\Connect\ConnectService;
 use MyParcelNL\Sdk\Services\Connect\DpopAuthentication;
 use MyParcelNL\Sdk\Services\Connect\TokenRefreshHttpClient;
-use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 /**
@@ -40,10 +40,9 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 final class EcommerceApiFactory
 {
     /**
-     * Idle timeout in seconds of the HTTP client that this factory creates: a request stops when no
-     * data arrives for this time.
+     * The idle timeout of the client in seconds, the same value as `JaneClientFactory::DEFAULT_HTTP_TIMEOUT`.
      */
-    public const DEFAULT_HTTP_TIMEOUT = 10;
+    public const DEFAULT_HTTP_TIMEOUT = JaneClientFactory::DEFAULT_HTTP_TIMEOUT;
 
     /**
      * Create a client that signs every secured call with the key of the connected shop.
@@ -70,9 +69,9 @@ final class EcommerceApiFactory
         $resolvedHost      = '' !== (string) $host ? $host : $connect->getConfig()->getHost();
         $resolvedUserAgent = '' !== (string) $userAgent ? $userAgent : $connect->getUserAgentHeader();
 
-        // The timeout applies only to the client that this factory creates. A client that the caller
+        // The timeouts apply only to the client that this factory creates. A client that the caller
         // passes keeps its own options.
-        $httpClient = ($httpClient ?? HttpClient::create(['timeout' => self::DEFAULT_HTTP_TIMEOUT]))
+        $httpClient = ($httpClient ?? JaneClientFactory::createDefaultHttpClient())
             ->withOptions([
                 'headers'       => ['User-Agent' => $resolvedUserAgent],
                 // A redirect would send the order body to the URL in the Location header. A 3xx
@@ -80,16 +79,12 @@ final class EcommerceApiFactory
                 'max_redirects' => 0,
             ]);
 
-        // From the inside to the outside. The order matters:
-        // 1. `AuthenticationRegistry` signs a request. It needs the full URL, so it is inside
-        //    `ServerUrlHttpClient`.
-        // 2. `TokenRefreshHttpClient` is outside `AuthenticationRegistry`, so a second attempt is
-        //    signed again.
-        // 3. `ServerUrlHttpClient` puts the host in front of the path of the generated endpoint.
-        $httpClient = (new AuthenticationRegistry([new DpopAuthentication($connect)]))($httpClient);
-        $httpClient = new TokenRefreshHttpClient($httpClient, $connect);
-        $httpClient = (new ServerUrlHttpClient($resolvedHost))($httpClient);
-
-        return Client::create(httpClient: $httpClient);
+        // The order of Jane, as in `JaneClientFactory`. `TokenRefreshHttpClient` is outside the
+        // `AuthenticationRegistry`, so a second attempt is signed again.
+        return Client::create(httpClient: $httpClient, additionalPlugins: [
+            new ServerUrlHttpClient($resolvedHost),
+            new AuthenticationRegistry([new DpopAuthentication($connect, $resolvedHost)]),
+            static fn (HttpClientInterface $client): HttpClientInterface => new TokenRefreshHttpClient($client, $connect),
+        ]);
     }
 }
