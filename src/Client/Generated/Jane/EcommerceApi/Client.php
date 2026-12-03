@@ -47,7 +47,6 @@ class Client extends \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\
      * @param array $accept Accept content header application/json|application/problem+json
      * @throws \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostConnectRefreshBadRequestException
      * @throws \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostConnectRefreshUnauthorizedException
-     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostConnectRefreshUnsupportedMediaTypeException
      * @throws \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostConnectRefreshInternalServerErrorException
      * @throws \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\BadResponseException
      *
