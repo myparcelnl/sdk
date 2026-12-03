@@ -73,6 +73,17 @@ final class JaneClientFactoryTest extends TestCase
         self::assertSame('enabled', $this->header('x-dmp-test-feature'));
     }
 
+    public function testTheDefaultHttpClientHasAnIdleTimeoutAndAMaximumDuration(): void
+    {
+        // Symfony reads `timeout` as an idle timeout. `max_duration` limits the whole request, as
+        // the Guzzle `timeout` of v11 did.
+        $client  = JaneClientFactory::createDefaultHttpClient();
+        $options = (new \ReflectionProperty($client, 'defaultOptions'))->getValue($client);
+
+        self::assertSame(10.0, $options['timeout']);
+        self::assertSame(60.0, $options['max_duration']);
+    }
+
     public function testAddsNoTimeoutToAnHttpClientThatTheCallerPasses(): void
     {
         $httpClient = new class implements HttpClientInterface {

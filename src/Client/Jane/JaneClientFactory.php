@@ -38,6 +38,12 @@ final class JaneClientFactory
     public const DEFAULT_HTTP_TIMEOUT = 10;
 
     /**
+     * Maximum time in seconds of one request of the HTTP client that this factory creates, from the
+     * start of the request to the end of the answer.
+     */
+    public const DEFAULT_HTTP_MAX_DURATION = 60;
+
+    /**
      * Create a Core API client.
      *
      * @param string                   $apiKey     The API key as the Backoffice shows it. This method encodes it.
@@ -96,6 +102,18 @@ final class JaneClientFactory
     }
 
     /**
+     * Create the HTTP client that the SDK uses when the caller passes none. Every client of the SDK
+     * uses these timeouts.
+     */
+    public static function createDefaultHttpClient(): HttpClientInterface
+    {
+        return HttpClient::create([
+            'timeout'      => self::DEFAULT_HTTP_TIMEOUT,
+            'max_duration' => self::DEFAULT_HTTP_MAX_DURATION,
+        ]);
+    }
+
+    /**
      * Add the timeout, the headers, the host and the authentication to the HTTP client. The client
      * gets the host here, so `Client::create()` must not add the host of the spec.
      *
@@ -114,8 +132,7 @@ final class JaneClientFactory
 
         // The timeout applies only to the client that this factory creates. A client that the caller
         // passes keeps its own options.
-        $httpClient = ($httpClient ?? HttpClient::create(['timeout' => self::DEFAULT_HTTP_TIMEOUT]))
-            ->withOptions(['headers' => $headers]);
+        $httpClient = ($httpClient ?? self::createDefaultHttpClient())->withOptions(['headers' => $headers]);
 
         // The same order as the generated `Client::create()` with the `AuthenticationRegistry` in
         // `$additionalPlugins`. The registry adds the API key only to operations that the spec secures.
