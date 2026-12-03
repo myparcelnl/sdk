@@ -466,16 +466,18 @@ function describeResults(array $results): string
             continue;
         }
 
-        $lines[] = trim(sprintf(
-            '%d: %d %s %s',
-            $index,
-            (int) $result->getStatus(),
-            (string) $result->getTitle(),
-            (string) $result->getDetail()
-        ));
+        $problem = $result->getProblem();
 
-        foreach ($result->getErrors() as $error) {
-            $lines[] = sprintf('    %s %s', (string) ($error['pointer'] ?? ''), (string) ($error['detail'] ?? ''));
+        if (null === $problem) {
+            $lines[] = sprintf('%d: a problem of a type that the SDK does not know', $index);
+
+            continue;
+        }
+
+        $lines[] = trim(sprintf('%d: %s %s', $index, $problem->title ?? '', $problem->detail ?? ''));
+
+        foreach ($problem->errors ?? [] as $error) {
+            $lines[] = sprintf('    %s %s', $error->pointer ?? '', $error->detail ?? '');
         }
     }
 

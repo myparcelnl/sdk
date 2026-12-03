@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace MyParcelNL\Sdk\Test\Services\Ecommerce;
 
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ProblemDetailsClient;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ProblemDetailsClientErrorsItem;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ProblemDetailsClientType;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ProblemDetailsInternalServerError;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ProblemDetailsInvalidRequestSyntax;
 use MyParcelNL\Sdk\Services\Ecommerce\PushResult;
 use MyParcelNL\Sdk\Services\Ecommerce\PushResultReader;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
@@ -15,7 +20,7 @@ final class PushResultReaderTest extends TestCase
 {
     private const ACCEPTED = '{"status":202}';
 
-    private const REFUSED = <<<'JSON'
+    private const CLIENT_PROBLEM = <<<'JSON'
         {
             "type": "urn:problem:client",
             "status": 400,
@@ -26,7 +31,17 @@ final class PushResultReaderTest extends TestCase
         }
         JSON;
 
-    private const SERVER_ERROR = <<<'JSON'
+    private const SYNTAX_PROBLEM = <<<'JSON'
+        {
+            "type": "urn:problem:invalid-request-syntax",
+            "status": 400,
+            "title": "Bad Request",
+            "detail": "The body is not valid JSON.",
+            "instance": "urn:uuid:6f1e6f3e-0000-4000-8000-000000000002"
+        }
+        JSON;
+
+    private const SERVER_PROBLEM = <<<'JSON'
         {
             "type": "urn:problem:server",
             "status": 500,
@@ -41,35 +56,33 @@ final class PushResultReaderTest extends TestCase
         $result = $this->read(self::ACCEPTED)[0];
 
         self::assertTrue($result->isAccepted());
-        self::assertSame(PushResult::STATUS_ACCEPTED, $result->getStatus());
-        self::assertNull($result->getType());
-        self::assertSame([], $result->getErrors());
+        self::assertNull($result->getProblem());
     }
 
-    public function testARefusedItemCarriesTheProblem(): void
+    public function testAProblemReadsAsTheGeneratedModelForItsType(): void
     {
-        $result = $this->read(self::REFUSED)[0];
+        $result  = $this->read(self::CLIENT_PROBLEM)[0];
+        $problem = $result->getProblem();
 
         self::assertFalse($result->isAccepted());
-        self::assertSame(400, $result->getStatus());
-        self::assertSame('urn:problem:client', $result->getType());
-        self::assertSame('Bad Request', $result->getTitle());
-        self::assertSame('The order is not valid.', $result->getDetail());
-        self::assertSame([['detail' => 'The status is not allowed.', 'pointer' => '/body/1']], $result->getErrors());
+        self::assertInstanceOf(ProblemDetailsClient::class, $problem);
+        self::assertSame(ProblemDetailsClientType::UrnProblemClient, $problem->type);
+        self::assertSame('The order is not valid.', $problem->detail);
+        self::assertInstanceOf(ProblemDetailsClientErrorsItem::class, $problem->errors[0]);
+        self::assertSame('/body/1', $problem->errors[0]->pointer);
     }
 
-    public function testAServerErrorItemIsNotAcceptedAndHasNoErrors(): void
+    public function testEachProblemTypeHasItsOwnModel(): void
     {
-        $result = $this->read(self::SERVER_ERROR)[0];
+        $results = $this->read(self::SERVER_PROBLEM, self::SYNTAX_PROBLEM);
 
-        self::assertFalse($result->isAccepted());
-        self::assertSame(500, $result->getStatus());
-        self::assertSame([], $result->getErrors());
+        self::assertInstanceOf(ProblemDetailsInternalServerError::class, $results[0]->getProblem());
+        self::assertInstanceOf(ProblemDetailsInvalidRequestSyntax::class, $results[1]->getProblem());
     }
 
     public function testTheResultsKeepTheOrderOfTheAnswer(): void
     {
-        $results = $this->read(self::ACCEPTED, self::REFUSED, self::ACCEPTED);
+        $results = $this->read(self::ACCEPTED, self::CLIENT_PROBLEM, self::ACCEPTED);
 
         self::assertSame(
             [true, false, true],
@@ -77,13 +90,14 @@ final class PushResultReaderTest extends TestCase
         );
     }
 
-    public function testAnItemWithoutAStatusIsNotAccepted(): void
+    public function testAnItemOfAnotherTypeIsNotAcceptedAndHasNoProblemModel(): void
     {
         // MyParcel did not say that it accepted the item, so the SDK does not say it either.
-        $result = $this->read('{}')[0];
+        $result = $this->read('{"type":"urn:problem:a-new-type","status":400}', '{}');
 
-        self::assertFalse($result->isAccepted());
-        self::assertNull($result->getStatus());
+        self::assertFalse($result[0]->isAccepted());
+        self::assertNull($result[0]->getProblem());
+        self::assertFalse($result[1]->isAccepted());
     }
 
     public function testAnEmptyAnswerGivesNoResults(): void

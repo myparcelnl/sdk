@@ -123,7 +123,7 @@ See [UPGRADE.md](UPGRADE.md) for detailed before/after examples per service.
 
 `ConnectService` authorises a shop in the merchant's browser instead of taking an API key. It is for
 integrations you publish and other people install, rather than a single shop you run yourself.
-`EcommerceApiFactory` then builds the generated e-commerce client that signs every call, which is how
+`EcommerceApiFactory` then builds the generated e-commerce client that signs every secured call, which is how
 orders are pushed.
 
 Connect covers the order push, `POST /webhook/orders`, and the product push,
@@ -158,8 +158,9 @@ per item:
 ```php
 foreach ((new PushResultReader())->read($response) as $result) {
     if (!$result->isAccepted()) {
-        // $result->getStatus(), $result->getTitle(), $result->getDetail() and
-        // $result->getErrors() say what MyParcel refused.
+        // getProblem() returns the generated model of the problem, such as a
+        // ProblemDetailsClient with ->title, ->detail and ->errors.
+        $problem = $result->getProblem();
     }
 }
 ```

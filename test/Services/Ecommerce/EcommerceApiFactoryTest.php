@@ -197,7 +197,7 @@ final class EcommerceApiFactoryTest extends ConnectServiceTestCase
 
         self::assertTrue($results[0]->isAccepted());
         self::assertFalse($results[1]->isAccepted());
-        self::assertSame('The order is not valid.', $results[1]->getDetail());
+        self::assertSame('The order is not valid.', $results[1]->getProblem()->detail);
     }
 
     /**
@@ -255,8 +255,9 @@ final class EcommerceApiFactoryTest extends ConnectServiceTestCase
             new MockResponse('{"error":"invalid_dpop_proof"}', ['http_code' => 401]),
         ]);
 
-        $api->executeRawEndpoint(new PostConnectRefresh(headerParameters: ['dpop' => 'the.proof.of-the-caller']));
+        $response = $api->executeRawEndpoint(new PostConnectRefresh(headerParameters: ['dpop' => 'the.proof.of-the-caller']));
 
+        self::assertSame(401, $response->getStatusCode());
         self::assertCount(1, $this->sent, 'a 401 on a call without a token is not sent again');
         self::assertSame(0, $this->callCount(), 'no refresh');
         self::assertArrayNotHasKey('authorization', $this->sent[0]['headers']);
