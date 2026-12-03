@@ -397,7 +397,7 @@ function pushOrder(\MyParcelNL\Sdk\Services\Connect\ConnectService $connect): vo
         ]))->normalize($order, 'json');
 
         // One call. Up to 50 orders per request, and MyParcel answers per order and not once for
-        // the batch, so read every item: some can be accepted while others are refused.
+        // the batch, so read every item: MyParcel can accept some and send a problem for others.
         $response = \MyParcelNL\Sdk\Services\Ecommerce\EcommerceApiFactory::make($connect)
             ->postWebhookOrder(requestBody: [$order]);
     } catch (\MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\Normalizer\ValidationException $exception) {
@@ -421,7 +421,7 @@ function pushOrder(\MyParcelNL\Sdk\Services\Connect\ConnectService $connect): vo
         $_SESSION['lastSourceId'] = $sourceId;
     }
 
-    flash($ok ? 'ok' : 'error', $title . ($ok ? ' accepted' : ' refused'), [
+    flash($ok ? 'ok' : 'error', $title . ($ok ? ' accepted' : ' not accepted'), [
         'sourceId'    => $sourceId,
         'status'      => $form['status'],
         'sent'        => json_encode($sent, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES),
