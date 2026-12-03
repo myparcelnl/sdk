@@ -304,13 +304,6 @@ paths:
                     const: invalid_dpop_proof
                 required:
                   - error
-        "415":
-          description: Unsupported media type. Send the request with Content-Type
-            application/json.
-          content:
-            application/problem+json:
-              schema:
-                $ref: "#/components/schemas/ProblemDetailsUnsupportedMediaType"
         "500":
           description: server_error. Problem details for an error outside the refresh.
           content:
@@ -345,7 +338,7 @@ paths:
         description: The orders to import.
         required: true
       responses:
-        "202": &ordersAccepted
+        "200":
           description: The request is successfully accepted. The result per item.
           content:
             application/json:
@@ -366,11 +359,6 @@ paths:
                     - $ref: "#/components/schemas/ProblemDetailsInvalidRequestSyntax"
                     - $ref: "#/components/schemas/ProblemDetailsInternalServerError"
                 $ref: "#/components/schemas/CommandResponseDeferredCreationalBody"
-        # A local change, not in the spec of `mypadev/oauth-connect-library`. The service answers
-        # an order push with HTTP 200, seen on acceptance on 2026-11-27. The spec says HTTP 202.
-        # @todo INT-2442: remove this response when the spec of the service has the 200 itself. OFF
-        # confirmed on 2026-12-03 that the service answers 200 and that the spec changes.
-        "200": *ordersAccepted
         "400":
           description: Invalid request syntax
           content:
@@ -421,7 +409,7 @@ paths:
         description: The products to import.
         required: true
       responses:
-        "202": &productsAccepted
+        "200":
           description: The request is successfully accepted. The result per item.
           content:
             application/json:
@@ -442,11 +430,6 @@ paths:
                     - $ref: "#/components/schemas/ProblemDetailsInvalidRequestSyntax"
                     - $ref: "#/components/schemas/ProblemDetailsInternalServerError"
                 $ref: "#/components/schemas/CommandResponseDeferredCreationalBody"
-        # A local change, the same as for `/webhook/orders`. The product push is not tested on
-        # acceptance.
-        # @todo INT-2442: remove this response when the spec of the service has the 200 itself. OFF
-        # confirmed on 2026-12-03 that the service answers 200 and that the spec changes.
-        "200": *productsAccepted
         "400":
           description: Invalid request syntax
           content:
@@ -993,6 +976,22 @@ components:
           additionalProperties: false
           description: Omits the sender's information from the shipping label, maintaining
             sender anonymity in the delivery process.
+        incoterms:
+          type: object
+          properties:
+            rule:
+              type: string
+              enum:
+                - DAP
+                - DAP_CLEARED
+                - DDP
+              description: The Incoterms rule of the shipment. It determines who pays the
+                import duties, VAT and customs clearance costs in the
+                destination country.
+          required:
+            - rule
+          description: Specifies the Incoterms that apply to the shipment. When omitted,
+            the default rule of the carrier applies.
         insurance:
           type: object
           properties:

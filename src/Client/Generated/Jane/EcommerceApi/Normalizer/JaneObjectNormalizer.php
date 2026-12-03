@@ -44,6 +44,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ShipmentOptionsHideSender::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ShipmentOptionsHideSenderNormalizer::class,
         
+        \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ShipmentOptionsIncoterms::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ShipmentOptionsIncotermsNormalizer::class,
+        
         \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ShipmentOptionsInsurance::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ShipmentOptionsInsuranceNormalizer::class,
         
         \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ShipmentOptionsNoTracking::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ShipmentOptionsNoTrackingNormalizer::class,
@@ -186,6 +188,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ShipmentOptionsFreshFoodNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ShipmentOptionsFreshFoodNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ShipmentOptionsFrozenNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ShipmentOptionsFrozenNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ShipmentOptionsHideSenderNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ShipmentOptionsHideSenderNormalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ShipmentOptionsIncotermsNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ShipmentOptionsIncotermsNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ShipmentOptionsInsuranceNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ShipmentOptionsInsuranceNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ShipmentOptionsNoTrackingNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ShipmentOptionsNoTrackingNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ShipmentOptionsOversizedPackageNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ShipmentOptionsOversizedPackageNormalizer(),

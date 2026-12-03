@@ -57,6 +57,10 @@ class ShipmentOptionsNormalizer implements DenormalizerInterface, NormalizerInte
             $object->hideSender = $this->denormalizer->denormalize($data['hideSender'], \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ShipmentOptionsHideSender::class, 'json', $context);
             unset($data['hideSender']);
         }
+        if (\array_key_exists('incoterms', $data)) {
+            $object->incoterms = $this->denormalizer->denormalize($data['incoterms'], \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ShipmentOptionsIncoterms::class, 'json', $context);
+            unset($data['incoterms']);
+        }
         if (\array_key_exists('insurance', $data)) {
             $object->insurance = $this->denormalizer->denormalize($data['insurance'], \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ShipmentOptionsInsurance::class, 'json', $context);
             unset($data['insurance']);
@@ -151,69 +155,73 @@ class ShipmentOptionsNormalizer implements DenormalizerInterface, NormalizerInte
             $normalized_4 = $data->hideSender === null ? null : $this->normalizer->normalize($data->hideSender, 'json', $context);
             $dataArray['hideSender'] = \is_iterable($normalized_4) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
+        if (array_key_exists('incoterms', get_object_vars($data))) {
+            $normalized_5 = $data->incoterms === null ? null : $this->normalizer->normalize($data->incoterms, 'json', $context);
+            $dataArray['incoterms'] = \is_iterable($normalized_5) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_5) : $normalized_5;
+        }
         if (array_key_exists('insurance', get_object_vars($data))) {
-            $normalized_5 = $data->insurance === null ? null : $this->normalizer->normalize($data->insurance, 'json', $context);
-            $dataArray['insurance'] = \is_iterable($normalized_5) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_5) : $normalized_5;
+            $normalized_6 = $data->insurance === null ? null : $this->normalizer->normalize($data->insurance, 'json', $context);
+            $dataArray['insurance'] = \is_iterable($normalized_6) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_6) : $normalized_6;
         }
         if (array_key_exists('noTracking', get_object_vars($data))) {
-            $normalized_6 = $data->noTracking === null ? null : $this->normalizer->normalize($data->noTracking, 'json', $context);
-            $dataArray['noTracking'] = \is_iterable($normalized_6) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_6) : $normalized_6;
+            $normalized_7 = $data->noTracking === null ? null : $this->normalizer->normalize($data->noTracking, 'json', $context);
+            $dataArray['noTracking'] = \is_iterable($normalized_7) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_7) : $normalized_7;
         }
         if (array_key_exists('oversizedPackage', get_object_vars($data))) {
-            $normalized_7 = $data->oversizedPackage === null ? null : $this->normalizer->normalize($data->oversizedPackage, 'json', $context);
-            $dataArray['oversizedPackage'] = \is_iterable($normalized_7) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_7) : $normalized_7;
+            $normalized_8 = $data->oversizedPackage === null ? null : $this->normalizer->normalize($data->oversizedPackage, 'json', $context);
+            $dataArray['oversizedPackage'] = \is_iterable($normalized_8) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_8) : $normalized_8;
         }
         if (array_key_exists('printReturnLabelAtDropOff', get_object_vars($data))) {
-            $normalized_8 = $data->printReturnLabelAtDropOff === null ? null : $this->normalizer->normalize($data->printReturnLabelAtDropOff, 'json', $context);
-            $dataArray['printReturnLabelAtDropOff'] = \is_iterable($normalized_8) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_8) : $normalized_8;
+            $normalized_9 = $data->printReturnLabelAtDropOff === null ? null : $this->normalizer->normalize($data->printReturnLabelAtDropOff, 'json', $context);
+            $dataArray['printReturnLabelAtDropOff'] = \is_iterable($normalized_9) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_9) : $normalized_9;
         }
         if (array_key_exists('priorityDelivery', get_object_vars($data))) {
-            $normalized_9 = $data->priorityDelivery === null ? null : $this->normalizer->normalize($data->priorityDelivery, 'json', $context);
-            $dataArray['priorityDelivery'] = \is_iterable($normalized_9) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_9) : $normalized_9;
+            $normalized_10 = $data->priorityDelivery === null ? null : $this->normalizer->normalize($data->priorityDelivery, 'json', $context);
+            $dataArray['priorityDelivery'] = \is_iterable($normalized_10) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_10) : $normalized_10;
         }
         if (array_key_exists('recipientOnlyDelivery', get_object_vars($data))) {
-            $normalized_10 = $data->recipientOnlyDelivery === null ? null : $this->normalizer->normalize($data->recipientOnlyDelivery, 'json', $context);
-            $dataArray['recipientOnlyDelivery'] = \is_iterable($normalized_10) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_10) : $normalized_10;
+            $normalized_11 = $data->recipientOnlyDelivery === null ? null : $this->normalizer->normalize($data->recipientOnlyDelivery, 'json', $context);
+            $dataArray['recipientOnlyDelivery'] = \is_iterable($normalized_11) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_11) : $normalized_11;
         }
         if (array_key_exists('requiresAgeVerification', get_object_vars($data))) {
-            $normalized_11 = $data->requiresAgeVerification === null ? null : $this->normalizer->normalize($data->requiresAgeVerification, 'json', $context);
-            $dataArray['requiresAgeVerification'] = \is_iterable($normalized_11) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_11) : $normalized_11;
+            $normalized_12 = $data->requiresAgeVerification === null ? null : $this->normalizer->normalize($data->requiresAgeVerification, 'json', $context);
+            $dataArray['requiresAgeVerification'] = \is_iterable($normalized_12) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_12) : $normalized_12;
         }
         if (array_key_exists('requiresCashOnDelivery', get_object_vars($data))) {
-            $normalized_12 = $data->requiresCashOnDelivery === null ? null : $this->normalizer->normalize($data->requiresCashOnDelivery, 'json', $context);
-            $dataArray['requiresCashOnDelivery'] = \is_iterable($normalized_12) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_12) : $normalized_12;
+            $normalized_13 = $data->requiresCashOnDelivery === null ? null : $this->normalizer->normalize($data->requiresCashOnDelivery, 'json', $context);
+            $dataArray['requiresCashOnDelivery'] = \is_iterable($normalized_13) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_13) : $normalized_13;
         }
         if (array_key_exists('requiresReceiptCode', get_object_vars($data))) {
-            $normalized_13 = $data->requiresReceiptCode === null ? null : $this->normalizer->normalize($data->requiresReceiptCode, 'json', $context);
-            $dataArray['requiresReceiptCode'] = \is_iterable($normalized_13) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_13) : $normalized_13;
+            $normalized_14 = $data->requiresReceiptCode === null ? null : $this->normalizer->normalize($data->requiresReceiptCode, 'json', $context);
+            $dataArray['requiresReceiptCode'] = \is_iterable($normalized_14) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_14) : $normalized_14;
         }
         if (array_key_exists('requiresSignature', get_object_vars($data))) {
-            $normalized_14 = $data->requiresSignature === null ? null : $this->normalizer->normalize($data->requiresSignature, 'json', $context);
-            $dataArray['requiresSignature'] = \is_iterable($normalized_14) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_14) : $normalized_14;
+            $normalized_15 = $data->requiresSignature === null ? null : $this->normalizer->normalize($data->requiresSignature, 'json', $context);
+            $dataArray['requiresSignature'] = \is_iterable($normalized_15) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_15) : $normalized_15;
         }
         if (array_key_exists('returnContributionFee', get_object_vars($data))) {
-            $normalized_15 = $data->returnContributionFee === null ? null : $this->normalizer->normalize($data->returnContributionFee, 'json', $context);
-            $dataArray['returnContributionFee'] = \is_iterable($normalized_15) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_15) : $normalized_15;
+            $normalized_16 = $data->returnContributionFee === null ? null : $this->normalizer->normalize($data->returnContributionFee, 'json', $context);
+            $dataArray['returnContributionFee'] = \is_iterable($normalized_16) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_16) : $normalized_16;
         }
         if (array_key_exists('returnOnFirstFailedDelivery', get_object_vars($data))) {
-            $normalized_16 = $data->returnOnFirstFailedDelivery === null ? null : $this->normalizer->normalize($data->returnOnFirstFailedDelivery, 'json', $context);
-            $dataArray['returnOnFirstFailedDelivery'] = \is_iterable($normalized_16) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_16) : $normalized_16;
+            $normalized_17 = $data->returnOnFirstFailedDelivery === null ? null : $this->normalizer->normalize($data->returnOnFirstFailedDelivery, 'json', $context);
+            $dataArray['returnOnFirstFailedDelivery'] = \is_iterable($normalized_17) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_17) : $normalized_17;
         }
         if (array_key_exists('sameDayDelivery', get_object_vars($data))) {
-            $normalized_17 = $data->sameDayDelivery === null ? null : $this->normalizer->normalize($data->sameDayDelivery, 'json', $context);
-            $dataArray['sameDayDelivery'] = \is_iterable($normalized_17) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_17) : $normalized_17;
+            $normalized_18 = $data->sameDayDelivery === null ? null : $this->normalizer->normalize($data->sameDayDelivery, 'json', $context);
+            $dataArray['sameDayDelivery'] = \is_iterable($normalized_18) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_18) : $normalized_18;
         }
         if (array_key_exists('saturdayDelivery', get_object_vars($data))) {
-            $normalized_18 = $data->saturdayDelivery === null ? null : $this->normalizer->normalize($data->saturdayDelivery, 'json', $context);
-            $dataArray['saturdayDelivery'] = \is_iterable($normalized_18) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_18) : $normalized_18;
+            $normalized_19 = $data->saturdayDelivery === null ? null : $this->normalizer->normalize($data->saturdayDelivery, 'json', $context);
+            $dataArray['saturdayDelivery'] = \is_iterable($normalized_19) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_19) : $normalized_19;
         }
         if (array_key_exists('scheduledCollection', get_object_vars($data))) {
-            $normalized_19 = $data->scheduledCollection === null ? null : $this->normalizer->normalize($data->scheduledCollection, 'json', $context);
-            $dataArray['scheduledCollection'] = \is_iterable($normalized_19) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_19) : $normalized_19;
+            $normalized_20 = $data->scheduledCollection === null ? null : $this->normalizer->normalize($data->scheduledCollection, 'json', $context);
+            $dataArray['scheduledCollection'] = \is_iterable($normalized_20) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_20) : $normalized_20;
         }
         if (array_key_exists('customLabelText', get_object_vars($data))) {
-            $normalized_20 = $data->customLabelText === null ? null : $this->normalizer->normalize($data->customLabelText, 'json', $context);
-            $dataArray['customLabelText'] = \is_iterable($normalized_20) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_20) : $normalized_20;
+            $normalized_21 = $data->customLabelText === null ? null : $this->normalizer->normalize($data->customLabelText, 'json', $context);
+            $dataArray['customLabelText'] = \is_iterable($normalized_21) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_21) : $normalized_21;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
