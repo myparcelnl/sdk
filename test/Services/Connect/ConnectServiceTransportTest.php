@@ -220,6 +220,18 @@ class ConnectServiceTransportTest extends ConnectServiceTestCase
         self::assertSame(2, $this->callCount(), 'the call went out once more with the nonce');
     }
 
+    public function testWithoutAClientOfYourOwnTheServiceUsesTheTimeoutsOfTheSdk(): void
+    {
+        // The default client stops a call when no data arrives for 10 seconds, or after 60
+        // seconds in total, as every client that the SDK creates.
+        $service = new ConnectService($this->config(), $this->storage);
+        $client  = (new \ReflectionProperty($service, 'http'))->getValue($service);
+        $options = (new \ReflectionProperty($client, 'defaultOptions'))->getValue($client);
+
+        self::assertSame(10.0, $options['timeout']);
+        self::assertSame(60.0, $options['max_duration']);
+    }
+
     public function testAPluginNameGoesInFrontOfTheSdkUserAgent(): void
     {
         // The same setUserAgentForProposition() the other services take, so a MyParcel log line
