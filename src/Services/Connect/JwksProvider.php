@@ -51,6 +51,8 @@ final class JwksProvider
     private $http;
 
     /**
+     * Create the provider of the keys that MyParcel signs its commands with.
+     *
      * @param ConnectConfig        $config  The same config as ConnectService: it picks the host.
      * @param JwksStorageInterface $storage Your own implementation. See {@see JwksStorageInterface}.
      * @param HttpClientInterface|null $http The HTTP client the fetch goes out on. Pass one to set a

@@ -75,6 +75,8 @@ final class CommandRequestVerifier
     private $keys;
 
     /**
+     * Create the verifier for the commands that MyParcel sends to one connected shop.
+     *
      * @param ConnectService       $connect     Holds the stored connection id and command endpoint,
      *                                          and the config that names the host the keys come from.
      * @param JwksStorageInterface $jwksStorage Your own implementation. See {@see JwksStorageInterface}.
