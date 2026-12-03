@@ -125,6 +125,18 @@ final class JwksProviderTest extends TestCase
         }
     }
 
+    public function testWithoutAClientOfYourOwnTheFetchUsesTheTimeoutsOfTheSdk(): void
+    {
+        // The default client stops a fetch when no data arrives for 10 seconds, or after 60
+        // seconds in total, as every client that the SDK creates.
+        $provider = new JwksProvider(new ConnectConfig(ConnectPlatform::SHOPIFY, 'an encryption key'), $this->storage);
+        $client   = (new \ReflectionProperty($provider, 'http'))->getValue($provider);
+        $options  = (new \ReflectionProperty($client, 'defaultOptions'))->getValue($client);
+
+        self::assertSame(10.0, $options['timeout']);
+        self::assertSame(60.0, $options['max_duration']);
+    }
+
     public function testAnUnknownKidWithinAMinuteOfTheLastFetchIsNullWithoutARequest(): void
     {
         $this->seed([], time() - 59);
