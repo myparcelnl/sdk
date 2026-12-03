@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace MyParcelNL\Sdk\Test\Services\Connect;
 
 use Jane\Component\OpenApiRuntime\Client\Plugin\AuthenticationRegistry;
+use Jane\Component\OpenApiRuntime\Client\Plugin\ServerUrlHttpClient;
 use MyParcelNL\Sdk\Exception\ConnectException;
 use MyParcelNL\Sdk\Services\Connect\ConnectService;
 use MyParcelNL\Sdk\Services\Connect\DpopAuthentication;
 use MyParcelNL\Sdk\Services\Connect\TokenRefreshHttpClient;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
+use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 /**
@@ -19,7 +21,9 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
  */
 final class TokenRefreshHttpClientTest extends ConnectServiceTestCase
 {
-    private const RESOURCE = self::HOST . '/webhook/orders';
+    private const URI = '/webhook/orders';
+
+    private const RESOURCE = self::HOST . self::URI;
 
     private const ORDERS = '[{"sourceId":"order-42"}]';
 
@@ -66,7 +70,8 @@ final class TokenRefreshHttpClientTest extends ConnectServiceTestCase
     public function testTheSecondAttemptIsTheSameRequest(): void
     {
         $this->client([self::answer(401), self::answer(202)], [$this->refreshResponse()])
-            ->request('POST', self::RESOURCE, self::SIGNED + ['body' => self::ORDERS]);
+            ->request('POST', self::RESOURCE, self::SIGNED + ['body' => self::ORDERS])
+            ->getStatusCode();
 
         self::assertSame(self::ORDERS, $this->sent[0]['body']);
         self::assertSame($this->sent[0]['body'], $this->sent[1]['body'], 'the same body, not an empty one');
@@ -119,14 +124,29 @@ final class TokenRefreshHttpClientTest extends ConnectServiceTestCase
         self::assertSame(0, $this->callCount(), 'no refresh');
     }
 
-    public function testABodyThatCannotGoOutTwiceGivesThe401Back(): void
+    public function testASeekableStreamIsRewoundAndSentAgain(): void
     {
-        // The first attempt reads a stream to the end, so a second attempt would send no orders.
+        // The first attempt reads the stream to the end. Without the rewind the second attempt
+        // sends no orders, and a push without orders looks like a success.
         $stream = fopen('php://memory', 'r+');
         fwrite($stream, self::ORDERS);
         rewind($stream);
 
-        $response = $this->client([self::answer(401)])->request('POST', self::RESOURCE, self::SIGNED + ['body' => $stream]);
+        $response = $this->client([self::answer(401), self::answer(202)], [$this->refreshResponse()])
+            ->request('POST', self::RESOURCE, self::SIGNED + ['body' => $stream]);
+
+        self::assertSame(202, $response->getStatusCode());
+        self::assertSame(self::ORDERS, $this->sent[0]['body']);
+        self::assertSame(self::ORDERS, $this->sent[1]['body'], 'the same body, not an empty one');
+    }
+
+    public function testABodyThatCannotGoOutTwiceGivesThe401Back(): void
+    {
+        $body = (static function (): \Generator {
+            yield self::ORDERS;
+        })();
+
+        $response = $this->client([self::answer(401)])->request('POST', self::RESOURCE, self::SIGNED + ['body' => $body]);
 
         self::assertSame(401, $response->getStatusCode());
         self::assertCount(1, $this->sent, 'no second attempt');
@@ -145,13 +165,16 @@ final class TokenRefreshHttpClientTest extends ConnectServiceTestCase
     public function testARevokedConnectionThrowsAndDoesNotSendAgain(): void
     {
         // invalid_grant on a refresh means that MyParcel no longer has this connection.
-        $client = $this->client([self::answer(401)], [self::errorResponse(400, 'invalid_grant')]);
+        $response = $this->client([self::answer(401)], [self::errorResponse(400, 'invalid_grant')])
+            ->request('POST', self::RESOURCE, self::SIGNED + ['body' => self::ORDERS]);
 
         try {
-            $client->request('POST', self::RESOURCE, self::SIGNED + ['body' => self::ORDERS]);
+            $response->getStatusCode();
             self::fail('The 401 came back although the connection is revoked.');
-        } catch (ConnectException $exception) {
-            self::assertSame('invalid_grant', $exception->getErrorCode());
+        } catch (TransportExceptionInterface $exception) {
+            $previous = $exception->getPrevious();
+            self::assertInstanceOf(ConnectException::class, $previous);
+            self::assertSame('invalid_grant', $previous->getErrorCode());
         }
 
         self::assertCount(1, $this->sent);
@@ -173,11 +196,7 @@ final class TokenRefreshHttpClientTest extends ConnectServiceTestCase
         $connect = new ConnectService($this->config(), $this->storage, $this->httpAnswering($this->refreshResponse()));
         $client  = $this->signedClient($this->mock([self::answer(401), self::answer(202)]), $connect);
 
-        // The generated client marks a secured operation in this way.
-        $client->request('POST', self::RESOURCE, [
-            'body'  => self::ORDERS,
-            'extra' => [AuthenticationRegistry::SCOPES_OPTION => ['dpop']],
-        ]);
+        $client->request('POST', self::URI, self::SIGNED + ['body' => self::ORDERS])->getStatusCode();
 
         self::assertCount(2, $this->sent);
         self::assertNotSame(
@@ -192,16 +211,45 @@ final class TokenRefreshHttpClientTest extends ConnectServiceTestCase
         );
     }
 
+    public function testTheRetryWorksWhenTheCallerReadsTheResponsesWithStream(): void
+    {
+        // Jane reads concurrent calls with stream(). Both requests go out before an answer is read.
+        $client    = $this->client([self::answer(401), self::answer(202, '[{"status":202}]'), self::answer(202, '[{"status":202}]')], [$this->refreshResponse()]);
+        $responses = [
+            $client->request('POST', self::RESOURCE, self::SIGNED + ['body' => self::ORDERS]),
+            $client->request('POST', self::RESOURCE, self::SIGNED + ['body' => self::ORDERS]),
+        ];
+
+        $content = [];
+        foreach ($client->stream($responses) as $response => $chunk) {
+            $content[spl_object_id($response)] = ($content[spl_object_id($response)] ?? '') . $chunk->getContent();
+        }
+
+        self::assertSame(202, $responses[0]->getStatusCode());
+        self::assertSame(202, $responses[1]->getStatusCode());
+        self::assertSame(['[{"status":202}]', '[{"status":202}]'], array_values($content));
+        self::assertCount(3, $this->sent, 'one more attempt for the 401');
+        self::assertSame(1, $this->callCount(), 'one refresh');
+    }
+
     /**
-     * The two clients of the e-commerce client together: the one that signs a request, and the one
-     * that sends a request once more after a 401. The second one is on the outside, so a second
-     * attempt goes through the signing again.
+     * The clients of the e-commerce client together, in the order of Jane. The client that sends a
+     * request once more after a 401 is on the outside, so a second attempt goes through the
+     * signing again.
      */
     private function signedClient(HttpClientInterface $base, ConnectService $connect): HttpClientInterface
     {
-        $signing = new AuthenticationRegistry([new DpopAuthentication($connect)]);
+        $plugins = [
+            new ServerUrlHttpClient(self::HOST),
+            new AuthenticationRegistry([new DpopAuthentication($connect, self::HOST)]),
+            static fn (HttpClientInterface $client): HttpClientInterface => new TokenRefreshHttpClient($client, $connect),
+        ];
 
-        return new TokenRefreshHttpClient($signing($base), $connect);
+        foreach ($plugins as $plugin) {
+            $base = $plugin($base);
+        }
+
+        return $base;
     }
 
     /**
@@ -229,12 +277,36 @@ final class TokenRefreshHttpClientTest extends ConnectServiceTestCase
             $this->sent[] = [
                 'method'  => $method,
                 'url'     => $url,
-                'body'    => $options['body'] ?? null,
+                'body'    => self::read($options['body'] ?? null),
                 'headers' => $options['normalized_headers'] ?? [],
             ];
 
             return array_shift($answers);
         });
+    }
+
+    /**
+     * The body as text. Reading a stream moves it to the end, as sending it does.
+     *
+     * @param  mixed $body
+     * @return mixed
+     */
+    private static function read($body)
+    {
+        if (is_resource($body)) {
+            return stream_get_contents($body);
+        }
+
+        if (!$body instanceof \Closure) {
+            return $body;
+        }
+
+        $text = '';
+        while ('' !== $part = $body(16372)) {
+            $text .= $part;
+        }
+
+        return $text;
     }
 
     private static function answer(int $status, string $body = '{"message":"Unauthorized"}'): MockResponse
