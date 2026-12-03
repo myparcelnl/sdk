@@ -13,23 +13,24 @@ use MyParcelNL\Sdk\Model\Connect\ConnectState;
 use MyParcelNL\Sdk\Model\Connect\ConnectToken;
 use MyParcelNL\Sdk\Services\Connect\ConnectService;
 use MyParcelNL\Sdk\Support\Str;
-use MyParcelNL\Sdk\Test\Bootstrap\AnswersHttp;
-use MyParcelNL\Sdk\Test\Bootstrap\Http\Request;
-use MyParcelNL\Sdk\Test\Bootstrap\Http\Response;
 use MyParcelNL\Sdk\Test\Bootstrap\InMemoryConnectStorage;
+use MyParcelNL\Sdk\Test\Bootstrap\MocksHttpClient;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
 use RuntimeException;
+use Symfony\Component\HttpClient\Response\JsonMockResponse;
+use Symfony\Component\HttpClient\Response\MockResponse;
 
 /**
  * Shared setup for the ConnectService tests: an in-memory storage, a known key pair, and an HTTP
  * client whose answers the test queues.
  *
- * Queue what MyParcel would answer, then read what went out with request() or proofClaims(). Time is
- * the real clock, so assert an expiry with assertExpiresIn() rather than against a fixed value.
+ * Queue what MyParcel would answer, then read what went out with request(), header() or
+ * proofClaims(). Time is the real clock, so assert an expiry with assertExpiresIn() rather than
+ * against a fixed value.
  */
 abstract class ConnectServiceTestCase extends TestCase
 {
-    use AnswersHttp;
+    use MocksHttpClient;
 
     protected const KEY = 'an encryption key';
 
@@ -68,8 +69,8 @@ abstract class ConnectServiceTestCase extends TestCase
     {
         parent::setUp();
 
-        $this->storage = new InMemoryConnectStorage();
-        $this->history = [];
+        $this->storage  = new InMemoryConnectStorage();
+        $this->requests = [];
     }
 
     protected function config(): ConnectConfig
@@ -81,21 +82,21 @@ abstract class ConnectServiceTestCase extends TestCase
      * A service whose HTTP client answers with what you queue, in order. Queue nothing and it
      * answers one successful exchange.
      *
-     * @param \MyParcelNL\Sdk\Test\Bootstrap\Http\Response|\Throwable ...$answers
+     * @param MockResponse|callable(): MockResponse ...$answers
      */
-    protected function service(...$answers): ConnectService
+    protected function service(MockResponse|callable ...$answers): ConnectService
     {
         return new ConnectService(
             $this->config(),
             $this->storage,
-            $this->httpAnswering(...($answers ?: [$this->tokenResponse()]))
+            $this->answering(...($answers ?: [$this->tokenResponse()]))
         );
     }
 
     /**
      * What /connect/token answers.
      */
-    protected function tokenResponse(?string $dpopNonce = null, ?string $thumbprint = null): Response
+    protected function tokenResponse(?string $dpopNonce = null, ?string $thumbprint = null): MockResponse
     {
         return self::jsonBody(
             200,
@@ -107,7 +108,7 @@ abstract class ConnectServiceTestCase extends TestCase
     /**
      * What /connect/refresh answers: the same fields, minus the connectionId it issued once.
      */
-    protected function refreshResponse(?string $dpopNonce = null, ?string $thumbprint = null): Response
+    protected function refreshResponse(?string $dpopNonce = null, ?string $thumbprint = null): MockResponse
     {
         return self::jsonBody(200, $this->tokenFields($thumbprint), self::nonceHeader($dpopNonce));
     }
@@ -141,7 +142,7 @@ abstract class ConnectServiceTestCase extends TestCase
      *
      * @param array<string, string> $headers
      */
-    protected static function errorResponse(int $status, string $error, array $headers = []): Response
+    protected static function errorResponse(int $status, string $error, array $headers = []): MockResponse
     {
         return self::jsonBody($status, ['error' => $error], $headers);
     }
@@ -149,7 +150,7 @@ abstract class ConnectServiceTestCase extends TestCase
     /**
      * MyParcel refusing a proof until it carries the nonce it names.
      */
-    protected static function nonceDemand(string $nonce = 'server-issued-nonce'): Response
+    protected static function nonceDemand(string $nonce = 'server-issued-nonce'): MockResponse
     {
         return self::errorResponse(400, 'use_dpop_nonce', ['DPoP-Nonce' => $nonce]);
     }
@@ -210,9 +211,9 @@ abstract class ConnectServiceTestCase extends TestCase
     /**
      * Run a whole connect flow and return the state it produced.
      *
-     * @param \MyParcelNL\Sdk\Test\Bootstrap\Http\Response|\Throwable ...$answers What /connect/token answers.
+     * @param MockResponse|callable(): MockResponse ...$answers What /connect/token answers.
      */
-    protected function connect(...$answers): ConnectState
+    protected function connect(MockResponse|callable ...$answers): ConnectState
     {
         // The known key, so the token the answer carries is bound to a thumbprint the test can name.
         if (null === $this->storage->row('installation')) {
@@ -232,23 +233,21 @@ abstract class ConnectServiceTestCase extends TestCase
 
     protected function callCount(): int
     {
-        return count($this->history);
+        return count($this->requests);
     }
 
     /**
-     * @param array<int, array{request: Request, response: mixed}>|null $history Defaults to
-     *                                                                                   the connect
-     *                                                                                   client's.
+     * A request that went out, with its method, its URL and its options.
+     *
+     * @return array{method: string, url: string, options: array<string, mixed>}
      */
-    protected function request(int $index, ?array $history = null): Request
+    protected function request(int $index): array
     {
-        $history = $history ?? $this->history;
-
-        if (!isset($history[$index])) {
-            throw new RuntimeException(sprintf('There was no call %d, only %d', $index, count($history)));
+        if (!isset($this->requests[$index])) {
+            throw new RuntimeException(sprintf('There was no call %d, only %d', $index, count($this->requests)));
         }
 
-        return $history[$index]['request'];
+        return $this->requests[$index];
     }
 
     /**
@@ -258,17 +257,19 @@ abstract class ConnectServiceTestCase extends TestCase
      */
     protected function proofClaims(int $index): array
     {
-        return self::dpopClaimsOf($this->request($index));
+        $this->request($index);
+
+        return self::claimsOfProof((string) $this->header('dpop', $index));
     }
 
     /**
-     * The claims of the proof on one request.
+     * The claims of a DPoP proof.
      *
      * @return array<string, mixed>
      */
-    protected static function dpopClaimsOf(Request $request): array
+    protected static function claimsOfProof(string $proof): array
     {
-        $segments = explode('.', $request->getHeaderLine('DPoP'));
+        $segments = explode('.', $proof);
 
         return (array) json_decode(Str::base64UrlDecode($segments[1] ?? ''), true);
     }
@@ -297,11 +298,11 @@ abstract class ConnectServiceTestCase extends TestCase
     }
 
     /**
-     * @param  array<string, mixed>  $body
-     * @param  array<string, string> $headers
+     * @param  array<string, mixed>           $body
+     * @param  array<string, string|string[]> $headers
      */
-    protected static function jsonBody(int $status, array $body, array $headers = []): Response
+    protected static function jsonBody(int $status, array $body, array $headers = []): MockResponse
     {
-        return new Response($status, $headers + ['Content-Type' => 'application/json'], (string) json_encode($body));
+        return new JsonMockResponse($body, ['http_code' => $status, 'response_headers' => $headers]);
     }
 }
