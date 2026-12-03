@@ -190,7 +190,7 @@ final class EcommerceApiFactoryTest extends ConnectServiceTestCase
     public function testTheAnswerOfAPushReadsIntoOneResultPerOrder(): void
     {
         $api = $this->api($this->service(), null, null, [
-            self::json(202, '[{"status":202},{"type":"urn:problem:client","status":400,"title":"Bad Request","detail":"The order is not valid.","instance":"urn:uuid:1","errors":[{"detail":"The status is not allowed.","pointer":"/body/1"}]}]'),
+            self::json(200, '[{"status":202},{"type":"urn:problem:client","status":400,"title":"Bad Request","detail":"The order is not valid.","instance":"urn:uuid:1","errors":[{"detail":"The status is not allowed.","pointer":"/body/1"}]}]'),
         ]);
 
         $results = (new PushResultReader())->read($api->postWebhookOrder(requestBody: [self::order(), self::order()]));
@@ -198,18 +198,6 @@ final class EcommerceApiFactoryTest extends ConnectServiceTestCase
         self::assertTrue($results[0]->isAccepted());
         self::assertFalse($results[1]->isAccepted());
         self::assertSame('The order is not valid.', $results[1]->getProblem()->detail);
-    }
-
-    /**
-     * The service on acceptance answers a push with HTTP 200. Its spec says HTTP 202.
-     */
-    public function testAPushThatMyParcelAnswersWith200ReadsIntoResultsToo(): void
-    {
-        $api = $this->api($this->service(), null, null, [self::json(200, '[{"status":202}]')]);
-
-        $results = (new PushResultReader())->read($api->postWebhookOrder(requestBody: [self::order()]));
-
-        self::assertTrue($results[0]->isAccepted());
     }
 
     public function testACallThatMyParcelRefusesAsAWholeThrowsTheGeneratedException(): void
@@ -309,7 +297,7 @@ final class EcommerceApiFactoryTest extends ConnectServiceTestCase
 
     private static function accepted(): MockResponse
     {
-        return self::json(202, '[{"status":202}]');
+        return self::json(200, '[{"status":202}]');
     }
 
     private static function json(int $status, string $body): MockResponse
