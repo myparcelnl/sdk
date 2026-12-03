@@ -129,8 +129,8 @@ orders are pushed.
 Connect covers the order push, `POST /webhook/orders`, and the product push,
 `POST /webhook/products`. Every other service in this SDK still takes an API key.
 
-See [MyParcel Connect in the PHP SDK v12 guide] on the developer portal for how to use it. `dev/connect-poc` in this repository is
-a page that runs the whole flow.
+See [MyParcel Connect in the PHP SDK v12 guide] on the developer portal for how to use it.
+`dev/connect-poc` in this repository is a page that runs the whole flow.
 
 ### Pushing orders
 
