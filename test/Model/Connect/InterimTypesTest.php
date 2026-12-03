@@ -166,11 +166,13 @@ class InterimTypesTest extends TestCase
         self::assertSame('+00:00', $refreshExpiresAt->getTimezone()->getName());
     }
 
-    public function testTokenResponseAcceptsAnExpiryThatArrivesAsAString(): void
+    public function testTokenResponseRejectsAnExpiryThatArrivesAsAString(): void
     {
-        $response = ConnectTokenResponse::fromRefresh(self::refreshBody(['expiresIn' => '3600']));
+        // The spec types expiresIn as an integer, and the check runs on the body as MyParcel sent it.
+        $this->expectException(ConnectException::class);
+        $this->expectExceptionMessage('[expiresIn] This value should be of type integer.');
 
-        self::assertSame(3600, $response->getExpiresIn());
+        ConnectTokenResponse::fromRefresh(self::refreshBody(['expiresIn' => '3600']));
     }
 
     /**
@@ -178,8 +180,8 @@ class InterimTypesTest extends TestCase
      */
     public function testTokenResponseRejectsAnExpiryItCannotUse($expiresIn): void
     {
-        // The spec puts exclusiveMinimum 0 on expiresIn, but the generated model only checks for
-        // null, so this is the one field the wrapper still guards itself.
+        // The spec puts exclusiveMinimum 0 on expiresIn. The generated check refuses 0 and below, and
+        // a value that is not a number fails on the type of the spec.
         $this->expectException(ConnectException::class);
 
         ConnectTokenResponse::fromRefresh(self::refreshBody(['expiresIn' => $expiresIn]));

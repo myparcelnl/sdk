@@ -8,11 +8,13 @@ use DateTimeImmutable;
 use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectRefreshPostResponse200;
 use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectTokenPostResponse200;
 use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\JaneObjectNormalizer;
-use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\Normalizer\ValidationException;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\Normalizer\ValidatorRegistry;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ConnectRefreshPostResponse200Constraint;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ConnectTokenPostResponse200Constraint;
 use MyParcelNL\Sdk\Exception\ConnectException;
 use Symfony\Component\Serializer\Normalizer\ArrayDenormalizer;
 use Symfony\Component\Serializer\Serializer;
-use Throwable;
+use Symfony\Component\Validator\Constraint;
 
 /**
  * What /connect/token and /connect/refresh answer with.
@@ -68,7 +70,7 @@ final class ConnectTokenResponse
     public static function fromExchange(array $body, ?string $dpopNonce = null): self
     {
         /** @var ConnectTokenPostResponse200 $model */
-        $model = self::read($body, ConnectTokenPostResponse200::class);
+        $model = self::read($body, ConnectTokenPostResponse200::class, new ConnectTokenPostResponse200Constraint());
 
         return new self($model, $model->connectionId, $dpopNonce);
     }
@@ -82,7 +84,11 @@ final class ConnectTokenResponse
      */
     public static function fromRefresh(array $body, ?string $dpopNonce = null): self
     {
-        return new self(self::read($body, ConnectRefreshPostResponse200::class), null, $dpopNonce);
+        return new self(
+            self::read($body, ConnectRefreshPostResponse200::class, new ConnectRefreshPostResponse200Constraint()),
+            null,
+            $dpopNonce
+        );
     }
 
     public function getAccessToken(): string
@@ -91,7 +97,7 @@ final class ConnectTokenResponse
     }
 
     /**
-     * Null on a refresh: the `connectionId` is issued once, at the exchange.
+     * Null on a refresh answer. The value from the exchange stays valid, so keep the stored one.
      */
     public function getConnectionId(): ?string
     {
@@ -99,7 +105,7 @@ final class ConnectTokenResponse
     }
 
     /**
-     * Seconds until the access token expires, counted from when MyParcel issued it.
+     * How long the access token lasts, in seconds from now.
      */
     public function getExpiresIn(): int
     {
@@ -107,7 +113,7 @@ final class ConnectTokenResponse
     }
 
     /**
-     * When the access token expires, in UTC.
+     * Get when the access token expires, in UTC.
      */
     public function getExpiresAt(): DateTimeImmutable
     {
@@ -115,7 +121,7 @@ final class ConnectTokenResponse
     }
 
     /**
-     * Seconds until the refresh token expires, counted from when MyParcel issued it.
+     * Get how long the refresh token lasts, in seconds from now.
      */
     public function getRefreshExpiresIn(): int
     {
@@ -123,8 +129,7 @@ final class ConnectTokenResponse
     }
 
     /**
-     * When the refresh token expires, in UTC. After this moment a refresh fails and the shop has
-     * to connect again.
+     * Get when the refresh token expires, in UTC.
      */
     public function getRefreshExpiresAt(): DateTimeImmutable
     {
@@ -136,16 +141,19 @@ final class ConnectTokenResponse
         return $this->model->scope;
     }
 
+    /**
+     * Get the DPoP-Nonce header, when MyParcel sent one. Store it and put it in the next proof.
+     */
     public function getDpopNonce(): ?string
     {
         return $this->dpopNonce;
     }
 
     /**
-     * Read a body into its generated model and check it against the spec.
+     * Check a body against the spec, and read it into its generated model.
      *
-     * The generated models check a value when it goes out, not when it comes in. So this normalizes
-     * the model that it read: that runs the check of the spec on what MyParcel sent.
+     * The generated models check a value when it goes out, not when it comes in. So this runs the
+     * generated constraint of the spec on the body that MyParcel sent, before it reads the body.
      *
      * This is stricter than the other reads of the SDK, which keep a value that the spec does not
      * have. The SDK sends the token as a DPoP token, so it refuses an answer with another
@@ -156,31 +164,22 @@ final class ConnectTokenResponse
      * @return object
      * @throws \MyParcelNL\Sdk\Exception\ConnectException
      */
-    private static function read(array $body, string $class)
+    private static function read(array $body, string $class, Constraint $constraint)
     {
-        $serializer = new Serializer([new ArrayDenormalizer(), new JaneObjectNormalizer()]);
+        $violations = ValidatorRegistry::get()->validate($body, $constraint);
 
-        try {
-            $model = $serializer->denormalize($body, $class);
-
-            $serializer->normalize($model, 'json');
-        } catch (ValidationException $exception) {
+        if ($violations->count() > 0) {
             $problems = [];
 
-            foreach ($exception->getViolationList() as $violation) {
+            foreach ($violations as $violation) {
                 $problems[] = trim($violation->getPropertyPath() . ' ' . $violation->getMessage());
             }
 
             throw ConnectException::invalidArgument(
                 sprintf('MyParcel returned an unusable token: %s', implode('; ', $problems))
             );
-        } catch (Throwable $exception) {
-            // A field with the wrong type, such as text where the spec has a number.
-            throw ConnectException::invalidArgument(
-                sprintf('MyParcel returned an unusable token: %s', $exception->getMessage())
-            );
         }
 
-        return $model;
+        return (new Serializer([new ArrayDenormalizer(), new JaneObjectNormalizer()]))->denormalize($body, $class);
     }
 }
