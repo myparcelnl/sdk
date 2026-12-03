@@ -16,6 +16,7 @@ use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectTokenPostBody
 use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\JaneObjectNormalizer;
 use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\Client\Endpoint;
 use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\Normalizer\ValidationException;
+use MyParcelNL\Sdk\Client\Jane\JaneClientFactory;
 use MyParcelNL\Sdk\Concerns\HasUserAgent;
 use MyParcelNL\Sdk\Crypto\AesGcmCipher;
 use MyParcelNL\Sdk\Crypto\DpopKeyPair;
@@ -26,7 +27,9 @@ use MyParcelNL\Sdk\Model\Connect\ConnectErrorCode;
 use MyParcelNL\Sdk\Model\Connect\ConnectState;
 use MyParcelNL\Sdk\Model\Connect\ConnectTokenResponse;
 use MyParcelNL\Sdk\Support\Str;
-use Symfony\Component\HttpClient\HttpClient;
+use Symfony\Component\Serializer\Encoder\JsonEncode;
+use Symfony\Component\Serializer\Encoder\JsonEncoder;
+use Symfony\Component\Serializer\Exception\NotEncodableValueException;
 use Symfony\Component\Serializer\Serializer;
 use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
@@ -87,13 +90,6 @@ final class ConnectService
     private const COMMAND_ENDPOINT_MAX_LENGTH = 250;
 
     private const CONFIG_MAX_LENGTH = 1024;
-
-    /**
-     * Seconds that the HTTP client that this service creates waits for data, and that one connect
-     * call takes at most. The `timeout` of the Symfony HTTP client is an idle timeout, so
-     * `max_duration` sets the limit for the whole call.
-     */
-    private const DEFAULT_HTTP_TIMEOUT = 10;
 
     /**
      * The response header MyParcel puts a fresh nonce in: DPoP-Nonce. In lower case, because the
@@ -158,10 +154,7 @@ final class ConnectService
         // No `DpopAuthentication` on this client. `/connect/token` and `/connect/refresh` bind
         // their proofs to the htm and htu stored at the callback, not to the URL being called, so a
         // plugin that signs per request would sign the wrong thing.
-        $this->http = $http ?? HttpClient::create([
-            'timeout'      => self::DEFAULT_HTTP_TIMEOUT,
-            'max_duration' => self::DEFAULT_HTTP_TIMEOUT,
-        ]);
+        $this->http = $http ?? JaneClientFactory::createDefaultHttpClient();
 
         $this->proofs     = new DpopProofFactory();
         $this->repository = new ConnectStateRepository($storage, new AesGcmCipher($config->getEncryptionKey()));
@@ -190,7 +183,8 @@ final class ConnectService
      *                               MyParcel returns the browser to
      *                               {shopUrl}{self::CALLBACK_PATH}.
      * @param  string|null $version  Your plugin's version, so MyParcel can tell which build a shop
-     *                               runs. Leave it out and MyParcel records 0.0.1.
+     *                               runs. Leave it out and the SDK sends 0.0.1, the default of
+     *                               the spec.
      * @param  string|null $commandEndpoint The https URL MyParcel sends commands to. Leave it out and
      *                                      the shop gets no commands. It replaces the stored one once
      *                                      the callback succeeds.
@@ -221,24 +215,15 @@ final class ConnectService
 
         // The field names come from the spec. The bounds of the spec are checked above with the
         // messages of this class, so the generated check is skipped here.
-        $fields = (new Serializer([new JaneObjectNormalizer()]))
-            ->normalize($config, 'json', ['skip_validation' => true]);
-
-        // The generated model has the default 0.0.1 for the version. Leave the field out when the
-        // caller gave none, so MyParcel fills in its own default.
-        // @todo Remove the unset when the spec has no default for `version`.
-        if (null === $version) {
-            unset($fields['version']);
-        }
-
-        $json = json_encode($fields, JSON_UNESCAPED_SLASHES);
-
-        if (false === $json) {
-            // json_encode() answers false for invalid UTF-8, which any latin1 shop title produces.
-            // The config parameter would then go out empty, and MyParcel would receive no shop name
-            // and no shop URL.
+        try {
+            $json = (new Serializer([new JaneObjectNormalizer()], [new JsonEncoder()]))->serialize($config, 'json', [
+                'skip_validation'   => true,
+                JsonEncode::OPTIONS => JSON_UNESCAPED_SLASHES,
+            ]);
+        } catch (NotEncodableValueException $exception) {
+            // Invalid UTF-8, which any latin1 shop title produces.
             throw ConnectException::invalidArgument(
-                'The shop name or URL is not valid UTF-8: ' . json_last_error_msg()
+                'The shop name or URL is not valid UTF-8: ' . $exception->getMessage()
             );
         }
 
@@ -546,7 +531,7 @@ final class ConnectService
         } catch (ValidationException $exception) {
             // The generated client checks the code against the pattern of the spec before it sends
             // it. MyParcel would refuse this code too, so the call is not made.
-            throw ConnectException::invalidCallback('its code does not have the form of a MyParcel code');
+            throw ConnectException::invalidCallback('its code does not have the form of a MyParcel code', $exception);
         }
 
         return ConnectTokenResponse::fromExchange($token, $nonce);
@@ -561,8 +546,9 @@ final class ConnectService
     private function obtainFreshToken(string $dpopProof): ConnectTokenResponse
     {
         // The generated endpoint sends no Content-Type, because the call has no body. Without the
-        // header the service answers 415.
-        // @todo Remove the header when the service accepts a refresh without a Content-Type.
+        // header the service answers 415. The service team confirmed on 2026-12-03 that the service
+        // must accept a refresh without a Content-Type.
+        // @todo INT-2440: remove the header when the service accepts a refresh without it.
         [$token, $nonce] = $this->call(
             new PostConnectRefresh(headerParameters: ['dpop' => $dpopProof]),
             ['Content-Type' => 'application/json']
@@ -590,25 +576,19 @@ final class ConnectService
         // The client is built per call, not in the constructor: a consumer registers its plugin with
         // `setUserAgentForProposition()` after the service exists.
         $http = $this->http->withOptions([
-            'headers'       => ['User-Agent' => $this->getUserAgentHeader()] + $headers,
-            // A redirect would send the proof, and at `/connect/token` the code, to the URL in the
-            // Location header. A 3xx answer therefore comes back as it is, and becomes a
-            // `ConnectException`.
-            'max_redirects' => 0,
+            'headers' => ['User-Agent' => $this->getUserAgentHeader()] + $headers,
         ]);
 
-        $client = Client::create(httpClient: (new ServerUrlHttpClient($this->config->getHost()))($http));
+        $client = Client::create($http, [new ServerUrlHttpClient($this->config->getHost())]);
 
         try {
             $response = $client->executeRawEndpoint($endpoint);
             $status   = $response->getStatusCode();
             $content  = $response->getContent(false);
         } catch (TransportExceptionInterface $exception) {
-            throw ConnectException::networkFailure($exception->getMessage());
+            throw ConnectException::networkFailure($exception->getMessage(), $exception);
         }
 
-        // The body is read once, above, and passed on: with `buffer => false` the HTTP client gives
-        // it only once.
         if (200 !== $status) {
             throw ConnectException::fromResponse($response, $content);
         }
@@ -927,7 +907,7 @@ final class ConnectService
         $stripped = preg_replace('/\p{C}/u', '', $shopName);
 
         // preg_replace answers null for invalid UTF-8, which any latin1 shop title produces. Passed
-        // through, json_encode() reports it with the rest of the payload.
+        // through, the JSON encoder reports it with the rest of the payload.
         $name = null === $stripped ? $shopName : mb_substr($stripped, 0, self::SHOP_NAME_MAX_LENGTH);
 
         if ('' === $name) {

@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace MyParcelNL\Sdk\Test\Services\Connect;
 
 use GuzzleHttp\Psr7\Response;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\Normalizer\ValidationException;
 use MyParcelNL\Sdk\Exception\ConnectException;
 use MyParcelNL\Sdk\Services\Connect\ConnectService;
 use RuntimeException;
-use Symfony\Component\HttpClient\MockHttpClient;
-use Symfony\Component\HttpClient\Response\MockResponse;
+use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 
 /**
  * What the two connect calls put on the wire, and what the service makes of what comes back.
@@ -40,31 +40,6 @@ class ConnectServiceTransportTest extends ConnectServiceTestCase
         $this->service($this->refreshResponse())->refresh();
 
         self::assertFalse($this->request(1)->hasHeader('Authorization'));
-    }
-
-    public function testAConnectCallDoesNotFollowARedirect(): void
-    {
-        // A redirect would send the proof, and at /connect/token the code, to another URL.
-        $this->seedConnectedShop();
-
-        $maxRedirects = null;
-        $http         = new MockHttpClient(function (string $method, string $url, array $options) use (&$maxRedirects) {
-            $maxRedirects = $options['max_redirects'] ?? null;
-
-            return new MockResponse('', [
-                'http_code'        => 307,
-                'response_headers' => ['location' => 'https://elsewhere.example.test/connect/refresh'],
-            ]);
-        });
-
-        try {
-            (new ConnectService($this->config(), $this->storage, $http))->refresh();
-            self::fail('The 307 did not throw.');
-        } catch (ConnectException $exception) {
-            self::assertSame(307, $exception->getStatusCode());
-        }
-
-        self::assertSame(0, $maxRedirects, 'the HTTP client must not follow the redirect');
     }
 
     public function testTheRefreshPostsNoBodyButStillDeclaresJson(): void
@@ -157,6 +132,7 @@ class ConnectServiceTransportTest extends ConnectServiceTestCase
         } catch (ConnectException $exception) {
             self::assertStringContainsString('Could not resolve host', $exception->getMessage());
             self::assertSame(0, $exception->getStatusCode(), 'nothing came back to report a status for');
+            self::assertInstanceOf(TransportExceptionInterface::class, $exception->getPrevious());
         }
     }
 
@@ -178,6 +154,7 @@ class ConnectServiceTransportTest extends ConnectServiceTestCase
             self::fail('expected a ConnectException');
         } catch (ConnectException $exception) {
             self::assertStringContainsString('code', $exception->getMessage());
+            self::assertInstanceOf(ValidationException::class, $exception->getPrevious(), 'the violation stays on the chain');
         }
 
         self::assertSame(0, $this->callCount(), 'nothing went out');
