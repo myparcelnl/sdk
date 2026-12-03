@@ -44,6 +44,10 @@ final class PushResultReader
      */
     private $serializer;
 
+    /**
+     * Create the serializer that reads a problem into its generated model. It has the same
+     * normalizers as the serializer of the generated client.
+     */
     public function __construct()
     {
         $this->serializer = new Serializer([new ArrayDenormalizer(), new JaneObjectNormalizer()]);
