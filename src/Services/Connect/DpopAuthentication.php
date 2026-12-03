@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyParcelNL\Sdk\Services\Connect;
 
 use Jane\Component\OpenApiRuntime\Client\AuthenticationPlugin;
-use LogicException;
 
 /**
  * Signs a request of the generated e-commerce client with the key of the connected shop.
@@ -14,37 +13,47 @@ use LogicException;
  * but a spec cannot say how to make a proof. This class does that work. It stays for as long as
  * the e-commerce API uses DPoP.
  *
- * Jane calls `decorate()` only for an operation that the spec secures with `dpop`. Put the
- * `AuthenticationRegistry` that holds this class inside the `ServerUrlHttpClient`. Then
- * `decorate()` gets the full URL, and a proof must sign the full URL.
+ * Jane calls `decorate()` only for an operation that the spec secures with `dpop`. Jane gives
+ * `decorate()` the URI of the operation, such as `/webhook/orders`, because the
+ * `AuthenticationRegistry` gets the request before the `ServerUrlHttpClient`. A proof signs the
+ * full URL, so this class gets the server URL too.
  *
  * @internal For the e-commerce client that the SDK builds.
  */
 final class DpopAuthentication implements AuthenticationPlugin
 {
     /**
-     * The ports that a URL can leave out, per scheme.
+     * The security scheme of the e-commerce spec that this class signs.
      */
-    private const DEFAULT_PORTS = ['http' => 80, 'https' => 443];
+    public const SCOPE = 'dpop';
 
     /**
      * @var \MyParcelNL\Sdk\Services\Connect\ConnectService
      */
     private $connect;
 
-    public function __construct(ConnectService $connect)
+    /**
+     * @var string
+     */
+    private $serverUrl;
+
+    /**
+     * @param string $serverUrl The URL that the `ServerUrlHttpClient` of the client puts before the
+     *                          URI, such as `https://shopify.ecommerce.api.myparcel.nl`.
+     */
+    public function __construct(ConnectService $connect, string $serverUrl)
     {
-        $this->connect = $connect;
+        $this->connect   = $connect;
+        $this->serverUrl = rtrim($serverUrl, '/');
     }
 
     /**
      * Put the access token and its proof in the headers of one request.
      *
      * @param  string               $method  The HTTP method of the request.
-     * @param  string               $url     The full URL of the request.
+     * @param  string               $url     The URI of the operation, with or without a query.
      * @param  array<string, mixed> $options The Symfony HttpClient options of the request.
      * @throws \MyParcelNL\Sdk\Exception\ConnectException When the shop is not connected.
-     * @throws \LogicException                           When the URL is not a full URL.
      */
     public function decorate(string $method, string $url, array &$options): void
     {
@@ -56,40 +65,15 @@ final class DpopAuthentication implements AuthenticationPlugin
 
     public function getScope(): string
     {
-        return 'dpop';
+        return self::SCOPE;
     }
 
     /**
-     * The URL that a proof signs: the request URL without the query and the fragment, with the
-     * scheme and the host in lower case, and without a default port. MyParcel compares the proof
-     * against this form.
-     *
-     * @throws \LogicException When the URL has no scheme or no host.
+     * Make the URL that a proof signs: the server URL and the path, without the query and the
+     * fragment (RFC 9449).
      */
     private function htu(string $url): string
     {
-        $parts = parse_url($url);
-
-        if (!is_array($parts) || !isset($parts['scheme'], $parts['host'])) {
-            throw new LogicException(sprintf(
-                'DpopAuthentication needs a full URL to sign, and got "%s". Put its AuthenticationRegistry inside the ServerUrlHttpClient.',
-                $url
-            ));
-        }
-
-        $scheme = strtolower($parts['scheme']);
-        $port   = $parts['port'] ?? null;
-
-        if (null !== $port && $port === (self::DEFAULT_PORTS[$scheme] ?? null)) {
-            $port = null;
-        }
-
-        return sprintf(
-            '%s://%s%s%s',
-            $scheme,
-            strtolower($parts['host']),
-            null === $port ? '' : ':' . $port,
-            $parts['path'] ?? ''
-        );
+        return $this->serverUrl . preg_split('/[?#]/', $url, 2)[0];
     }
 }
