@@ -7,7 +7,6 @@ namespace MyParcelNL\Sdk\Test\Services\Connect;
 use GuzzleHttp\Psr7\Response;
 use Jane\Component\OpenApiRuntime\Client\Plugin\AuthenticationRegistry;
 use Jane\Component\OpenApiRuntime\Client\Plugin\ServerUrlHttpClient;
-use LogicException;
 use MyParcelNL\Sdk\Services\Connect\DpopAuthentication;
 use MyParcelNL\Sdk\Support\Str;
 use Symfony\Component\HttpClient\MockHttpClient;
@@ -19,7 +18,9 @@ use Symfony\Component\HttpClient\Response\MockResponse;
  */
 final class DpopAuthenticationTest extends ConnectServiceTestCase
 {
-    private const RESOURCE = self::HOST . '/webhook/orders';
+    private const URI = '/webhook/orders';
+
+    private const RESOURCE = self::HOST . self::URI;
 
     protected function setUp(): void
     {
@@ -30,12 +31,13 @@ final class DpopAuthenticationTest extends ConnectServiceTestCase
 
     public function testItAppliesToTheDpopSchemeOfTheSpec(): void
     {
-        self::assertSame('dpop', $this->plugin()->getScope());
+        self::assertSame('dpop', DpopAuthentication::SCOPE);
+        self::assertSame(DpopAuthentication::SCOPE, $this->plugin()->getScope());
     }
 
     public function testPutsTheTokenAndItsProofInTheHeaders(): void
     {
-        $headers = $this->decorate('POST', self::RESOURCE)['headers'];
+        $headers = $this->decorate('POST', self::URI)['headers'];
 
         self::assertSame('DPoP a.b.c', $headers['Authorization']);
         self::assertNotSame('', $headers['DPoP']);
@@ -43,7 +45,7 @@ final class DpopAuthenticationTest extends ConnectServiceTestCase
 
     public function testKeepsTheOtherHeadersAndOptions(): void
     {
-        $options = $this->decorate('POST', self::RESOURCE, [
+        $options = $this->decorate('POST', self::URI, [
             'headers' => ['Content-Type' => 'application/json'],
             'body'    => '[]',
         ]);
@@ -52,9 +54,9 @@ final class DpopAuthenticationTest extends ConnectServiceTestCase
         self::assertSame('[]', $options['body']);
     }
 
-    public function testTheProofBindsToTheMethodAndTheUrl(): void
+    public function testTheProofBindsToTheMethodAndTheServerUrlWithTheUri(): void
     {
-        $claims = $this->proofOf($this->decorate('POST', self::RESOURCE));
+        $claims = $this->proofOf($this->decorate('POST', self::URI));
 
         self::assertSame('POST', $claims['htm']);
         self::assertSame(self::RESOURCE, $claims['htu']);
@@ -63,32 +65,15 @@ final class DpopAuthenticationTest extends ConnectServiceTestCase
     public function testTheProofsUrlDropsTheQueryAndTheFragment(): void
     {
         // RFC 9449 signs htu without either, so a proof built from the full URL never verifies.
-        $claims = $this->proofOf($this->decorate('GET', self::RESOURCE . '?page=2#top'));
+        $claims = $this->proofOf($this->decorate('GET', self::URI . '?page=2#top'));
 
         self::assertSame(self::RESOURCE, $claims['htu']);
         self::assertSame('GET', $claims['htm']);
     }
 
-    public function testTheProofsUrlHasALowerCaseHostAndNoDefaultPort(): void
-    {
-        $claims = $this->proofOf($this->decorate(
-            'POST',
-            'HTTPS://Shopify.Ecommerce.Api.Acceptance.MyParcel.nl:443/webhook/orders'
-        ));
-
-        self::assertSame(self::RESOURCE, $claims['htu']);
-    }
-
-    public function testTheProofsUrlKeepsAPortThatIsNotTheDefault(): void
-    {
-        $claims = $this->proofOf($this->decorate('POST', 'https://localhost:8443/webhook/orders'));
-
-        self::assertSame('https://localhost:8443/webhook/orders', $claims['htu']);
-    }
-
     public function testTheProofIsBoundToTheTokenThatGoesOutWithIt(): void
     {
-        $options = $this->decorate('POST', self::RESOURCE);
+        $options = $this->decorate('POST', self::URI);
         $token   = substr($options['headers']['Authorization'], strlen('DPoP '));
 
         self::assertSame(Str::base64UrlEncode(hash('sha256', $token, true)), $this->proofOf($options)['ath']);
@@ -101,31 +86,23 @@ final class DpopAuthenticationTest extends ConnectServiceTestCase
         // in the Authorization header than the one that the proof was made for.
         $this->seedToken('expired.token', time() - 1);
 
-        $plugin  = new DpopAuthentication($this->service($this->shortLivedRefresh(1), $this->shortLivedRefresh(2)));
+        $plugin  = new DpopAuthentication($this->service($this->shortLivedRefresh(1), $this->shortLivedRefresh(2)), self::HOST);
         $options = [];
 
-        $plugin->decorate('POST', self::RESOURCE, $options);
+        $plugin->decorate('POST', self::URI, $options);
 
         self::assertSame(1, $this->callCount(), 'one refresh, so the token was read once');
     }
 
     public function testEveryRequestGetsItsOwnProof(): void
     {
-        $first  = $this->proofOf($this->decorate('POST', self::RESOURCE));
-        $second = $this->proofOf($this->decorate('POST', self::RESOURCE));
+        $first  = $this->proofOf($this->decorate('POST', self::URI));
+        $second = $this->proofOf($this->decorate('POST', self::URI));
 
         self::assertNotSame($first['jti'], $second['jti'], 'a proof is single use');
     }
 
-    public function testAUrlWithoutAHostThrows(): void
-    {
-        // The plugin got the path only: its registry sits outside the ServerUrlHttpClient.
-        $this->expectException(LogicException::class);
-
-        $this->decorate('POST', '/webhook/orders');
-    }
-
-    public function testSignsTheFullUrlWhenTheRegistrySitsInsideTheServerUrlClient(): void
+    public function testSignsTheFullUrlWithThePluginsInTheOrderOfJane(): void
     {
         $sent = [];
         $mock = new MockHttpClient(function (string $method, string $url, array $options) use (&$sent) {
@@ -134,10 +111,12 @@ final class DpopAuthenticationTest extends ConnectServiceTestCase
             return new MockResponse('[]', ['http_code' => 202]);
         });
 
-        $client = (new ServerUrlHttpClient(self::HOST))((new AuthenticationRegistry([$this->plugin()]))($mock));
+        // The generated Client::create() applies [ServerUrlHttpClient, AuthenticationRegistry] in
+        // this order, so the registry gets the request first.
+        $client = (new AuthenticationRegistry([$this->plugin()]))((new ServerUrlHttpClient(self::HOST))($mock));
 
         // The generated client marks a secured operation in this way.
-        $client->request('POST', '/webhook/orders', [
+        $client->request('POST', self::URI, [
             'extra' => [AuthenticationRegistry::SCOPES_OPTION => ['dpop']],
         ]);
 
@@ -148,7 +127,7 @@ final class DpopAuthenticationTest extends ConnectServiceTestCase
 
     private function plugin(): DpopAuthentication
     {
-        return new DpopAuthentication($this->service());
+        return new DpopAuthentication($this->service(), self::HOST);
     }
 
     /**
