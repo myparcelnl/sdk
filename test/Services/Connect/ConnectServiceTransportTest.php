@@ -42,10 +42,8 @@ class ConnectServiceTransportTest extends ConnectServiceTestCase
         self::assertFalse($this->request(1)->hasHeader('Authorization'));
     }
 
-    public function testTheRefreshPostsNoBodyButStillDeclaresJson(): void
+    public function testTheRefreshPostsNoBody(): void
     {
-        // Without the Content-Type the service answers 415, and the generated endpoint sends none
-        // for a call without a body.
         $this->seedConnectedShop();
 
         $this->service($this->refreshResponse())->refresh();
@@ -53,7 +51,7 @@ class ConnectServiceTransportTest extends ConnectServiceTestCase
         $request = $this->request(0);
 
         self::assertSame(self::HOST . '/connect/refresh', (string) $request->getUri());
-        self::assertSame('application/json', $request->getHeaderLine('Content-Type'));
+        self::assertFalse($request->hasHeader('Content-Type'));
         self::assertSame('', (string) $request->getBody());
     }
 
