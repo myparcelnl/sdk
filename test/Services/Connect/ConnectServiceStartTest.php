@@ -72,7 +72,7 @@ class ConnectServiceStartTest extends ConnectServiceTestCase
     public function testStartTellsMyParcelWhichPlatformThisIs(): void
     {
         $config = (new ConnectConfig(ConnectPlatform::SHOPIFY, self::KEY))->withAcceptance(true);
-        $service = new ConnectService($config, $this->storage, $this->httpAnswering($this->tokenResponse()));
+        $service = new ConnectService($config, $this->storage, $this->answering($this->tokenResponse()));
 
         $query = $this->query($service->start('My Shop', 'https://shop.example.test'));
 
@@ -685,7 +685,7 @@ class ConnectServiceStartTest extends ConnectServiceTestCase
     /**
      * Run a whole connect flow that starts with this command endpoint.
      *
-     * @param \MyParcelNL\Sdk\Test\Bootstrap\Http\Response|\Throwable ...$answers What /connect/token answers.
+     * @param \Symfony\Component\HttpClient\Response\MockResponse ...$answers What /connect/token answers.
      */
     private function connectWithCommandEndpoint(?string $commandEndpoint, ...$answers): ConnectState
     {
