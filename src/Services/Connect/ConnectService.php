@@ -545,14 +545,7 @@ final class ConnectService
      */
     private function obtainFreshToken(string $dpopProof): ConnectTokenResponse
     {
-        // The generated endpoint sends no Content-Type, because the call has no body. Without the
-        // header the service answers 415. The service team confirmed on 2026-12-03 that the service
-        // must accept a refresh without a Content-Type.
-        // @todo INT-2440: remove the header when the service accepts a refresh without it.
-        [$token, $nonce] = $this->call(
-            new PostConnectRefresh(headerParameters: ['dpop' => $dpopProof]),
-            ['Content-Type' => 'application/json']
-        );
+        [$token, $nonce] = $this->call(new PostConnectRefresh(headerParameters: ['dpop' => $dpopProof]));
 
         return ConnectTokenResponse::fromRefresh($token, $nonce);
     }
@@ -563,20 +556,19 @@ final class ConnectService
      * This reads the answer itself and does not use the generated exceptions: see
      * `ConnectException::fromResponse()`.
      *
-     * @param  Endpoint              $endpoint The generated endpoint: it supplies the method, the
-     *                                         path, the body and the DPoP header.
-     * @param  array<string, string> $headers  Headers that the generated endpoint does not send.
+     * @param  Endpoint $endpoint The generated endpoint: it supplies the method, the path, the body
+     *                            and the DPoP header.
      * @return array{0: array<string, mixed>, 1: string|null} The decoded body and the DPoP-Nonce.
      * @throws \MyParcelNL\Sdk\Exception\ConnectException
      * @throws \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\Normalizer\ValidationException
      *         When the body of the request does not match the spec.
      */
-    private function call(Endpoint $endpoint, array $headers = []): array
+    private function call(Endpoint $endpoint): array
     {
         // The client is built per call, not in the constructor: a consumer registers its plugin with
         // `setUserAgentForProposition()` after the service exists.
         $http = $this->http->withOptions([
-            'headers' => ['User-Agent' => $this->getUserAgentHeader()] + $headers,
+            'headers' => ['User-Agent' => $this->getUserAgentHeader()],
         ]);
 
         $client = Client::create($http, [new ServerUrlHttpClient($this->config->getHost())]);
