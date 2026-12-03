@@ -14,9 +14,10 @@ use Jane\Component\OpenApiRuntime\Client\AuthenticationPlugin;
  * the e-commerce API uses DPoP.
  *
  * Jane calls `decorate()` only for an operation that the spec secures with `dpop`. Jane gives
- * `decorate()` the URI of the operation, such as `/webhook/orders`, because the
- * `AuthenticationRegistry` gets the request before the `ServerUrlHttpClient`. A proof signs the
- * full URL, so this class gets the server URL too.
+ * `decorate()` the URI of the operation, such as `/webhook/orders`, without the host. The generated
+ * `Client::create()` puts the host before the URI later, in
+ * `Jane\Component\OpenApiRuntime\Client\Plugin\ServerUrlHttpClient`. A proof signs the full URL,
+ * so this class gets the server URL in its constructor.
  *
  * @internal For the e-commerce client that the SDK builds.
  */
@@ -38,6 +39,8 @@ final class DpopAuthentication implements AuthenticationPlugin
     private $serverUrl;
 
     /**
+     * Keep the service that gives the token and the proof, and the server URL of the client.
+     *
      * @param string $serverUrl The URL that the `ServerUrlHttpClient` of the client puts before the
      *                          URI, such as `https://shopify.ecommerce.api.myparcel.nl`.
      */
@@ -63,6 +66,10 @@ final class DpopAuthentication implements AuthenticationPlugin
         $options['headers']['DPoP'] = $this->connect->createResourceProof($method, $this->htu($url), $token);
     }
 
+    /**
+     * Name the security scheme of the spec that this plugin signs, so that Jane calls it for those
+     * operations only.
+     */
     public function getScope(): string
     {
         return self::SCOPE;
