@@ -174,10 +174,9 @@ it throws a `ValidationException` from `MyParcelNL\Sdk\Client\Generated\Jane\Eco
 When MyParcel does not accept the whole request, the client throws a generated exception, such as
 `PostWebhookOrderBadRequestException`.
 
-Pass the orders as a list, such as `array_values($orders)`: an array with the keys 0, 1, 2 and so on.
-For an empty array, and for an array without the key 0, the generated client sends the request
-without a body. For an array with a gap in its keys, it sends a JSON object and not a list. The
-client does not check how many orders the list holds. The spec allows 1 to 50.
+The client sends the orders as a JSON list, whatever the keys of the array. For an empty array, it
+sends the request without a body. The client does not check how many orders the array holds. The
+spec allows 1 to 50.
 
 To update an order, push it again with the same `sourceId`. For example, when the merchant cancels
 the order in the shop:

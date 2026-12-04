@@ -43,7 +43,7 @@ class ShipmentOptionsSaturdayDeliveryNormalizer implements DenormalizerInterface
     {
         $dataArray = [];
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ShipmentOptionsSaturdayDeliveryConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ShipmentOptionsSaturdayDeliveryConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ShipmentOptionsSaturdayDeliveryConstraint()));
         }
         return $dataArray;
     }

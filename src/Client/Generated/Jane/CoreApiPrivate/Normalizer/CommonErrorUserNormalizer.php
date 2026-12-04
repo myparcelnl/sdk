@@ -93,7 +93,7 @@ class CommonErrorUserNormalizer implements DenormalizerInterface, NormalizerInte
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\CommonErrorUserConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\CommonErrorUserConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\CommonErrorUserConstraint()));
         }
         return $dataArray;
     }

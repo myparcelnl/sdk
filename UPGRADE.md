@@ -204,7 +204,7 @@ foreach ((new PushResultReader())->read($response) as $result) {
 | v11 | v12 |
 |-----|-----|
 | `new Order(['source_id' => 'ORDER-1', 'status' => Order::STATUS_OPEN])` and setters such as `setStatus()` | `new Order()` with public camelCase properties, such as `$order->sourceId`. The status is the enum case `OrderStatus::Open` or `OrderStatus::Canceled` |
-| `$api->webhookOrdersPost([$order])` | `$api->postWebhookOrder(requestBody: [$order])`. Pass a list: for an array whose keys do not start at 0, the generated client sends the request without a body |
+| `$api->webhookOrdersPost([$order])` | `$api->postWebhookOrder(requestBody: [$order])` |
 | A `FixedWebhookOrderResult` per order, with `getStatus()`, `getTitle()`, `getDetail()` and `getErrors()` | A `PushResult` per order from `PushResultReader::read()`, with `isAccepted()` and `getProblem()`. `getProblem()` returns the generated model of the problem, such as `Jane\EcommerceApi\Model\ProblemDetailsClient`, with `->title`, `->detail` and `->errors` |
 | `$order->listInvalidProperties()` | None. The client checks an order when it sends it, and throws a `Jane\EcommerceApi\Runtime\Normalizer\ValidationException` for an order that does not match the spec |
 
@@ -258,6 +258,9 @@ This chapter is for users of an earlier v12 beta. A user who upgrades from v11 c
 | A field of `Jane\EcommerceApi\Model\ShipmentOptions`, such as `$requiresSignature`, holds the decoded JSON value | It holds a model, such as `ShipmentOptionsRequiresSignature`. Read a shipment option as its model |
 | The third constructor argument of `CommandRequestVerifier` and `JwksProvider` is a Guzzle `ClientInterface` | It is a Symfony `HttpClientInterface`. For a proxy or a CA bundle, pass a client from `Symfony\Component\HttpClient\HttpClient::create()` |
 | The client that `JwksProvider` creates stops a request for the JWKS after 10 seconds in total | It stops the request when no data arrives for 10 seconds, or after 60 seconds in total. Every HTTP client that the SDK creates has these timeouts |
+| `Jane\EcommerceApi\Model\BillingDetails::$contact`, `OrderShippingRecipient::$contact` and `OrderShipping::$pickup` hold the decoded JSON value when the client reads them | They hold the model of the branch of the spec, such as `ContactOneOf0` or `ContactOneOf1` |
+| The 400 exceptions of `postConnectToken()` and `postConnectRefresh()` of `Jane\EcommerceApi\Client` hold a `ProblemDetailsInvalidRequestSyntax`, or no model | They hold the model of the `anyOf` branch of the answer, such as `ConnectTokenPostJsonResponse400AnyOf1`. `ConnectService` does not use these exceptions |
+| `Jane\CoreApiPrivate\Model\RefShippingRulesShipmentOptions::$contribution` and `$insurance` hold the decoded JSON value | They hold a `RefShippingRulesCurrencyAmountOneOf1`, or `null` |
 
 ## Upgrading to v11.2
 

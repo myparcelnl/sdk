@@ -16,7 +16,7 @@ class OrderShippingRecipient implements AdditionalPropertiesInterface
     /**
      * A contact entity capable of holding multiple email addresses.
      *
-     * @var mixed
+     * @var MultiEmailContactOneOf0|MultiEmailContactOneOf1
      */
     public $contact;
     public function definedProperties(): array

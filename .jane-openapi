@@ -5,6 +5,10 @@
 // Jane applies the top-level options to every spec in 'mapping'. In a 'mapping' entry, Jane reads only
 // 'namespace', 'directory' and the endpoint options, such as 'whitelisted-paths'.
 // `Jane` stays in the namespace, so a client of another generator can live next to it later.
+//
+// `composer.json` pins the generator packages of Jane on a commit of its `next` branch, for the fixes
+// janephp#1180, #1182, #1186 and #1188 that no release has yet. The runtime packages stay on a release.
+// @todo Go back to a version constraint, such as `^8.1.4`, when a Jane release has these fixes.
 
 return [
     'mapping' => [

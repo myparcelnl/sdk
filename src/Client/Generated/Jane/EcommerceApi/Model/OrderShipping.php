@@ -40,7 +40,7 @@ class OrderShipping implements AdditionalPropertiesInterface
     /**
      * The pickup details.
      *
-     * @var mixed
+     * @var OrderShippingPickupAnyOf0|OrderShippingPickupAnyOf1|OrderShippingPickupAnyOf2
      */
     public $pickup;
     /**

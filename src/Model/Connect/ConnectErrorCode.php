@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace MyParcelNL\Sdk\Model\Connect;
 
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectTokenPostJsonResponse400AnyOf0Error;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectTokenPostJsonResponse400AnyOf1Error;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectTokenPostJsonResponse400AnyOf2Error;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectTokenPostJsonResponse400AnyOf3Error;
 use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectTokenPostJsonResponse500Error;
 use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectTokenPostResponse401Error;
 
@@ -13,25 +17,20 @@ use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectTokenPostResp
  * Only these come back as {"error": "..."}. A wrong request shape answers with a problem+json body
  * instead, which has no error member at all.
  *
- * One place to read them from. The spec names the four values of a 400 inside an `anyOf` of inline
- * objects, and the generator makes no model and no enum for those. So these four are written here
- * as the spec has them. The 401 and the 500 have a generated enum each, and their constants point
- * at it.
- *
- * @todo janephp#1187: when Jane makes a model per inline `anyOf` branch, point the four at the
- *       generated enums.
+ * One place to read them from. Each constant points at the enum that Jane generates from the spec
+ * of /connect/token: one per `anyOf` branch of the 400, and one for the 401 and the 500.
  */
 class ConnectErrorCode
 {
     /**
      * The identity provider wants a nonce in the proof. Retry once with the DPoP-Nonce it sent back.
      */
-    public const USE_DPOP_NONCE = 'use_dpop_nonce';
+    public const USE_DPOP_NONCE = ConnectTokenPostJsonResponse400AnyOf3Error::UseDpopNonce->value;
 
     /**
      * At /connect/token: the code is unknown or expired. At /connect/refresh: the connection is gone.
      */
-    public const INVALID_GRANT = 'invalid_grant';
+    public const INVALID_GRANT = ConnectTokenPostJsonResponse400AnyOf1Error::InvalidGrant->value;
 
     /**
      * Our proof was refused. A retry with the same proof cannot help.
@@ -41,12 +40,12 @@ class ConnectErrorCode
     /**
      * MyParcel could not link the shop to a sales channel.
      */
-    public const INVALID_SALES_CHANNEL = 'invalid_sales_channel';
+    public const INVALID_SALES_CHANNEL = ConnectTokenPostJsonResponse400AnyOf2Error::InvalidSalesChannel->value;
 
     /**
      * Declared by the service but not thrown by it today.
      */
-    public const INVALID_CODE = 'invalid_code';
+    public const INVALID_CODE = ConnectTokenPostJsonResponse400AnyOf0Error::InvalidCode->value;
 
     /**
      * Anything MyParcel could not complete.

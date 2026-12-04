@@ -120,7 +120,7 @@ class RefShippingRulesShippingRuleNormalizer implements DenormalizerInterface, N
             $dataArray['created'] = $value_1;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\RefShippingRulesShippingRuleConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\RefShippingRulesShippingRuleConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\RefShippingRulesShippingRuleConstraint()));
         }
         return $dataArray;
     }

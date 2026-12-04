@@ -69,7 +69,7 @@ class OrderShippingDeliveryOptionsNormalizer implements DenormalizerInterface, N
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\OrderShippingDeliveryOptionsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\OrderShippingDeliveryOptionsConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\OrderShippingDeliveryOptionsConstraint()));
         }
         return $dataArray;
     }

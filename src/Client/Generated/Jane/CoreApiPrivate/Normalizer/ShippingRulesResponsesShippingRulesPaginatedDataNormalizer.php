@@ -76,7 +76,7 @@ class ShippingRulesResponsesShippingRulesPaginatedDataNormalizer implements Deno
             $dataArray['size'] = $data->size;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\ShippingRulesResponsesShippingRulesPaginatedDataConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\ShippingRulesResponsesShippingRulesPaginatedDataConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\ShippingRulesResponsesShippingRulesPaginatedDataConstraint()));
         }
         return $dataArray;
     }

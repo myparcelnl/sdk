@@ -42,12 +42,18 @@ class OrderShippingRecipientNormalizer implements DenormalizerInterface, Normali
             unset($data['address']);
         }
         if (\array_key_exists('contact', $data)) {
-            $object->contact = $data['contact'];
+            $value = $data['contact'];
+            if ((is_array($data['contact']) and \array_key_exists('type', $data['contact']) and \array_key_exists('company', $data['contact'])) && ($data['contact']['type'] ?? null) === 'BUSINESS') {
+                $value = $this->denormalizer->denormalize($data['contact'], \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\MultiEmailContactOneOf0::class, 'json', $context);
+            } elseif ((is_array($data['contact']) and \array_key_exists('type', $data['contact']) and \array_key_exists('name', $data['contact'])) && ($data['contact']['type'] ?? null) === 'PRIVATE') {
+                $value = $this->denormalizer->denormalize($data['contact'], \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\MultiEmailContactOneOf1::class, 'json', $context);
+            }
+            $object->contact = $value;
             unset($data['contact']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_1;
             }
         }
         return $object;
@@ -60,15 +66,23 @@ class OrderShippingRecipientNormalizer implements DenormalizerInterface, Normali
             $dataArray['address'] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('contact', get_object_vars($data)) && null !== ($data->contact ?? null)) {
-            $dataArray['contact'] = $data->contact;
+            $value = $data->contact;
+            if (is_object($data->contact)) {
+                $normalized_1 = $this->normalizer->normalize($data->contact, 'json', $context);
+                $value = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_1) : $normalized_1;
+            } elseif (is_object($data->contact)) {
+                $normalized_2 = $this->normalizer->normalize($data->contact, 'json', $context);
+                $value = \is_iterable($normalized_2) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_2) : $normalized_2;
+            }
+            $dataArray['contact'] = $value;
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_1;
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\OrderShippingRecipientConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\OrderShippingRecipientConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\OrderShippingRecipientConstraint()));
         }
         return $dataArray;
     }
