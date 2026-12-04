@@ -257,7 +257,7 @@ This chapter is for users of an earlier v12 beta. A user who upgrades from v11 c
 | `Jane\EcommerceApi\Model\ConnectTokenPostResponse500` and `ConnectRefreshPostResponse500`, with their `Error` models | `Jane\EcommerceApi\Model\ConnectTokenPostJsonResponse500` and `ConnectRefreshPostJsonResponse500`, with their `Error` models |
 | A field of `Jane\EcommerceApi\Model\ShipmentOptions`, such as `$requiresSignature`, holds the decoded JSON value | It holds a model, such as `ShipmentOptionsRequiresSignature`. Read a shipment option as its model |
 | The third constructor argument of `CommandRequestVerifier` and `JwksProvider` is a Guzzle `ClientInterface` | It is a Symfony `HttpClientInterface`. For a proxy or a CA bundle, pass a client from `Symfony\Component\HttpClient\HttpClient::create()` |
-| The client that `JwksProvider` creates stops a key fetch after 10 seconds in total | It stops a key fetch when no data arrives for 10 seconds, or after 60 seconds in total, as every HTTP client that the SDK creates |
+| The client that `JwksProvider` creates stops a request for the JWKS after 10 seconds in total | It stops the request when no data arrives for 10 seconds, or after 60 seconds in total. Every HTTP client that the SDK creates has these timeouts |
 
 ## Upgrading to v11.2
 
