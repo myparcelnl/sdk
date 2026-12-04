@@ -37,7 +37,7 @@ class ConnectServiceTokenTest extends ConnectServiceTestCase
         $token = $this->service($this->refreshResponse())->getAccessToken();
 
         self::assertSame(1, $this->callCount());
-        self::assertSame(self::HOST . '/connect/refresh', (string) $this->request(0)->getUri());
+        self::assertSame(self::HOST . '/connect/refresh', $this->request(0)['url']);
         self::assertNotSame('a.b.c', $token, 'a new token came back');
     }
 
@@ -341,7 +341,7 @@ class ConnectServiceTokenTest extends ConnectServiceTestCase
         $other = new ConnectService(
             (new \MyParcelNL\Sdk\Model\Connect\ConnectConfig(ConnectPlatform::SHOPIFY, 'a different key')),
             $this->storage,
-            $this->httpAnswering()
+            $this->answering()
         );
 
         self::assertFalse($other->isConnected());

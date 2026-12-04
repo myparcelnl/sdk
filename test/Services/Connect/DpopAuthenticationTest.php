@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace MyParcelNL\Sdk\Test\Services\Connect;
 
-use GuzzleHttp\Psr7\Response;
 use Jane\Component\OpenApiRuntime\Client\Plugin\AuthenticationRegistry;
 use Jane\Component\OpenApiRuntime\Client\Plugin\ServerUrlHttpClient;
 use MyParcelNL\Sdk\Services\Connect\DpopAuthentication;
@@ -135,7 +134,7 @@ final class DpopAuthenticationTest extends ConnectServiceTestCase
      *
      * @param int $serial Makes the token of each answer different.
      */
-    private function shortLivedRefresh(int $serial): Response
+    private function shortLivedRefresh(int $serial): MockResponse
     {
         return self::jsonBody(200, [
             'accessToken'      => $this->jwt(['cnf' => ['jkt' => self::THUMBPRINT], 'serial' => $serial]),

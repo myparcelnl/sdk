@@ -4,13 +4,6 @@ declare(strict_types=1);
 
 namespace MyParcelNL\Sdk\Test\Services\Connect;
 
-use Closure;
-use GuzzleHttp\Client;
-use GuzzleHttp\Handler\MockHandler;
-use GuzzleHttp\HandlerStack;
-use GuzzleHttp\Middleware;
-use GuzzleHttp\Psr7\Request;
-use GuzzleHttp\Psr7\Response;
 use MyParcelNL\Sdk\Crypto\AesGcmCipher;
 use MyParcelNL\Sdk\Model\Connect\ConnectConfig;
 use MyParcelNL\Sdk\Model\Connect\ConnectInstallation;
@@ -21,24 +14,24 @@ use MyParcelNL\Sdk\Model\Connect\ConnectToken;
 use MyParcelNL\Sdk\Services\Connect\ConnectService;
 use MyParcelNL\Sdk\Support\Str;
 use MyParcelNL\Sdk\Test\Bootstrap\InMemoryConnectStorage;
+use MyParcelNL\Sdk\Test\Bootstrap\MocksHttpClient;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
-use OutOfBoundsException;
-use Psr\Http\Message\RequestInterface;
 use RuntimeException;
-use Symfony\Component\HttpClient\Exception\TransportException;
-use Symfony\Component\HttpClient\MockHttpClient;
+use Symfony\Component\HttpClient\Response\JsonMockResponse;
 use Symfony\Component\HttpClient\Response\MockResponse;
-use Throwable;
 
 /**
  * Shared setup for the ConnectService tests: an in-memory storage, a known key pair, and an HTTP
  * client whose answers the test queues.
  *
- * Queue what MyParcel would answer, then read what went out with request() or proofClaims(). Time is
- * the real clock, so assert an expiry with assertExpiresIn() rather than against a fixed value.
+ * Queue what MyParcel would answer, then read what went out with request(), header() or
+ * proofClaims(). Time is the real clock, so assert an expiry with assertExpiresIn() rather than
+ * against a fixed value.
  */
 abstract class ConnectServiceTestCase extends TestCase
 {
+    use MocksHttpClient;
+
     protected const KEY = 'an encryption key';
 
     protected const HOST = 'https://shopify.ecommerce.api.acceptance.myparcel.nl';
@@ -72,17 +65,12 @@ abstract class ConnectServiceTestCase extends TestCase
      */
     protected $storage;
 
-    /**
-     * @var array<int, array{request: RequestInterface, response: mixed}>
-     */
-    protected $history = [];
-
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->storage = new InMemoryConnectStorage();
-        $this->history = [];
+        $this->storage  = new InMemoryConnectStorage();
+        $this->requests = [];
     }
 
     protected function config(): ConnectConfig
@@ -94,105 +82,21 @@ abstract class ConnectServiceTestCase extends TestCase
      * A service whose HTTP client answers with what you queue, in order. Queue nothing and it
      * answers one successful exchange.
      *
-     * @param \GuzzleHttp\Psr7\Response|\Throwable ...$answers
+     * @param MockResponse|callable(): MockResponse ...$answers
      */
-    protected function service(...$answers): ConnectService
+    protected function service(MockResponse|callable ...$answers): ConnectService
     {
         return new ConnectService(
             $this->config(),
             $this->storage,
-            $this->httpAnswering(...($answers ?: [$this->tokenResponse()]))
+            $this->answering(...($answers ?: [$this->tokenResponse()]))
         );
-    }
-
-    /**
-     * An HTTP client that answers with what you queue and records what went out.
-     *
-     * @param \GuzzleHttp\Psr7\Response|\Throwable ...$answers
-     */
-    protected function httpAnswering(...$answers): MockHttpClient
-    {
-        return new MockHttpClient(function (string $method, string $url, array $options) use (&$answers): MockResponse {
-            if ([] === $answers) {
-                throw new OutOfBoundsException('Mock queue is empty');
-            }
-
-            $answer = array_shift($answers);
-
-            // A closure runs while the call is under way, and gives the answer.
-            if ($answer instanceof Closure) {
-                $answer = $answer();
-            }
-
-            // A test queues PSR-7 answers and reads PSR-7 requests. This keeps that form, so a test
-            // says what MyParcel answers and not how the HTTP client works.
-            $this->history[] = [
-                'request'  => new Request($method, $url, self::headersOf($options), self::bodyOf($options)),
-                'response' => $answer,
-            ];
-
-            if ($answer instanceof Throwable) {
-                // A failure before an answer arrived: no DNS, no route, no TLS, or a timeout.
-                throw new TransportException($answer->getMessage(), 0, $answer);
-            }
-
-            return new MockResponse((string) $answer->getBody(), [
-                'http_code'        => $answer->getStatusCode(),
-                'response_headers' => $answer->getHeaders(),
-            ]);
-        });
-    }
-
-    /**
-     * A Guzzle client that answers with what you queue and records what went out.
-     *
-     * @todo INT-2034: remove with Guzzle. CommandRequestVerifier and JwksProvider still take a
-     *       Guzzle client.
-     * @param \GuzzleHttp\Psr7\Response|\Throwable ...$answers
-     */
-    protected function guzzleAnswering(...$answers): Client
-    {
-        $handler = HandlerStack::create(new MockHandler($answers));
-        $handler->push(Middleware::history($this->history));
-
-        return new Client(['handler' => $handler]);
-    }
-
-    /**
-     * The request headers as name and values, from the form in which the mock client gets them.
-     *
-     * @param  array<string, mixed> $options
-     * @return array<string, string[]>
-     */
-    private static function headersOf(array $options): array
-    {
-        $headers = [];
-
-        foreach ($options['normalized_headers'] ?? [] as $lines) {
-            foreach ($lines as $line) {
-                [$name, $value] = explode(':', $line, 2);
-
-                $headers[$name][] = ltrim($value);
-            }
-        }
-
-        return $headers;
-    }
-
-    /**
-     * @param array<string, mixed> $options
-     */
-    private static function bodyOf(array $options): string
-    {
-        $body = $options['body'] ?? '';
-
-        return is_string($body) ? $body : '';
     }
 
     /**
      * What /connect/token answers.
      */
-    protected function tokenResponse(?string $dpopNonce = null, ?string $thumbprint = null): Response
+    protected function tokenResponse(?string $dpopNonce = null, ?string $thumbprint = null): MockResponse
     {
         return self::jsonBody(
             200,
@@ -204,7 +108,7 @@ abstract class ConnectServiceTestCase extends TestCase
     /**
      * What /connect/refresh answers: the same fields, minus the connectionId it issued once.
      */
-    protected function refreshResponse(?string $dpopNonce = null, ?string $thumbprint = null): Response
+    protected function refreshResponse(?string $dpopNonce = null, ?string $thumbprint = null): MockResponse
     {
         return self::jsonBody(200, $this->tokenFields($thumbprint), self::nonceHeader($dpopNonce));
     }
@@ -238,7 +142,7 @@ abstract class ConnectServiceTestCase extends TestCase
      *
      * @param array<string, string> $headers
      */
-    protected static function errorResponse(int $status, string $error, array $headers = []): Response
+    protected static function errorResponse(int $status, string $error, array $headers = []): MockResponse
     {
         return self::jsonBody($status, ['error' => $error], $headers);
     }
@@ -246,7 +150,7 @@ abstract class ConnectServiceTestCase extends TestCase
     /**
      * MyParcel refusing a proof until it carries the nonce it names.
      */
-    protected static function nonceDemand(string $nonce = 'server-issued-nonce'): Response
+    protected static function nonceDemand(string $nonce = 'server-issued-nonce'): MockResponse
     {
         return self::errorResponse(400, 'use_dpop_nonce', ['DPoP-Nonce' => $nonce]);
     }
@@ -307,9 +211,9 @@ abstract class ConnectServiceTestCase extends TestCase
     /**
      * Run a whole connect flow and return the state it produced.
      *
-     * @param \GuzzleHttp\Psr7\Response|\Throwable ...$answers What /connect/token answers.
+     * @param MockResponse|callable(): MockResponse ...$answers What /connect/token answers.
      */
-    protected function connect(...$answers): ConnectState
+    protected function connect(MockResponse|callable ...$answers): ConnectState
     {
         // The known key, so the token the answer carries is bound to a thumbprint the test can name.
         if (null === $this->storage->row('installation')) {
@@ -329,23 +233,21 @@ abstract class ConnectServiceTestCase extends TestCase
 
     protected function callCount(): int
     {
-        return count($this->history);
+        return count($this->requests);
     }
 
     /**
-     * @param array<int, array{request: RequestInterface, response: mixed}>|null $history Defaults to
-     *                                                                                   the connect
-     *                                                                                   client's.
+     * A request that went out, with its method, its URL and its options.
+     *
+     * @return array{method: string, url: string, options: array<string, mixed>}
      */
-    protected function request(int $index, ?array $history = null): RequestInterface
+    protected function request(int $index): array
     {
-        $history = $history ?? $this->history;
-
-        if (!isset($history[$index])) {
-            throw new RuntimeException(sprintf('There was no call %d, only %d', $index, count($history)));
+        if (!isset($this->requests[$index])) {
+            throw new RuntimeException(sprintf('There was no call %d, only %d', $index, count($this->requests)));
         }
 
-        return $history[$index]['request'];
+        return $this->requests[$index];
     }
 
     /**
@@ -355,17 +257,19 @@ abstract class ConnectServiceTestCase extends TestCase
      */
     protected function proofClaims(int $index): array
     {
-        return self::dpopClaimsOf($this->request($index));
+        $this->request($index);
+
+        return self::claimsOfProof((string) $this->header('dpop', $index));
     }
 
     /**
-     * The claims of the proof on one request.
+     * The claims of a DPoP proof.
      *
      * @return array<string, mixed>
      */
-    protected static function dpopClaimsOf(RequestInterface $request): array
+    protected static function claimsOfProof(string $proof): array
     {
-        $segments = explode('.', $request->getHeaderLine('DPoP'));
+        $segments = explode('.', $proof);
 
         return (array) json_decode(Str::base64UrlDecode($segments[1] ?? ''), true);
     }
@@ -394,11 +298,11 @@ abstract class ConnectServiceTestCase extends TestCase
     }
 
     /**
-     * @param  array<string, mixed>  $body
-     * @param  array<string, string> $headers
+     * @param  array<string, mixed>           $body
+     * @param  array<string, string|string[]> $headers
      */
-    protected static function jsonBody(int $status, array $body, array $headers = []): Response
+    protected static function jsonBody(int $status, array $body, array $headers = []): MockResponse
     {
-        return new Response($status, $headers + ['Content-Type' => 'application/json'], (string) json_encode($body));
+        return new JsonMockResponse($body, ['http_code' => $status, 'response_headers' => $headers]);
     }
 }

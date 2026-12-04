@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace MyParcelNL\Sdk\Test\Services\Ecommerce;
 
-use GuzzleHttp\Psr7\Response;
 use MyParcelNL\Sdk\Crypto\DpopKeyPair;
 use MyParcelNL\Sdk\Crypto\EcdsaSignature;
 use MyParcelNL\Sdk\Exception\CommandCheckUnavailableException;
@@ -12,6 +11,8 @@ use MyParcelNL\Sdk\Exception\UnauthorizedCommandException;
 use MyParcelNL\Sdk\Services\Ecommerce\CommandRequestVerifier;
 use MyParcelNL\Sdk\Test\Bootstrap\InMemoryJwksStorage;
 use MyParcelNL\Sdk\Test\Services\Connect\ConnectServiceTestCase;
+use Symfony\Component\HttpClient\Response\JsonMockResponse;
+use Symfony\Component\HttpClient\Response\MockResponse;
 
 /**
  * Signs requests the way MyParcel does, with a key the test serves as MyParcel's JWKS, and checks
@@ -46,7 +47,7 @@ final class CommandRequestVerifierTest extends ConnectServiceTestCase
     {
         $this->verifier()->verify('POST', $this->sign(), self::BODY);
 
-        self::assertCount(0, $this->history, 'the stored keys were used, nothing was fetched');
+        self::assertCount(0, $this->requests, 'the stored keys were used, nothing was fetched');
     }
 
     public function testAcceptsHeadersInAnyCasingAndAsLists(): void
@@ -68,8 +69,8 @@ final class CommandRequestVerifierTest extends ConnectServiceTestCase
 
         $this->verifier(self::jwks([$this->myparcelJwk()]))->verify('POST', $this->sign(), self::BODY);
 
-        self::assertCount(1, $this->history);
-        self::assertStringEndsWith('/.well-known/jwks.json', (string) $this->history[0]['request']->getUri());
+        self::assertCount(1, $this->requests);
+        self::assertStringEndsWith('/.well-known/jwks.json', $this->requests[0]['url']);
     }
 
     public function testAFailedKeyFetchIsUnavailableNotUnauthorized(): void
@@ -78,7 +79,7 @@ final class CommandRequestVerifierTest extends ConnectServiceTestCase
 
         $this->expectException(CommandCheckUnavailableException::class);
 
-        $this->verifier(new Response(503))->verify('POST', $this->sign(), self::BODY);
+        $this->verifier(new MockResponse('', ['http_code' => 503]))->verify('POST', $this->sign(), self::BODY);
     }
 
     public function testAnUnknownKeyIsUnauthorized(): void
@@ -252,7 +253,7 @@ final class CommandRequestVerifierTest extends ConnectServiceTestCase
             self::fail('expected an UnauthorizedCommandException');
         } catch (UnauthorizedCommandException $exception) {
             self::assertSame($failure, $exception->getMessage());
-            self::assertCount(0, $this->history);
+            self::assertCount(0, $this->requests);
         }
     }
 
@@ -325,11 +326,11 @@ final class CommandRequestVerifierTest extends ConnectServiceTestCase
     }
 
     /**
-     * @param \GuzzleHttp\Psr7\Response|\Throwable ...$answers What the JWKS URL answers.
+     * @param MockResponse ...$answers What the JWKS URL answers.
      */
-    private function verifier(...$answers): CommandRequestVerifier
+    private function verifier(MockResponse ...$answers): CommandRequestVerifier
     {
-        return new CommandRequestVerifier($this->service(), $this->jwksStorage, $this->guzzleAnswering(...$answers));
+        return new CommandRequestVerifier($this->service(), $this->jwksStorage, $this->answering(...$answers));
     }
 
     /**
@@ -345,8 +346,8 @@ final class CommandRequestVerifierTest extends ConnectServiceTestCase
         $this->jwksStorage->seed(['version' => 1, 'jwks' => ['keys' => $keys], 'fetchedAt' => time()]);
     }
 
-    private static function jwks(array $keys): Response
+    private static function jwks(array $keys): MockResponse
     {
-        return new Response(200, ['Content-Type' => 'application/json'], (string) json_encode(['keys' => $keys]));
+        return new JsonMockResponse(['keys' => $keys]);
     }
 }

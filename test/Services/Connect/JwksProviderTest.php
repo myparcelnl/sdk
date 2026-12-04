@@ -4,22 +4,20 @@ declare(strict_types=1);
 
 namespace MyParcelNL\Sdk\Test\Services\Connect;
 
-use GuzzleHttp\Client;
-use GuzzleHttp\Exception\ConnectException as GuzzleConnectException;
-use GuzzleHttp\Handler\MockHandler;
-use GuzzleHttp\HandlerStack;
-use GuzzleHttp\Middleware;
-use GuzzleHttp\Psr7\Request;
-use GuzzleHttp\Psr7\Response;
 use MyParcelNL\Sdk\Exception\CommandCheckUnavailableException;
 use MyParcelNL\Sdk\Model\Connect\ConnectConfig;
 use MyParcelNL\Sdk\Model\Connect\ConnectPlatform;
 use MyParcelNL\Sdk\Services\Connect\JwksProvider;
 use MyParcelNL\Sdk\Test\Bootstrap\InMemoryJwksStorage;
+use MyParcelNL\Sdk\Test\Bootstrap\MocksHttpClient;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
+use Symfony\Component\HttpClient\Response\JsonMockResponse;
+use Symfony\Component\HttpClient\Response\MockResponse;
 
 final class JwksProviderTest extends TestCase
 {
+    use MocksHttpClient;
+
     /**
      * The test key of MyParcel's test vector for signed commands.
      */
@@ -40,17 +38,12 @@ final class JwksProviderTest extends TestCase
      */
     private $storage;
 
-    /**
-     * @var array<int, array{request: \Psr\Http\Message\RequestInterface, response: mixed}>
-     */
-    private $history = [];
-
     protected function setUp(): void
     {
         parent::setUp();
 
         $this->storage = new InMemoryJwksStorage();
-        $this->history = [];
+        $this->requests = [];
     }
 
     public function testFetchesFromTheWellKnownUrlOfTheConnectHostAndStoresTheSet(): void
@@ -59,10 +52,10 @@ final class JwksProviderTest extends TestCase
 
         self::assertNotNull($key);
         self::assertSame('ES256', $key->getAlgorithm());
-        self::assertCount(1, $this->history);
+        self::assertCount(1, $this->requests);
         self::assertSame(
             'https://shopify.ecommerce.api.acceptance.myparcel.nl/.well-known/jwks.json',
-            (string) $this->history[0]['request']->getUri()
+            $this->requests[0]['url']
         );
         self::assertSame(['keys' => [self::JWK]], $this->storage->row()['jwks']);
         self::assertEqualsWithDelta(time(), $this->storage->row()['fetchedAt'], 2);
@@ -95,7 +88,7 @@ final class JwksProviderTest extends TestCase
         $key = $this->provider()->findKey(self::KID);
 
         self::assertNotNull($key);
-        self::assertCount(0, $this->history);
+        self::assertCount(0, $this->requests);
         self::assertSame(0, $this->storage->saveCount());
     }
 
@@ -106,7 +99,7 @@ final class JwksProviderTest extends TestCase
         $key = $this->provider(self::jwks([self::JWK]))->findKey(self::KID);
 
         self::assertNotNull($key);
-        self::assertCount(1, $this->history);
+        self::assertCount(1, $this->requests);
     }
 
     public function testAFetchTimeInTheFutureCountsAsStale(): void
@@ -117,15 +110,31 @@ final class JwksProviderTest extends TestCase
         $key = $this->provider(self::jwks([self::JWK]))->findKey(self::KID);
 
         self::assertNotNull($key);
-        self::assertCount(1, $this->history);
+        self::assertCount(1, $this->requests);
     }
 
     public function testDoesNotFollowARedirect(): void
     {
-        $this->expectException(CommandCheckUnavailableException::class);
+        try {
+            $this->provider(new MockResponse('', ['http_code' => 302, 'response_headers' => ['Location' => 'http://elsewhere.test/jwks.json']]), self::jwks([self::JWK]))
+                ->findKey(self::KID);
+            self::fail('A redirect must make the fetch fail.');
+        } catch (CommandCheckUnavailableException) {
+            self::assertCount(1, $this->requests);
+            self::assertSame(0, $this->requests[0]['options']['max_redirects']);
+        }
+    }
 
-        $this->provider(new Response(302, ['Location' => 'http://elsewhere.test/jwks.json']), self::jwks([self::JWK]))
-            ->findKey(self::KID);
+    public function testWithoutAClientOfYourOwnTheFetchUsesTheTimeoutsOfTheSdk(): void
+    {
+        // The default client stops a fetch when no data arrives for 10 seconds, or after 60
+        // seconds in total, as every client that the SDK creates.
+        $provider = new JwksProvider(new ConnectConfig(ConnectPlatform::SHOPIFY, 'an encryption key'), $this->storage);
+        $client   = (new \ReflectionProperty($provider, 'http'))->getValue($provider);
+        $options  = (new \ReflectionProperty($client, 'defaultOptions'))->getValue($client);
+
+        self::assertSame(10.0, $options['timeout']);
+        self::assertSame(60.0, $options['max_duration']);
     }
 
     public function testAnUnknownKidWithinAMinuteOfTheLastFetchIsNullWithoutARequest(): void
@@ -133,7 +142,7 @@ final class JwksProviderTest extends TestCase
         $this->seed([], time() - 59);
 
         self::assertNull($this->provider()->findKey(self::KID));
-        self::assertCount(0, $this->history);
+        self::assertCount(0, $this->requests);
     }
 
     public function testAnUnknownKidAMinuteAfterTheLastFetchFetchesOnceMore(): void
@@ -143,7 +152,7 @@ final class JwksProviderTest extends TestCase
         $key = $this->provider(self::jwks([self::JWK]))->findKey(self::KID);
 
         self::assertNotNull($key);
-        self::assertCount(1, $this->history);
+        self::assertCount(1, $this->requests);
         self::assertEqualsWithDelta(time(), $this->storage->row()['fetchedAt'], 2);
     }
 
@@ -152,7 +161,7 @@ final class JwksProviderTest extends TestCase
         $this->seed([], time() - 60);
 
         self::assertNull($this->provider(self::jwks([self::JWK]))->findKey('nobody'));
-        self::assertCount(1, $this->history);
+        self::assertCount(1, $this->requests);
     }
 
     public function testAnUnknownKidRightAfterAStaleFetchDoesNotFetchTwice(): void
@@ -162,7 +171,7 @@ final class JwksProviderTest extends TestCase
         $this->seed([], time() - 7200);
 
         self::assertNull($this->provider(self::jwks([self::JWK]))->findKey('nobody'));
-        self::assertCount(1, $this->history);
+        self::assertCount(1, $this->requests);
     }
 
     /**
@@ -189,7 +198,7 @@ final class JwksProviderTest extends TestCase
     /**
      * @dataProvider provideFailedFetches
      */
-    public function testAFailedFetchIsUnavailableAndStoresNothing($answer): void
+    public function testAFailedFetchIsUnavailableAndStoresNothing(MockResponse $answer): void
     {
         $this->expectException(CommandCheckUnavailableException::class);
 
@@ -203,34 +212,28 @@ final class JwksProviderTest extends TestCase
     public function provideFailedFetches(): array
     {
         return [
-            'network'       => [new GuzzleConnectException('timed out', new Request('GET', '/'))],
-            '500'           => [new Response(500, [], '{"error":"server_error"}')],
-            'not JSON'      => [new Response(200, [], '<html>')],
-            'no keys'       => [new Response(200, [], '{"foo":[]}')],
-            'keys not list' => [new Response(200, [], '{"keys":"x"}')],
-            'empty set'     => [new Response(200, [], '{"keys":[]}')],
-            'no EC key'     => [new Response(200, [], '{"keys":[{"kty":"RSA","kid":"r","alg":"RS256"}]}')],
+            'network'       => [new MockResponse('', ['error' => 'timed out'])],
+            '500'           => [new MockResponse('{"error":"server_error"}', ['http_code' => 500])],
+            'not JSON'      => [new MockResponse('<html>')],
+            'no keys'       => [new MockResponse('{"foo":[]}')],
+            'keys not list' => [new MockResponse('{"keys":"x"}')],
+            'empty set'     => [new MockResponse('{"keys":[]}')],
+            'no EC key'     => [new MockResponse('{"keys":[{"kty":"RSA","kid":"r","alg":"RS256"}]}')],
         ];
     }
 
-    /**
-     * @param \GuzzleHttp\Psr7\Response|\Throwable ...$answers
-     */
-    private function provider(...$answers): JwksProvider
+    private function provider(MockResponse ...$answers): JwksProvider
     {
-        $handler = HandlerStack::create(new MockHandler($answers));
-        $handler->push(Middleware::history($this->history));
-
         return new JwksProvider(
             (new ConnectConfig(ConnectPlatform::SHOPIFY, 'an encryption key'))->withAcceptance(true),
             $this->storage,
-            new Client(['handler' => $handler])
+            $this->answering(...$answers)
         );
     }
 
-    private static function jwks(array $keys): Response
+    private static function jwks(array $keys): MockResponse
     {
-        return new Response(200, ['Content-Type' => 'application/json'], (string) json_encode(['keys' => $keys]));
+        return new JsonMockResponse(['keys' => $keys]);
     }
 
     private function seed(array $keys, int $fetchedAt): void
