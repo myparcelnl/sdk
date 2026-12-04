@@ -15,6 +15,7 @@ use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\JaneObjectNormalizer
 use MyParcelNL\Sdk\Client\Jane\CoreApiModels;
 use MyParcelNL\Sdk\Services\Capabilities\SupportedCapabilitiesFilter;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Serializer\Normalizer\ArrayDenormalizer;
 use Symfony\Component\Serializer\Serializer;
 
@@ -39,12 +40,11 @@ final class SupportedCapabilitiesFilterTest extends TestCase
     ];
 
     /**
-     * @dataProvider provideTestFilterData
-     *
      * @param  class-string $class
      *
      * @return void
      */
+    #[DataProvider('provideTestFilterData')]
     public function testFilterDropsACarrierWithoutAV1Id(string $class): void
     {
         $filtered = SupportedCapabilitiesFilter::filter($this->response($class));
@@ -54,12 +54,11 @@ final class SupportedCapabilitiesFilterTest extends TestCase
     }
 
     /**
-     * @dataProvider provideTestFilterData
-     *
      * @param  class-string $class
      *
      * @return void
      */
+    #[DataProvider('provideTestFilterData')]
     public function testFilterRemovesTypesWithoutAV1IdOrDeliveryOptionsName(string $class): void
     {
         $filtered = SupportedCapabilitiesFilter::filter($this->response($class));
@@ -69,12 +68,11 @@ final class SupportedCapabilitiesFilterTest extends TestCase
     }
 
     /**
-     * @dataProvider provideTestFilterData
-     *
      * @param  class-string $class
      *
      * @return void
      */
+    #[DataProvider('provideTestFilterData')]
     public function testFilterKeepsOptionsWithAV1NameAndRemovesAnUnknownOption(string $class): void
     {
         $options = CoreApiModels::toArray(SupportedCapabilitiesFilter::filter($this->response($class))[0]->options);
@@ -85,12 +83,11 @@ final class SupportedCapabilitiesFilterTest extends TestCase
     }
 
     /**
-     * @dataProvider provideTestFilterData
-     *
      * @param  class-string $class
      *
      * @return void
      */
+    #[DataProvider('provideTestFilterData')]
     public function testFilterLeavesTheInputUnchanged(string $class): void
     {
         $models = $this->response($class);
@@ -131,14 +128,13 @@ final class SupportedCapabilitiesFilterTest extends TestCase
     }
 
     /**
-     * @dataProvider provideTestSingleValueChecksData
-     *
      * @param  string                                                          $check
      * @param  RefCapabilitiesSharedCarrierV2|RefShipmentPackageTypeV2|RefTypesDeliveryTypeV2|string $value
      * @param  bool                                                            $expected
      *
      * @return void
      */
+    #[DataProvider('provideTestSingleValueChecksData')]
     public function testSingleValueChecks(string $check, $value, bool $expected): void
     {
         $this->assertSame($expected, SupportedCapabilitiesFilter::$check($value));
@@ -147,7 +143,7 @@ final class SupportedCapabilitiesFilterTest extends TestCase
     /**
      * @return array<string, array{string, mixed, bool}>
      */
-    public function provideTestSingleValueChecksData(): array
+    public static function provideTestSingleValueChecksData(): array
     {
         return [
             'carrier enum'           => ['isCarrierSupported', RefCapabilitiesSharedCarrierV2::Postnl, true],
@@ -166,7 +162,7 @@ final class SupportedCapabilitiesFilterTest extends TestCase
     /**
      * @return array<string, array{class-string}>
      */
-    public function provideTestFilterData(): array
+    public static function provideTestFilterData(): array
     {
         return [
             'capabilities'         => [RefCapabilitiesResponseCapabilityV2::class],

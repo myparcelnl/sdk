@@ -42,13 +42,12 @@ final class ShipmentOptionMapperTest extends TestCase
     }
 
     /**
-     * @dataProvider provideTestV1NameFromV2PropertyData
-     *
      * @param  string      $property
      * @param  null|string $expected
      *
      * @return void
      */
+    #[DataProvider('provideTestV1NameFromV2PropertyData')]
     public function testV1NameFromV2Property(string $property, ?string $expected): void
     {
         $this->assertSame($expected, (new ShipmentOptionMapper())->v1NameFromV2Property($property));
@@ -57,7 +56,7 @@ final class ShipmentOptionMapperTest extends TestCase
     /**
      * @return array<string, array{string, null|string}>
      */
-    public function provideTestV1NameFromV2PropertyData(): array
+    public static function provideTestV1NameFromV2PropertyData(): array
     {
         return [
             'v2 property'     => ['requiresSignature', 'signature'],
