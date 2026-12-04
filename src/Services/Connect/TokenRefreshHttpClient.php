@@ -61,7 +61,7 @@ final class TokenRefreshHttpClient implements HttpClientInterface
         }
 
         $passthru = function (ChunkInterface $chunk, AsyncContext $context) use ($method, $url, $options): \Generator {
-            if (!$chunk->isFirst() || 401 !== $context->getStatusCode()) {
+            if (null !== $chunk->getError() || !$chunk->isFirst() || 401 !== $context->getStatusCode()) {
                 yield $chunk;
 
                 return;
