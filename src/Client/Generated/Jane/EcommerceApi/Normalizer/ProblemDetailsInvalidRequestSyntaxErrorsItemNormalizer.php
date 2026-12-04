@@ -67,7 +67,7 @@ class ProblemDetailsInvalidRequestSyntaxErrorsItemNormalizer implements Denormal
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ProblemDetailsInvalidRequestSyntaxErrorsItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ProblemDetailsInvalidRequestSyntaxErrorsItemConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ProblemDetailsInvalidRequestSyntaxErrorsItemConstraint()));
         }
         return $dataArray;
     }

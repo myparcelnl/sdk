@@ -67,7 +67,7 @@ class RefShippingRulesPhysicalPropertiesNormalizer implements DenormalizerInterf
             $dataArray['length'] = $data->length;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\RefShippingRulesPhysicalPropertiesConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\RefShippingRulesPhysicalPropertiesConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\RefShippingRulesPhysicalPropertiesConstraint()));
         }
         return $dataArray;
     }

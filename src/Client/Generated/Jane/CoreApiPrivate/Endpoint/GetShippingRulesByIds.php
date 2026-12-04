@@ -25,7 +25,7 @@ class GetShippingRulesByIds extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreAp
     }
     public function getUri(): string
     {
-        return str_replace(['{shipping_rule_ids}'], [rawurlencode((string) $this->shipping_rule_ids)], '/shipping_rules/{shipping_rule_ids}');
+        return str_replace(['{shipping_rule_ids}'], [rawurlencode($this->shipping_rule_ids)], '/shipping_rules/{shipping_rule_ids}');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

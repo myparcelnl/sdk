@@ -38,6 +38,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\RefShippingRulesCriteria::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Normalizer\RefShippingRulesCriteriaNormalizer::class,
         
+        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\RefShippingRulesCurrencyAmountOneOf1::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Normalizer\RefShippingRulesCurrencyAmountOneOf1Normalizer::class,
+        
         \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\RefShippingRulesImplications::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Normalizer\RefShippingRulesImplicationsNormalizer::class,
         
         \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\RefShippingRulesImplicationsBase::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Normalizer\RefShippingRulesImplicationsBaseNormalizer::class,
@@ -147,6 +149,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Normalizer\RefShipmentOptionsPackageTypeAllNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Normalizer\RefShipmentOptionsPackageTypeAllNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Normalizer\RefShipmentShipmentOptionsNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Normalizer\RefShipmentShipmentOptionsNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Normalizer\RefShippingRulesCriteriaNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Normalizer\RefShippingRulesCriteriaNormalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Normalizer\RefShippingRulesCurrencyAmountOneOf1Normalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Normalizer\RefShippingRulesCurrencyAmountOneOf1Normalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Normalizer\RefShippingRulesImplicationsNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Normalizer\RefShippingRulesImplicationsNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Normalizer\RefShippingRulesImplicationsBaseNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Normalizer\RefShippingRulesImplicationsBaseNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Normalizer\RefShippingRulesPhysicalPropertiesNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Normalizer\RefShippingRulesPhysicalPropertiesNormalizer(),

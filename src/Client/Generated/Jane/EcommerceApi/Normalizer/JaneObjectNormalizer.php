@@ -24,6 +24,14 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\Address::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\AddressNormalizer::class,
         
+        \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ContactOneOf0::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ContactOneOf0Normalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ContactOneOf1::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ContactOneOf1Normalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\MultiEmailContactOneOf0::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\MultiEmailContactOneOf0Normalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\MultiEmailContactOneOf1::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\MultiEmailContactOneOf1Normalizer::class,
+        
         \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\BillingDetails::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\BillingDetailsNormalizer::class,
         
         \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\OrderLineProduct::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderLineProductNormalizer::class,
@@ -90,6 +98,18 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\OrderShippingDeliveryOptionsPreferredDate::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingDeliveryOptionsPreferredDateNormalizer::class,
         
+        \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\OrderShippingPickupAnyOf0::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingPickupAnyOf0Normalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\OrderShippingPickupAnyOf0Location::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingPickupAnyOf0LocationNormalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\OrderShippingPickupAnyOf1::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingPickupAnyOf1Normalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\OrderShippingPickupAnyOf1Location::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingPickupAnyOf1LocationNormalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\OrderShippingPickupAnyOf2::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingPickupAnyOf2Normalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\OrderShippingPickupAnyOf2Location::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingPickupAnyOf2LocationNormalizer::class,
+        
         \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\OrderShippingRecipient::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingRecipientNormalizer::class,
         
         \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\Dimension::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\DimensionNormalizer::class,
@@ -132,9 +152,19 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\UnauthorizedResponse::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\UnauthorizedResponseNormalizer::class,
         
+        \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\CommandResponseDeferredCreationalBodyItemAnyOf0::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\CommandResponseDeferredCreationalBodyItemAnyOf0Normalizer::class,
+        
         \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectTokenPostBody::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectTokenPostBodyNormalizer::class,
         
         \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectTokenPostResponse200::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectTokenPostResponse200Normalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectTokenPostJsonResponse400AnyOf0::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectTokenPostJsonResponse400AnyOf0Normalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectTokenPostJsonResponse400AnyOf1::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectTokenPostJsonResponse400AnyOf1Normalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectTokenPostJsonResponse400AnyOf2::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectTokenPostJsonResponse400AnyOf2Normalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectTokenPostJsonResponse400AnyOf3::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectTokenPostJsonResponse400AnyOf3Normalizer::class,
         
         \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectTokenPostResponse401::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectTokenPostResponse401Normalizer::class,
         
@@ -142,9 +172,15 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectRefreshPostResponse200::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectRefreshPostResponse200Normalizer::class,
         
+        \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectRefreshPostResponse400AnyOf0::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectRefreshPostResponse400AnyOf0Normalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectRefreshPostResponse400AnyOf1::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectRefreshPostResponse400AnyOf1Normalizer::class,
+        
         \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectRefreshPostResponse401::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectRefreshPostResponse401Normalizer::class,
         
         \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectRefreshPostJsonResponse500::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectRefreshPostJsonResponse500Normalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\WebhooksCommandPostBody::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\WebhooksCommandPostBodyNormalizer::class,
         
         \Jane\Component\JsonSchemaRuntime\Reference::class => \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\Normalizer\ReferenceNormalizer::class,
     ], $normalizersCache = [];
@@ -178,6 +214,10 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectStartConfigNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectStartConfigNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\MoneyNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\MoneyNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\AddressNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\AddressNormalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ContactOneOf0Normalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ContactOneOf0Normalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ContactOneOf1Normalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ContactOneOf1Normalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\MultiEmailContactOneOf0Normalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\MultiEmailContactOneOf0Normalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\MultiEmailContactOneOf1Normalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\MultiEmailContactOneOf1Normalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\BillingDetailsNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\BillingDetailsNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderLineProductNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderLineProductNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderLineProductDescriptionsItemNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderLineProductDescriptionsItemNormalizer(),
@@ -211,6 +251,12 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingDeliveryOptionsNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingDeliveryOptionsNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingDeliveryOptionsNotifyOnDeliveryNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingDeliveryOptionsNotifyOnDeliveryNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingDeliveryOptionsPreferredDateNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingDeliveryOptionsPreferredDateNormalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingPickupAnyOf0Normalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingPickupAnyOf0Normalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingPickupAnyOf0LocationNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingPickupAnyOf0LocationNormalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingPickupAnyOf1Normalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingPickupAnyOf1Normalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingPickupAnyOf1LocationNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingPickupAnyOf1LocationNormalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingPickupAnyOf2Normalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingPickupAnyOf2Normalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingPickupAnyOf2LocationNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingPickupAnyOf2LocationNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingRecipientNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\OrderShippingRecipientNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\DimensionNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\DimensionNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\PhysicalPropertiesNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\PhysicalPropertiesNormalizer(),
@@ -232,13 +278,21 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ProblemDetailsNotFoundNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ProblemDetailsNotFoundNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ProblemDetailsUnsupportedMediaTypeNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ProblemDetailsUnsupportedMediaTypeNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\UnauthorizedResponseNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\UnauthorizedResponseNormalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\CommandResponseDeferredCreationalBodyItemAnyOf0Normalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\CommandResponseDeferredCreationalBodyItemAnyOf0Normalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectTokenPostBodyNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectTokenPostBodyNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectTokenPostResponse200Normalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectTokenPostResponse200Normalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectTokenPostJsonResponse400AnyOf0Normalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectTokenPostJsonResponse400AnyOf0Normalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectTokenPostJsonResponse400AnyOf1Normalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectTokenPostJsonResponse400AnyOf1Normalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectTokenPostJsonResponse400AnyOf2Normalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectTokenPostJsonResponse400AnyOf2Normalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectTokenPostJsonResponse400AnyOf3Normalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectTokenPostJsonResponse400AnyOf3Normalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectTokenPostResponse401Normalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectTokenPostResponse401Normalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectTokenPostJsonResponse500Normalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectTokenPostJsonResponse500Normalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectRefreshPostResponse200Normalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectRefreshPostResponse200Normalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectRefreshPostResponse400AnyOf0Normalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectRefreshPostResponse400AnyOf0Normalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectRefreshPostResponse400AnyOf1Normalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectRefreshPostResponse400AnyOf1Normalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectRefreshPostResponse401Normalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectRefreshPostResponse401Normalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectRefreshPostJsonResponse500Normalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\ConnectRefreshPostJsonResponse500Normalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\WebhooksCommandPostBodyNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\WebhooksCommandPostBodyNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\Normalizer\ReferenceNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\Normalizer\ReferenceNormalizer(),
             default => throw new \InvalidArgumentException('Unknown normalizer class: ' . $normalizerClass),
         };

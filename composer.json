@@ -48,9 +48,9 @@
         "phpunit/phpunit": "^9.6.22",
         "psr/container": "~2.0.2",
         "friendsofphp/php-cs-fixer": "^3.95",
-        "jane-php/open-api-3-1": "^8.1.2",
-        "jane-php/open-api-common": "^8.1.2",
-        "jane-php/json-schema": "^8.1.2"
+        "jane-php/open-api-3-1": "dev-next#b2216bfd49579f426db5b5595faaf0c31d3ed64f",
+        "jane-php/open-api-common": "dev-next#b0a3196536c9f70581b9a552329e61a8dcd6e46f",
+        "jane-php/json-schema": "dev-next#5f10dd78b68dadd9554c43b9c9975776fce1d7c8"
     },
     "autoload": {
         "psr-4": {

@@ -60,7 +60,7 @@ class UnauthorizedResponseNormalizer implements DenormalizerInterface, Normalize
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\UnauthorizedResponseConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\UnauthorizedResponseConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\UnauthorizedResponseConstraint()));
         }
         return $dataArray;
     }

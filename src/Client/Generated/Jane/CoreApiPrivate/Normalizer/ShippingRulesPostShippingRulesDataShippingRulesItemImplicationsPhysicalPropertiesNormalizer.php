@@ -67,7 +67,7 @@ class ShippingRulesPostShippingRulesDataShippingRulesItemImplicationsPhysicalPro
             $dataArray['length'] = $data->length;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\ShippingRulesPostShippingRulesDataShippingRulesItemImplicationsPhysicalPropertiesConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\ShippingRulesPostShippingRulesDataShippingRulesItemImplicationsPhysicalPropertiesConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\ShippingRulesPostShippingRulesDataShippingRulesItemImplicationsPhysicalPropertiesConstraint()));
         }
         return $dataArray;
     }

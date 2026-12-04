@@ -83,15 +83,15 @@ class RefShippingRulesShipmentOptions
     /**
      * A monetary amount with its currency. Null when no amount applies; otherwise an object with the amount and currency fields, each independently nullable.
      *
-     * @var mixed|null
+     * @var null|RefShippingRulesCurrencyAmountOneOf1
      */
-    public $contribution;
+    public ?RefShippingRulesCurrencyAmountOneOf1 $contribution;
     /**
      * A monetary amount with its currency. Null when no amount applies; otherwise an object with the amount and currency fields, each independently nullable.
      *
-     * @var mixed|null
+     * @var null|RefShippingRulesCurrencyAmountOneOf1
      */
-    public $insurance;
+    public ?RefShippingRulesCurrencyAmountOneOf1 $insurance;
     /**
      * Free-form text to print on the shipment label.
      *
