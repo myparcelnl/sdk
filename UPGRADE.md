@@ -265,6 +265,7 @@ This chapter is for users of an earlier v12 beta. A user who upgrades from v11 c
 | `ConnectStartConfig::$platform` and `$version` of `Jane\EcommerceApi\Model` are a `?string` | `$platform` is a `ConnectStartConfigPlatform` or a string. `$version` is a string with the default `'0.0.1'`. `null` throws a `TypeError` for both: do not set a field that has no value |
 | `CommandReader::read()` throws an `InvalidCommandException` for every value of another type than the spec has | It converts a scalar when PHP can do that without loss, such as `"2"` to `2` for `quantity`. A value that PHP cannot convert, and a number that loses its fraction, such as `2.5` for `quantity`, still throw |
 | The Jane e-commerce client sends a model without a check | It checks the model against the spec when the model goes out. A model that does not match the spec throws a `Jane\EcommerceApi\Runtime\Normalizer\ValidationException`, and nothing is sent |
+| The third constructor argument of `CommandRequestVerifier` and `JwksProvider` is a Guzzle `ClientInterface` | It is a Symfony `HttpClientInterface`. For a proxy or a CA bundle, pass a client from `Symfony\Component\HttpClient\HttpClient::create()` |
 
 ## Upgrading to v11.2
 
