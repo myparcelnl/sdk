@@ -34,7 +34,7 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
  *     $api = EcommerceApiFactory::make($connect);
  *
  *     // Throws `ConnectException` when the shop is not connected, and a generated exception such as
- *     // `PostWebhookOrderBadRequestException` when MyParcel refuses the whole call.
+ *     // `PostWebhookOrderBadRequestException` when MyParcel does not accept the whole call.
  *     $results = (new PushResultReader())->read($api->postWebhookOrder(requestBody: [$order]));
  */
 final class EcommerceApiFactory
