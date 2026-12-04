@@ -73,7 +73,19 @@ class PostConnectToken extends \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceAp
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
                 try {
                     $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                    throw new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostConnectTokenBadRequestException($response);
+                    if (is_object($decodedBody)) {
+                        switch ($decodedBody->error ?? null) {
+                            case 'invalid_code':
+                                throw new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostConnectTokenBadRequestException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectTokenPostJsonResponse400AnyOf0', 'json'), $response);
+                            case 'invalid_grant':
+                                throw new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostConnectTokenBadRequestException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectTokenPostJsonResponse400AnyOf1', 'json'), $response);
+                            case 'invalid_sales_channel':
+                                throw new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostConnectTokenBadRequestException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectTokenPostJsonResponse400AnyOf2', 'json'), $response);
+                            case 'use_dpop_nonce':
+                                throw new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostConnectTokenBadRequestException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectTokenPostJsonResponse400AnyOf3', 'json'), $response);
+                        }
+                    }
+                    throw new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostConnectTokenBadRequestException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectTokenPostJsonResponse400AnyOf0', 'json'), $response);
                 } catch (\JsonException $jsonException) {
                     throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
                 }

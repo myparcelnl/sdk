@@ -91,6 +91,28 @@ class Client extends \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\
         return $this->executeEndpoint(new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Endpoint\PostWebhookProduct($requestBody, $accept));
     }
     /**
+     * MyParcel posts every command to the commandEndpoint that the plugin gave at /connect/start. Run all safeguard checks before acting. Reply within 10 s, preferably 202, and process later.
+     * @param \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\WebhooksCommandPostBody $requestBody
+     * @param array{
+     *    "Content-Digest": string, //RFC 9530 digest of the raw body: sha-256=:<base64>:.
+     *    "Signature": string, //RFC 9421 signature: myparcel=:<base64 r||s>:. See the myparcelSignature security scheme.
+     *    "Signature-Input": string, //RFC 9421 signature parameters: one member, label "myparcel".
+     * } $headerParameters
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostWebhooksCommandUnauthorizedException
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostWebhooksCommandNotFoundException
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostWebhooksCommandRequestTimeoutException
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostWebhooksCommandTooManyRequestsException
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostWebhooksCommandClientErrorException
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostWebhooksCommandServerErrorException
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\BadResponseException
+     *
+     * @return null
+     */
+    public function postWebhooksCommand(\MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\WebhooksCommandPostBody $requestBody, array $headerParameters)
+    {
+        return $this->executeEndpoint(new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Endpoint\PostWebhooksCommand($requestBody, $headerParameters));
+    }
+    /**
      * @param list<callable(\Symfony\Contracts\HttpClient\HttpClientInterface): \Symfony\Contracts\HttpClient\HttpClientInterface> $additionalPlugins HttpClientInterface decorator factories, applied left-to-right after the server URL decorator
      * @param list<\Symfony\Component\Serializer\Normalizer\NormalizerInterface|\Symfony\Component\Serializer\Normalizer\DenormalizerInterface> $additionalNormalizers
      */

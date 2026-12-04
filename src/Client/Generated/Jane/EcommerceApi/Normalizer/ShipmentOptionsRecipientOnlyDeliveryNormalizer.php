@@ -43,7 +43,7 @@ class ShipmentOptionsRecipientOnlyDeliveryNormalizer implements DenormalizerInte
     {
         $dataArray = [];
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ShipmentOptionsRecipientOnlyDeliveryConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ShipmentOptionsRecipientOnlyDeliveryConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ShipmentOptionsRecipientOnlyDeliveryConstraint()));
         }
         return $dataArray;
     }

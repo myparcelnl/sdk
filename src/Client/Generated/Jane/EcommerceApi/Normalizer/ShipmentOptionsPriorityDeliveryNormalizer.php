@@ -43,7 +43,7 @@ class ShipmentOptionsPriorityDeliveryNormalizer implements DenormalizerInterface
     {
         $dataArray = [];
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ShipmentOptionsPriorityDeliveryConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ShipmentOptionsPriorityDeliveryConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ShipmentOptionsPriorityDeliveryConstraint()));
         }
         return $dataArray;
     }

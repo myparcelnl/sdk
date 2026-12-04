@@ -55,7 +55,7 @@ class RefTypesPriceEuroNormalizer implements DenormalizerInterface, NormalizerIn
             $dataArray['amount'] = $data->amount;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\RefTypesPriceEuroConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\RefTypesPriceEuroConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\RefTypesPriceEuroConstraint()));
         }
         return $dataArray;
     }

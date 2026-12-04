@@ -299,7 +299,7 @@ class RefShipmentShipmentOptionsNormalizer implements DenormalizerInterface, Nor
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\RefShipmentShipmentOptionsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\RefShipmentShipmentOptionsConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\RefShipmentShipmentOptionsConstraint()));
         }
         return $dataArray;
     }

@@ -95,7 +95,7 @@ class ProblemDetailsUnsupportedMediaTypeNormalizer implements DenormalizerInterf
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ProblemDetailsUnsupportedMediaTypeConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ProblemDetailsUnsupportedMediaTypeConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ProblemDetailsUnsupportedMediaTypeConstraint()));
         }
         return $dataArray;
     }

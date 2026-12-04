@@ -67,7 +67,7 @@ class ProblemDetailsClientErrorsItemNormalizer implements DenormalizerInterface,
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ProblemDetailsClientErrorsItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ProblemDetailsClientErrorsItemConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ProblemDetailsClientErrorsItemConstraint()));
         }
         return $dataArray;
     }

@@ -95,7 +95,7 @@ class ProblemDetailsNotFoundNormalizer implements DenormalizerInterface, Normali
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ProblemDetailsNotFoundConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ProblemDetailsNotFoundConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ProblemDetailsNotFoundConstraint()));
         }
         return $dataArray;
     }

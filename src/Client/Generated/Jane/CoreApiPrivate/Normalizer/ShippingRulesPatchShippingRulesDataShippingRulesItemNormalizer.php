@@ -84,7 +84,7 @@ class ShippingRulesPatchShippingRulesDataShippingRulesItemNormalizer implements 
             $dataArray['implications'] = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\ShippingRulesPatchShippingRulesDataShippingRulesItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\ShippingRulesPatchShippingRulesDataShippingRulesItemConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\ShippingRulesPatchShippingRulesDataShippingRulesItemConstraint()));
         }
         return $dataArray;
     }

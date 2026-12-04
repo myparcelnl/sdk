@@ -99,7 +99,7 @@ class ShippingRulesPutShippingRulesDataShippingRulesItemImplicationsNormalizer i
             $dataArray['physical_properties'] = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\ShippingRulesPutShippingRulesDataShippingRulesItemImplicationsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\ShippingRulesPutShippingRulesDataShippingRulesItemImplicationsConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\ShippingRulesPutShippingRulesDataShippingRulesItemImplicationsConstraint()));
         }
         return $dataArray;
     }

@@ -73,7 +73,7 @@ class ConnectStartConfigNormalizer implements DenormalizerInterface, NormalizerI
             $dataArray['commandEndpoint'] = $data->commandEndpoint;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ConnectStartConfigConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ConnectStartConfigConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ConnectStartConfigConstraint()));
         }
         return $dataArray;
     }
