@@ -276,7 +276,8 @@ class StoredRecordsTest extends TestCase
     }
 
     /**
-     * The records of `provideRecordClasses()`, without the version that they write.
+     * The records of `provideRecordClasses()`, without the version that they write. PHPUnit 12.2 and
+     * higher warn about a data set with more values than the test method takes.
      */
     public static function provideRecordClassesWithoutVersion(): array
     {
