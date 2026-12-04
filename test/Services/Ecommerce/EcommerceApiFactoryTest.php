@@ -132,6 +132,16 @@ final class EcommerceApiFactoryTest extends ConnectServiceTestCase
         self::assertSame(['Content-Type: application/json'], $this->sent[0]['headers']['content-type']);
     }
 
+    public function testAPushSendsTheOrdersAsAListWhateverTheKeysOfTheArray(): void
+    {
+        $this->api($this->service())->postWebhookOrder(requestBody: ['order-1' => self::order(), 7 => self::order()]);
+
+        $body = json_decode((string) $this->sent[0]['body'], true);
+
+        self::assertTrue(array_is_list($body), 'a JSON list, not an object');
+        self::assertCount(2, $body);
+    }
+
     public function testAShopThatIsNotConnectedThrowsAndSendsNothing(): void
     {
         // Nothing is stored, so no call can be signed. The call stops before it goes out.
