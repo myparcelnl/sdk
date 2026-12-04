@@ -273,7 +273,7 @@ This chapter is for users of an earlier v12 beta. A user who upgrades from v11 c
 | `CommandReader::read()` throws an `InvalidCommandException` for every value of another type than the spec has | It converts a scalar when PHP can do that without loss, such as `"2"` to `2` for `quantity`. A value that PHP cannot convert, and a number that loses its fraction, such as `2.5` for `quantity`, still throw |
 | The Jane e-commerce client sends a model without a check | It checks the model against the spec when the model goes out. A model that does not match the spec throws a `Jane\EcommerceApi\Runtime\Normalizer\ValidationException`, and nothing is sent |
 | The third constructor argument of `CommandRequestVerifier` and `JwksProvider` is a Guzzle `ClientInterface` | It is a Symfony `HttpClientInterface`. For a proxy or a CA bundle, pass a client from `Symfony\Component\HttpClient\HttpClient::create()` |
-| The client that `JwksProvider` creates stops a key fetch after 10 seconds in total | It stops a key fetch when no data arrives for 10 seconds, or after 60 seconds in total, as every HTTP client that the SDK creates |
+| The client that `JwksProvider` creates stops a request for the JWKS after 10 seconds in total | It stops the request when no data arrives for 10 seconds, or after 60 seconds in total. Every HTTP client that the SDK creates has these timeouts |
 
 ## Upgrading to v11.2
 
