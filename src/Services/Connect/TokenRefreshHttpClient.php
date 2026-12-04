@@ -16,6 +16,9 @@ use Symfony\Contracts\HttpClient\ResponseInterface;
  * Sends a request that the spec secures with `dpop` once more with a fresh token when MyParcel
  * answers 401.
  *
+ * DPoP (Demonstrating Proof of Possession, RFC 9449) adds a signed proof in the `DPoP` header of a
+ * request. Such a request also carries the token of the shop.
+ *
  * `ConnectService::getAccessToken()` refreshes a token that has expired. A 401 here means that
  * MyParcel refused a token that had not expired yet: a clock that runs behind, or a connection
  * that was revoked during the call. One refresh and one more attempt solve the first case.
@@ -70,7 +73,7 @@ final class TokenRefreshHttpClient implements HttpClientInterface
             $context->getResponse()->cancel();
             $this->connect->refresh();
 
-            // The first attempt read a stream body to the end.
+            // The first attempt moved the stream position. Send the second attempt from the start.
             if (is_resource($options['body'] ?? null)) {
                 rewind($options['body']);
             }
@@ -98,7 +101,7 @@ final class TokenRefreshHttpClient implements HttpClientInterface
     }
 
     /**
-     * A string body, no body or a seekable stream can go out twice, as in v11. Another body gives
+     * A string body, no body or a seekable stream can go out twice. Another body gives
      * the 401 back: a second attempt would send an empty body, and a push without orders looks
      * like a success.
      *
