@@ -254,6 +254,7 @@ This chapter is for users of an earlier v12 beta. A user who upgrades from v11 c
 | `Jane\EcommerceApi\Model\ProblemDetails`, `ProblemDetailsStatus` and `ProblemDetailsType` | Removed. No operation of the client returned them |
 | `Jane\EcommerceApi\Model\ConnectTokenPostResponse500` and `ConnectRefreshPostResponse500`, with their `Error` models | `Jane\EcommerceApi\Model\ConnectTokenPostJsonResponse500` and `ConnectRefreshPostJsonResponse500`, with their `Error` models |
 | A field of `Jane\EcommerceApi\Model\ShipmentOptions`, such as `$requiresSignature`, holds the decoded JSON value | It holds a model, such as `ShipmentOptionsRequiresSignature`. Read a shipment option as its model |
+| The third constructor argument of `CommandRequestVerifier` and `JwksProvider` is a Guzzle `ClientInterface` | It is a Symfony `HttpClientInterface`. For a proxy or a CA bundle, pass a client from `Symfony\Component\HttpClient\HttpClient::create()` |
 
 ## Upgrading to v11.2
 
