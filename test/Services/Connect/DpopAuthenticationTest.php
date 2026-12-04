@@ -111,8 +111,8 @@ final class DpopAuthenticationTest extends ConnectServiceTestCase
             return new MockResponse('[]', ['http_code' => 202]);
         });
 
-        // The generated Client::create() applies [ServerUrlHttpClient, AuthenticationRegistry] in
-        // this order, so the registry gets the request first.
+        // The SDK factory passes [ServerUrlHttpClient, AuthenticationRegistry] as $additionalPlugins of the
+        // generated Client::create(). It applies them left to right, so the registry gets the request first.
         $client = (new AuthenticationRegistry([$this->plugin()]))((new ServerUrlHttpClient(self::HOST))($mock));
 
         // The generated client marks a secured operation in this way.

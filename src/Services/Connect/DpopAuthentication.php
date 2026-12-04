@@ -9,13 +9,17 @@ use Jane\Component\OpenApiRuntime\Client\AuthenticationPlugin;
 /**
  * Signs a request of the generated e-commerce client with the key of the connected shop.
  *
+ * DPoP (Demonstrating Proof of Possession, RFC 9449) adds a signed proof in the `DPoP` header of a
+ * request. The `htu` claim of the proof is the URL of the request, without the query and the
+ * fragment.
+ *
  * The generated `DpopAuthentication` has an empty `decorate()`: the spec names the `dpop` scheme,
  * but a spec cannot say how to make a proof. This class does that work. It stays for as long as
  * the e-commerce API uses DPoP.
  *
  * Jane calls `decorate()` only for an operation that the spec secures with `dpop`. Jane gives
- * `decorate()` the URI of the operation, such as `/webhook/orders`, without the host. The generated
- * `Client::create()` puts the host before the URI later, in
+ * `decorate()` the URI of the operation, such as `/webhook/orders`, without the host. The spec has no
+ * `servers` entry, so the SDK factory puts the host before the URI later, with
  * `Jane\Component\OpenApiRuntime\Client\Plugin\ServerUrlHttpClient`. A proof signs the full URL,
  * so this class gets the server URL in its constructor.
  *
