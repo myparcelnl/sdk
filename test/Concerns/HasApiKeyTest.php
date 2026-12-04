@@ -10,49 +10,48 @@ use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
 
 class HasApiKeyTest extends TestCase
 {
-    /**
-     * @throws \ReflectionException
-     */
-    public function testEnsureHasApiKey(): void
+    public function testEnsureHasApiKeyThrowsWithoutApiKey(): void
     {
-        /**
-         * @var HasApiKey $trait
-         */
-        $trait = $this->getObjectForTrait(HasApiKey::class);
-
         $this->expectException(Exception::class);
-        $trait->ensureHasApiKey();
+        $this->expectExceptionMessage('API key is missing');
 
-        $trait->setApiKey('an_api_key');
-        self::assertEquals('an_api_key', $trait->ensureHasApiKey());
+        $this->createApiKeyHolder()->ensureHasApiKey();
     }
 
     /**
-     * @throws \ReflectionException
+     * @throws \Exception
+     */
+    public function testEnsureHasApiKeyReturnsApiKey(): void
+    {
+        $holder = $this->createApiKeyHolder();
+        $holder->setApiKey('an_api_key');
+
+        self::assertEquals('an_api_key', $holder->ensureHasApiKey());
+    }
+
+    /**
      * @throws \Exception
      */
     public function testGetEncodedApiKey(): void
     {
-        /**
-         * @var HasApiKey $trait
-         */
-        $trait = $this->getObjectForTrait(HasApiKey::class);
-        $trait->setApiKey('my_unencoded_api_key');
+        $holder = $this->createApiKeyHolder();
+        $holder->setApiKey('my_unencoded_api_key');
 
-        self::assertEquals('bXlfdW5lbmNvZGVkX2FwaV9rZXk=', $trait->getEncodedApiKey());
+        self::assertEquals('bXlfdW5lbmNvZGVkX2FwaV9rZXk=', $holder->getEncodedApiKey());
     }
 
-    /**
-     * @throws \ReflectionException
-     */
     public function testSetApiKey(): void
     {
-        /**
-         * @var HasApiKey $trait
-         */
-        $trait = $this->getObjectForTrait(HasApiKey::class);
-        $trait->setApiKey('my_unencoded_api_key');
+        $holder = $this->createApiKeyHolder();
+        $holder->setApiKey('my_unencoded_api_key');
 
-        self::assertEquals('my_unencoded_api_key', $trait->getApiKey());
+        self::assertEquals('my_unencoded_api_key', $holder->getApiKey());
+    }
+
+    private function createApiKeyHolder(): object
+    {
+        return new class {
+            use HasApiKey;
+        };
     }
 }

@@ -8,6 +8,7 @@ use MyParcelNL\Sdk\Exception\ValidationException;
 use MyParcelNL\Sdk\Rule\Rule;
 use MyParcelNL\Sdk\Validator\AbstractValidator;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class TestRule extends Rule
 {
@@ -27,7 +28,7 @@ class AbstractValidatorTest extends TestCase
     /**
      * @return array
      */
-    public function provideValidatorData(): array
+    public static function provideValidatorData(): array
     {
         return [
             [
@@ -44,8 +45,8 @@ class AbstractValidatorTest extends TestCase
      * @param  array $rules
      *
      * @throws \Exception
-     * @dataProvider provideValidatorData
      */
+    #[DataProvider('provideValidatorData')]
     public function testValidator(array $rules): void
     {
         $testValidator               = $this->createAbstractValidator();
@@ -60,13 +61,11 @@ class AbstractValidatorTest extends TestCase
             (new $testValidator())
                 ->validateAll(true)
                 ->report();
+
+            self::fail('report() must throw a ValidationException.');
         } catch (ValidationException $e) {
             self::assertSame(['Error', 'Error', 'Error'], $e->getErrors());
-            $this->addToAssertionCount(1);
         }
-
-        // Make sure the catch assertion has been executed.
-        self::assertEquals(1, $this->getNumAssertions());
     }
 
     /**

@@ -14,6 +14,7 @@ use MyParcelNL\Sdk\Client\Jane\JaneClientFactory;
 use MyParcelNL\Sdk\Services\Shipment\ShipmentCreateService;
 use MyParcelNL\Sdk\Test\Bootstrap\BuildsShipmentItem;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 use Symfony\Component\OptionsResolver\Exception\UndefinedOptionsException;
@@ -219,9 +220,7 @@ final class ShipmentCreateServiceTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider provideErrorResponses
-     */
+    #[DataProvider('provideErrorResponses')]
     public function testAnErrorResponseThrowsTheGeneratedException(string $body, string $contentType): void
     {
         $service = $this->createService($body, 422, $contentType);

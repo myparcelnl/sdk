@@ -32,23 +32,13 @@ class TestCase extends \PHPUnit\Framework\TestCase
     protected $faker;
 
     /**
-     * @param  string $name
-     * @param  array  $data
-     * @param  string $dataName
-     */
-    public function __construct($name = null, array $data = [], $dataName = '')
-    {
-        $this->faker = Factory::create('nl_NL');
-        parent::__construct($name, $data, $dataName);
-    }
-
-    /**
      * Set up for each test
      */
     // test/Bootstrap/TestCase.php
     protected function setUp(): void
     {
         parent::setUp();
+        $this->faker = Factory::create('nl_NL');
         MyParcelRequest::setCurlFactory(static function () {
             throw new \RuntimeException('No Curl mock provided. Call $this->mockCurl() in your test.');
         });
@@ -105,7 +95,7 @@ class TestCase extends \PHPUnit\Framework\TestCase
      *
      * @return array[]
      */
-    protected function createProviderDataset(array $datasets, array $defaults = []): array
+    protected static function createProviderDataset(array $datasets, array $defaults = []): array
     {
         $newDatasets   = [];
         $defaultsArray = [];

@@ -12,6 +12,7 @@ use MyParcelNL\Sdk\Exception\UnauthorizedCommandException;
 use MyParcelNL\Sdk\Services\Ecommerce\CommandRequestVerifier;
 use MyParcelNL\Sdk\Test\Bootstrap\InMemoryJwksStorage;
 use MyParcelNL\Sdk\Test\Services\Connect\ConnectServiceTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Signs requests the way MyParcel does, with a key the test serves as MyParcel's JWKS, and checks
@@ -163,9 +164,7 @@ final class CommandRequestVerifierTest extends ConnectServiceTestCase
         $this->verifier()->verify('POST', $this->sign(['body' => $body]), $body);
     }
 
-    /**
-     * @dataProvider provideTimes
-     */
+    #[DataProvider('provideTimes')]
     public function testTheTimeWindowHasNoTolerance(int $createdOffset, int $lifetime, ?string $failure): void
     {
         $headers = $this->sign(['created' => time() + $createdOffset, 'lifetime' => $lifetime]);
@@ -179,7 +178,7 @@ final class CommandRequestVerifierTest extends ConnectServiceTestCase
         self::assertTrue(true);
     }
 
-    public function provideTimes(): array
+    public static function provideTimes(): array
     {
         // Offsets leave a margin of a few seconds for the test's own run time.
         return [
@@ -193,9 +192,7 @@ final class CommandRequestVerifierTest extends ConnectServiceTestCase
         ];
     }
 
-    /**
-     * @dataProvider provideBrokenHeaders
-     */
+    #[DataProvider('provideBrokenHeaders')]
     public function testBrokenSignatureHeadersAreUnauthorized(array $changes, string $failure): void
     {
         $headers = array_merge($this->sign(), $changes);
@@ -205,7 +202,7 @@ final class CommandRequestVerifierTest extends ConnectServiceTestCase
         $this->verifier()->verify('POST', $headers, self::BODY);
     }
 
-    public function provideBrokenHeaders(): array
+    public static function provideBrokenHeaders(): array
     {
         $params = ';created=1791806400;expires=1791806460;keyid="k";alg="ecdsa-p256-sha256"';
         $list   = '("@method" "@target-uri" "content-type" "content-digest")';
@@ -238,9 +235,7 @@ final class CommandRequestVerifierTest extends ConnectServiceTestCase
         ];
     }
 
-    /**
-     * @dataProvider provideRequestsThatFailBeforeTheKeyLookup
-     */
+    #[DataProvider('provideRequestsThatFailBeforeTheKeyLookup')]
     public function testACheckThatFailsBeforeTheKeyLookupCostsNoFetch(array $signOverrides, array $changes, string $failure): void
     {
         // Nothing stored, so a key lookup would fetch. None of these may get that far.
@@ -256,7 +251,7 @@ final class CommandRequestVerifierTest extends ConnectServiceTestCase
         }
     }
 
-    public function provideRequestsThatFailBeforeTheKeyLookup(): array
+    public static function provideRequestsThatFailBeforeTheKeyLookup(): array
     {
         // The last one does reach the lookup, which proves the fetch happens there and not earlier.
         return [

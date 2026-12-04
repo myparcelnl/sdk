@@ -10,6 +10,7 @@ use MyParcelNL\Sdk\Model\Connect\ConnectState;
 use MyParcelNL\Sdk\Services\Connect\ConnectStateRepository;
 use MyParcelNL\Sdk\Test\Bootstrap\InMemoryConnectStorage;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class ConnectStateRepositoryTest extends TestCase
 {
@@ -73,9 +74,7 @@ class ConnectStateRepositoryTest extends TestCase
         self::assertSame(1, $this->reads() - $before, 'it stops at the missing installation');
     }
 
-    /**
-     * @dataProvider provideWriters
-     */
+    #[DataProvider('provideWriters')]
     public function testEveryWriteIsVisibleToTheNextRead(string $writer): void
     {
         // The remembered read has to be forgotten by every writer. A ninth one that forgets to
@@ -95,9 +94,9 @@ class ConnectStateRepositoryTest extends TestCase
         self::assertGreaterThan($afterWrite, $this->reads(), "$writer did not forget");
     }
 
-    public function provideWriters(): array
+    public static function provideWriters(): array
     {
-        return $this->createProviderDataset([
+        return self::createProviderDataset([
             'saveInstallation' => ['saveInstallation'],
             'saveToken'        => ['saveToken'],
             'saveStartNonce'   => ['saveStartNonce'],

@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace MyParcelNL\Sdk\Test\Bootstrap;
 
-use PHPUnit\Framework\SkippedTestError;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\SkippedTest;
 
 /**
  * The live smoke tests create data in an account, so `liveApiHost()` must skip them unless a developer
@@ -38,9 +39,7 @@ final class LiveApiHostTest extends TestCase
         parent::tearDown();
     }
 
-    /**
-     * @dataProvider provideTestHosts
-     */
+    #[DataProvider('provideTestHosts')]
     public function testReturnsTheHostWhenADeveloperAsksForTheLiveTests(string $url): void
     {
         putenv('MYPARCEL_LIVE_TESTS=true');
@@ -63,10 +62,9 @@ final class LiveApiHostTest extends TestCase
     }
 
     /**
-     * @dataProvider provideEnvironmentsThatSkip
-     *
      * @param array<string, string> $environment
      */
+    #[DataProvider('provideEnvironmentsThatSkip')]
     public function testSkipsTheLiveTests(array $environment, string $message): void
     {
         foreach ($environment as $name => $value) {
@@ -75,7 +73,7 @@ final class LiveApiHostTest extends TestCase
 
         try {
             self::liveApiHost();
-        } catch (SkippedTestError $skipped) {
+        } catch (SkippedTest $skipped) {
             self::assertStringContainsString($message, $skipped->getMessage());
 
             return;

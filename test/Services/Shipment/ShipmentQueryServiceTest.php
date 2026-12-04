@@ -14,6 +14,7 @@ use MyParcelNL\Sdk\Client\Jane\JaneClientFactory;
 use MyParcelNL\Sdk\Services\Shipment\ShipmentQueryService;
 use MyParcelNL\Sdk\Test\Bootstrap\BuildsShipmentsResponse;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 use Symfony\Component\Serializer\Exception\NotEncodableValueException;
@@ -145,10 +146,9 @@ final class ShipmentQueryServiceTest extends TestCase
     }
 
     /**
-     * @dataProvider provideArraysThatAreNotAListOfIntegers
-     *
      * @param array<int, mixed> $value
      */
+    #[DataProvider('provideArraysThatAreNotAListOfIntegers')]
     public function testQueryThrowsForAnArrayThatIsNotAListOfIntegers(string $key, array $value): void
     {
         $service = $this->createService([]);
@@ -220,9 +220,8 @@ final class ShipmentQueryServiceTest extends TestCase
     /**
      * A service creates its client on the first request, so an empty API key throws there and not in
      * the constructor. Without an API key, the service reads the environment.
-     *
-     * @dataProvider provideEmptyApiKeys
      */
+    #[DataProvider('provideEmptyApiKeys')]
     public function testAnEmptyApiKeyThrowsAtTheFirstRequest(?string $apiKey): void
     {
         $previous = [];
@@ -354,10 +353,9 @@ final class ShipmentQueryServiceTest extends TestCase
     }
 
     /**
-     * @dataProvider provideNullsThatTheSpecDoesNotAllow
-     *
      * @param array<string, mixed> $shipment
      */
+    #[DataProvider('provideNullsThatTheSpecDoesNotAllow')]
     public function testANullThatTheSpecDoesNotAllowThrowsATypeError(array $shipment): void
     {
         $service = $this->createService([$shipment]);
@@ -381,14 +379,12 @@ final class ShipmentQueryServiceTest extends TestCase
      *
      * @return array<string, array{string}>
      */
-    public function provideRegions(): array
+    public static function provideRegions(): array
     {
         return ['EU' => ['EU'], 'NL' => ['NL'], 'BE' => ['BE'], 'Wereld' => ['Wereld']];
     }
 
-    /**
-     * @dataProvider provideRegions
-     */
+    #[DataProvider('provideRegions')]
     public function testAShipmentIsReadWithEachRegionOfTheSample(string $region): void
     {
         $result = $this->createService([['id' => 1, 'region' => $region]])->find(1);

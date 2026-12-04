@@ -17,6 +17,7 @@ use MyParcelNL\Sdk\Model\Connect\ConnectPlatform;
 use MyParcelNL\Sdk\Services\Connect\JwksProvider;
 use MyParcelNL\Sdk\Test\Bootstrap\InMemoryJwksStorage;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 final class JwksProviderTest extends TestCase
 {
@@ -165,9 +166,7 @@ final class JwksProviderTest extends TestCase
         self::assertCount(1, $this->history);
     }
 
-    /**
-     * @dataProvider provideKeysThatAreNotEs256OnP256
-     */
+    #[DataProvider('provideKeysThatAreNotEs256OnP256')]
     public function testAKeyThatIsNotAnEs256KeyOnP256IsNull(array $changes): void
     {
         $this->seed([array_merge(self::JWK, $changes)], time());
@@ -175,7 +174,7 @@ final class JwksProviderTest extends TestCase
         self::assertNull($this->provider()->findKey(self::KID));
     }
 
-    public function provideKeysThatAreNotEs256OnP256(): array
+    public static function provideKeysThatAreNotEs256OnP256(): array
     {
         return [
             'RSA'          => [['kty' => 'RSA']],
@@ -186,9 +185,7 @@ final class JwksProviderTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider provideFailedFetches
-     */
+    #[DataProvider('provideFailedFetches')]
     public function testAFailedFetchIsUnavailableAndStoresNothing($answer): void
     {
         $this->expectException(CommandCheckUnavailableException::class);
@@ -200,7 +197,7 @@ final class JwksProviderTest extends TestCase
         }
     }
 
-    public function provideFailedFetches(): array
+    public static function provideFailedFetches(): array
     {
         return [
             'network'       => [new GuzzleConnectException('timed out', new Request('GET', '/'))],

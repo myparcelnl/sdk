@@ -19,6 +19,7 @@ use MyParcelNL\Sdk\Model\MyParcelCustomsItem;
 use MyParcelNL\Sdk\Model\Recipient;
 use MyParcelNL\Sdk\Support\Collection;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class OrderCollectionTest extends TestCase
 {
@@ -281,13 +282,12 @@ class OrderCollectionTest extends TestCase
      * The request sends an option as the generated normalizer gives it, also for an int that no
      * enum case has. An insurance without a currency gets the currency `EUR`.
      *
-     * @dataProvider provideOptionsWithoutAnEnumCaseOrACurrency
-     *
      * @param array<string, mixed> $fields   the options, with the API field names
      * @param array<string, mixed> $expected the options of the request that must match
      *
      * @throws \Exception
      */
+    #[DataProvider('provideOptionsWithoutAnEnumCaseOrACurrency')]
     public function testSaveSendsAnOptionThatHasNoEnumCaseOrNoCurrency(array $fields, array $expected): void
     {
         $shipmentOptions = CoreApiModels::toModel($fields, ShipmentOptionsModel::class);

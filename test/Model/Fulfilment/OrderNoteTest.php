@@ -6,6 +6,7 @@ namespace MyParcelNL\Sdk\Test\Model\Fulfilment;
 
 use MyParcelNL\Sdk\Model\Fulfilment\OrderNote;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class OrderNoteTest extends TestCase
 {
@@ -30,8 +31,8 @@ class OrderNoteTest extends TestCase
      * @param  array $data
      *
      * @throws \Exception
-     * @dataProvider notesProvider
      */
+    #[DataProvider('notesProvider')]
     public function testValidate(array $data): void
     {
         $this->expectExceptionMessage($data['expectedError']);
@@ -39,7 +40,7 @@ class OrderNoteTest extends TestCase
         $note->validate();
     }
 
-    public function notesProvider(): array
+    public static function notesProvider(): array
     {
         $stringTooLong = str_repeat('!', 2501);
         return [

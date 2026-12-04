@@ -8,6 +8,7 @@ use MyParcelNL\Sdk\Crypto\AesGcmCipher;
 use MyParcelNL\Sdk\Exception\ConnectException;
 use MyParcelNL\Sdk\Model\Connect\ConnectPlatform;
 use MyParcelNL\Sdk\Services\Connect\ConnectService;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * The token lifecycle: handing one out, refreshing it, and giving it up.
@@ -399,9 +400,7 @@ class ConnectServiceTokenTest extends ConnectServiceTestCase
         self::assertTrue(ConnectService::isSupported());
     }
 
-    /**
-     * @dataProvider provideExchangeFailures
-     */
+    #[DataProvider('provideExchangeFailures')]
     public function testAnExchangeFailureBecomesItsOwnCaseAndKeepsTheWireDetail(
         string $wireCode,
         string $expectedMessage
@@ -429,7 +428,7 @@ class ConnectServiceTokenTest extends ConnectServiceTestCase
         }
     }
 
-    public function provideExchangeFailures(): array
+    public static function provideExchangeFailures(): array
     {
         return [
             'a spent code'         => ['invalid_grant', ConnectException::sessionExpired()->getMessage()],

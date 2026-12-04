@@ -15,11 +15,10 @@ use MyParcelNL\Sdk\Services\Capabilities\CapabilitiesService;
 use MyParcelNL\Sdk\Services\CoreApi\HttpCapabilitiesClient;
 use MyParcelNL\Sdk\Services\CoreApi\ShipmentApiFactory;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
+use PHPUnit\Framework\Attributes\Group;
 use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 
 /**
- * @group live
- *
  * Minimal live smoke test to verify the Capabilities endpoint works
  * with a real API key. This test does not validate business logic,
  * only that the Core API responds with the expected data structure.
@@ -27,6 +26,7 @@ use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
  * It sends two capabilities requests and creates no data. It runs only on request, see
  * `TestCase::liveApiHost()` and "Live smoke tests" in `CONTRIBUTING.md`.
  */
+#[Group('live')]
 final class CapabilitiesLiveSmokeTest extends TestCase
 {
     private CapabilitiesService $service;
