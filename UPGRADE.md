@@ -227,6 +227,12 @@ This chapter is for users of an earlier v12 beta. A user who upgrades from v11 c
 | Earlier v12 beta | This version |
 |------------------|--------------|
 | `Jane\EcommerceApi\Model\CommandEnvelope` | `Jane\EcommerceApi\Model\Command`, which `CommandReader::read()` returns. The fields are the same |
+| `Jane\EcommerceApi\Model\OrderBillingDetails`, the type of `Order::$billingDetails` | `Jane\EcommerceApi\Model\BillingDetails` |
+| `Jane\EcommerceApi\Model\PhysicalPropertiesHeight`, `PhysicalPropertiesLength` and `PhysicalPropertiesWidth`, the types of `PhysicalProperties::$height`, `$length` and `$width` | `Jane\EcommerceApi\Model\Dimension` |
+| `Jane\EcommerceApi\Model\ShipmentOptionsInsuranceAmount` and `ShipmentOptionsReturnContributionFeeAmount`, the types of `$amount` of `ShipmentOptionsInsurance` and `ShipmentOptionsReturnContributionFee` | `Jane\EcommerceApi\Model\Money` |
+| `Jane\EcommerceApi\Model\ProblemDetails`, `ProblemDetailsStatus` and `ProblemDetailsType` | Removed. No operation of the client returned them |
+| `Jane\EcommerceApi\Model\ConnectTokenPostResponse500` and `ConnectRefreshPostResponse500`, with their `Error` models | `Jane\EcommerceApi\Model\ConnectTokenPostJsonResponse500` and `ConnectRefreshPostJsonResponse500`, with their `Error` models |
+| A field of `Jane\EcommerceApi\Model\ShipmentOptions`, such as `$requiresSignature`, holds the decoded JSON value | It holds a model, such as `ShipmentOptionsRequiresSignature`. Read a shipment option as its model |
 
 ## Upgrading to v11.2
 
