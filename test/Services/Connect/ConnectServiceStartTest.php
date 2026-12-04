@@ -13,6 +13,7 @@ use MyParcelNL\Sdk\Model\Connect\ConnectPlatform;
 use MyParcelNL\Sdk\Model\Connect\ConnectState;
 use MyParcelNL\Sdk\Services\Connect\ConnectService;
 use MyParcelNL\Sdk\Support\Str;
+use Symfony\Component\Serializer\Exception\NotEncodableValueException;
 use Symfony\Component\Serializer\Serializer;
 
 /**
@@ -658,9 +659,12 @@ class ConnectServiceStartTest extends ConnectServiceTestCase
     {
         // Invalid UTF-8 arrives from any latin1 shop title. json_encode returns false for it, and an
         // empty config parameter would reach MyParcel with no shop name and no shop URL.
-        $this->expectException(ConnectException::class);
-
-        $this->service()->start('bad' . chr(0xB1) . 'name', 'https://shop.example.test');
+        try {
+            $this->service()->start('bad' . chr(0xB1) . 'name', 'https://shop.example.test');
+            self::fail('No exception for a shop name that is not valid UTF-8.');
+        } catch (ConnectException $exception) {
+            self::assertInstanceOf(NotEncodableValueException::class, $exception->getPrevious());
+        }
     }
 
     public function testACallbackErrorStillBurnsTheStartNonce(): void

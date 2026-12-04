@@ -223,7 +223,8 @@ final class ConnectService
         } catch (NotEncodableValueException $exception) {
             // Invalid UTF-8, which any latin1 shop title produces.
             throw ConnectException::invalidArgument(
-                'The shop name or URL is not valid UTF-8: ' . $exception->getMessage()
+                'The shop name or URL is not valid UTF-8: ' . $exception->getMessage(),
+                $exception
             );
         }
 

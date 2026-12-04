@@ -166,10 +166,12 @@ class ConnectException extends Exception
 
     /**
      * A value the caller passed cannot be used.
+     *
+     * @param \Throwable|null $previous The exception that found the problem, if one did.
      */
-    public static function invalidArgument(string $reason): self
+    public static function invalidArgument(string $reason, ?Throwable $previous = null): self
     {
-        return new self($reason);
+        return new self($reason, 0, $previous);
     }
 
     /**
