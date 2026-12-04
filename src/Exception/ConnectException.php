@@ -214,9 +214,9 @@ class ConnectException extends Exception
      *
      * The header names are in lower case, as the Symfony HTTP client reports them: `dpop-nonce`.
      *
-     * @todo janephp#1179: for a 400 of `/connect/token` with the content type `application/json`, the
-     *       generated client throws a `TypeError`. When a Jane release fixes this, check if
-     *       `ConnectService` can use the generated exceptions for the connect calls.
+     * `ConnectService` reads every answer itself and does not use the generated exceptions. A
+     * `ConnectException` keeps the status, the headers and the body of each failure, so a generated
+     * exception would only be read back into this class.
      *
      * @param ResponseInterface $response The response, with any status.
      * @param string            $content  The body of the response, as the caller read it.

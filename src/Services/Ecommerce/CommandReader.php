@@ -71,8 +71,8 @@ final class CommandReader
             throw new InvalidCommandException('The command has no type');
         }
 
-        // @todo janephp#1126: once the generated code throws for a missing required field, wrap that
-        //  exception in InvalidCommandException here.
+        // Jane does not check a required field when it reads (janephp#1126): the config validates only
+        // a request that goes out. A field that is missing stays not initialized.
         try {
             $command = $this->serializer->denormalize($data, Command::class);
         } catch (TypeError $error) {
