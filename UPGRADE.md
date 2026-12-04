@@ -210,6 +210,8 @@ The spec limits an order to 100 lines and a product to 50 children. The client t
 
 A connection error or a timeout throws a Symfony `TransportExceptionInterface`, in place of an
 `EcommerceApi\ApiException`. Catch it too: `catch (ApiException $e)` no longer catches a network error.
+The client does not follow a redirect, as in v11. A 3xx answer throws a
+`Jane\EcommerceApi\Exception\BadResponseException` in place of an `EcommerceApi\ApiException`.
 
 ### Generated OpenAPI models
 
