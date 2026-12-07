@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **area** | **string** |  | [optional]
 **person** | **string** |  | [optional]
 **company** | **string** |  | [optional]
-**email** | [**\MyParcelNL\Sdk\Client\Generated\CoreApi\Model\ShipmentPostShipmentsRequestV11DataShipmentsInnerRecipientEmail**](ShipmentPostShipmentsRequestV11DataShipmentsInnerRecipientEmail.md) |  | [optional]
+**email** | [**\MyParcelNL\Sdk\Client\Generated\CoreApi\Model\RefShopBillingPropertiesAddressBillingEmail**](RefShopBillingPropertiesAddressBillingEmail.md) |  | [optional]
 **secondary_emails** | [**\MyParcelNL\Sdk\Client\Generated\CoreApi\Model\RefShipmentRecipientSecondaryEmailsInner[]**](RefShipmentRecipientSecondaryEmailsInner.md) |  | [optional]
 **phone** | **string** |  | [optional]
 **eori_number** | **string** |  | [optional]
