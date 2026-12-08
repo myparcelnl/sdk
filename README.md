@@ -407,8 +407,8 @@ foreach ($response->data->shipments as $shipment) {
 }
 ```
 
-`IamApiFactory::make()` builds the IAM client. `WebhookApiFactory::make()` returns the same Core API client as
-`ShipmentApiFactory::make()`. `EcommerceApiFactory::make()` builds the e-commerce client for a connected shop. The SDK has no factory for the private Core API client and the Order API client. [UPGRADE.md](UPGRADE.md) lists the
+`IamApiFactory::make()` builds the IAM client. The client of `ShipmentApiFactory::make()` also has the methods for the
+webhook endpoints, such as `getWebhookSubscriptions()`. `EcommerceApiFactory::make()` builds the e-commerce client for a connected shop. The SDK has no factory for the private Core API client and the Order API client. [UPGRADE.md](UPGRADE.md) lists the
 differences with the openapi-generator clients of v11.
 
 ## Legacy services
