@@ -3,6 +3,8 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.4.1](https://github.com/myparcelnl/sdk/compare/v11.4.0...v11.4.1) (2026-12-10)
+
 ## [11.4.0](https://github.com/myparcelnl/sdk/compare/v11.3.3...v11.4.0) (2026-12-01)
 
 ### :sparkles: New Features
