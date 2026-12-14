@@ -8,7 +8,7 @@
 //
 // `composer.json` pins the generator packages of Jane on a commit of its `next` branch, for the fixes
 // janephp#1180, #1182, #1186 and #1188 that no release has yet. The runtime packages stay on a release.
-// @todo Go back to a version constraint, such as `^8.1.4`, when a Jane release has these fixes.
+// @todo INT-2509: go back to a version constraint, such as `^8.1.4`, when a Jane release has these fixes.
 
 return [
     'mapping' => [
