@@ -59,7 +59,7 @@ $config = MyParcelNL\Sdk\Client\Generated\CoreApi\Configuration::getDefaultConfi
 $config = MyParcelNL\Sdk\Client\Generated\CoreApi\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
 
 
-$apiInstance = new MyParcelNL\Sdk\Client\Generated\CoreApi\Api\DefaultApi(
+$apiInstance = new MyParcelNL\Sdk\Client\Generated\CoreApi\Api\AccountApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client(),
@@ -68,10 +68,10 @@ $apiInstance = new MyParcelNL\Sdk\Client\Generated\CoreApi\Api\DefaultApi(
 $user_agent = User-Agent: MyFirstCMS/3.0.0 PHP/9.5.0; // string | To give us insight into where requests come from and API documentation usage, you should send a `User-Agent` header with all your requests. This header should include information about your integration, the CMS/platform and the backend you are using.
 
 try {
-    $result = $apiInstance->getIndex($user_agent);
+    $result = $apiInstance->getAccounts($user_agent);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling DefaultApi->getIndex: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling AccountApi->getAccounts: ', $e->getMessage(), PHP_EOL;
 }
 
 ```
@@ -82,6 +82,8 @@ All URIs are relative to *https://api.myparcel.nl*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*AccountApi* | [**getAccounts**](docs/Api/AccountApi.md#getaccounts) | **GET** /accounts | Get account
+*AccountApi* | [**getAccountsByIds**](docs/Api/AccountApi.md#getaccountsbyids) | **GET** /accounts/{ids} | Get account by ID
 *DefaultApi* | [**getIndex**](docs/Api/DefaultApi.md#getindex) | **GET** / | 
 *ShipmentApi* | [**deleteShipments**](docs/Api/ShipmentApi.md#deleteshipments) | **DELETE** /shipments/{ids} | Delete Shipment
 *ShipmentApi* | [**getDeliveryOptions**](docs/Api/ShipmentApi.md#getdeliveryoptions) | **GET** /delivery_options | Get Delivery Options
@@ -99,6 +101,8 @@ Class | Method | HTTP request | Description
 *ShipmentApi* | [**postShipments**](docs/Api/ShipmentApi.md#postshipments) | **POST** /shipments | Add Shipment
 *ShipmentApi* | [**postUnrelatedReturnShipments**](docs/Api/ShipmentApi.md#postunrelatedreturnshipments) | **POST** /return_shipments | Generate unrelated return shipment URL
 *ShipmentApi* | [**putShipment**](docs/Api/ShipmentApi.md#putshipment) | **PUT** /shipments | Update Shipment
+*ShopApi* | [**getShops**](docs/Api/ShopApi.md#getshops) | **GET** /shops | Get shop
+*ShopApi* | [**getShopsByIds**](docs/Api/ShopApi.md#getshopsbyids) | **GET** /shops/{ids} | Get shop by ID
 *WebhookApi* | [**deleteWebhookSubscriptions**](docs/Api/WebhookApi.md#deletewebhooksubscriptions) | **DELETE** /webhook_subscriptions/{ids} | Delete webhook subscriptions
 *WebhookApi* | [**getWebhookSubscriptions**](docs/Api/WebhookApi.md#getwebhooksubscriptions) | **GET** /webhook_subscriptions | Get webhook subscriptions
 *WebhookApi* | [**getWebhookSubscriptionsById**](docs/Api/WebhookApi.md#getwebhooksubscriptionsbyid) | **GET** /webhook_subscriptions/{ids} | Get webhook subscriptions by id.
@@ -106,13 +110,33 @@ Class | Method | HTTP request | Description
 
 ## Models
 
+- [AccountDefsAccount](docs/Model/AccountDefsAccount.md)
+- [AccountDefsAccountCarrierReferencesInner](docs/Model/AccountDefsAccountCarrierReferencesInner.md)
+- [AccountDefsAccountShipmentEstimatesInner](docs/Model/AccountDefsAccountShipmentEstimatesInner.md)
+- [AccountDefsAdditionalInfo](docs/Model/AccountDefsAdditionalInfo.md)
 - [AccountDefsContact](docs/Model/AccountDefsContact.md)
 - [AccountDefsContactPropertiesEmail](docs/Model/AccountDefsContactPropertiesEmail.md)
+- [AccountDefsContactResponse](docs/Model/AccountDefsContactResponse.md)
+- [AccountDefsGeneralSettings](docs/Model/AccountDefsGeneralSettings.md)
+- [AccountDefsGeneralSettingsAffiliateFee](docs/Model/AccountDefsGeneralSettingsAffiliateFee.md)
+- [AccountDefsGeneralSettingsMfaRequired](docs/Model/AccountDefsGeneralSettingsMfaRequired.md)
+- [AccountDefsGeneralSettingsOrderSettings](docs/Model/AccountDefsGeneralSettingsOrderSettings.md)
 - [AccountDefsLocationPropertiesNumber](docs/Model/AccountDefsLocationPropertiesNumber.md)
 - [AccountDefsPlatformId](docs/Model/AccountDefsPlatformId.md)
 - [AccountDefsPlatformName](docs/Model/AccountDefsPlatformName.md)
+- [AccountDefsShop](docs/Model/AccountDefsShop.md)
+- [AccountDefsShopBilling](docs/Model/AccountDefsShopBilling.md)
+- [AccountDefsShopBranding](docs/Model/AccountDefsShopBranding.md)
+- [AccountDefsShopFeatures](docs/Model/AccountDefsShopFeatures.md)
+- [AccountDefsUser](docs/Model/AccountDefsUser.md)
+- [AccountDefsUserAllShopAccess](docs/Model/AccountDefsUserAllShopAccess.md)
 - [AccountParametersPlatformId](docs/Model/AccountParametersPlatformId.md)
 - [AccountParametersPlatformIdentifier](docs/Model/AccountParametersPlatformIdentifier.md)
+- [AccountResponsesAccounts](docs/Model/AccountResponsesAccounts.md)
+- [AccountResponsesAccountsData](docs/Model/AccountResponsesAccountsData.md)
+- [AccountResponsesShops](docs/Model/AccountResponsesShops.md)
+- [AccountResponsesShopsData](docs/Model/AccountResponsesShopsData.md)
+- [BillingDefsBillingMethod](docs/Model/BillingDefsBillingMethod.md)
 - [BillingDefsCurrency](docs/Model/BillingDefsCurrency.md)
 - [BillingDefsPaymentData](docs/Model/BillingDefsPaymentData.md)
 - [BillingDefsPaymentDataInvoices](docs/Model/BillingDefsPaymentDataInvoices.md)
@@ -165,6 +189,7 @@ Class | Method | HTTP request | Description
 - [CommonParametersIds](docs/Model/CommonParametersIds.md)
 - [CommonParametersIntBoolean](docs/Model/CommonParametersIntBoolean.md)
 - [CommonParametersOrder](docs/Model/CommonParametersOrder.md)
+- [CommonParametersWeekdayDigit](docs/Model/CommonParametersWeekdayDigit.md)
 - [CommonResponsesDownloadLink](docs/Model/CommonResponsesDownloadLink.md)
 - [CommonResponsesDownloadLinkData](docs/Model/CommonResponsesDownloadLinkData.md)
 - [CommonResponsesDownloadLinkDataOneOf](docs/Model/CommonResponsesDownloadLinkDataOneOf.md)
@@ -190,6 +215,7 @@ Class | Method | HTTP request | Description
 - [CommonResponsesUserErrorPermissionDenied](docs/Model/CommonResponsesUserErrorPermissionDenied.md)
 - [CommonResponsesUserErrorPermissionDeniedAllOfErrors](docs/Model/CommonResponsesUserErrorPermissionDeniedAllOfErrors.md)
 - [Error](docs/Model/Error.md)
+- [GetDeliveryOptionsIncludeParameter](docs/Model/GetDeliveryOptionsIncludeParameter.md)
 - [GetIndex200Response](docs/Model/GetIndex200Response.md)
 - [GetShipmentsOrderParameter](docs/Model/GetShipmentsOrderParameter.md)
 - [InlineObject](docs/Model/InlineObject.md)
@@ -216,6 +242,12 @@ Class | Method | HTTP request | Description
 - [RatesPostRatesRequestV2PhysicalPropertiesWidth](docs/Model/RatesPostRatesRequestV2PhysicalPropertiesWidth.md)
 - [RatesResponsesRatesV1](docs/Model/RatesResponsesRatesV1.md)
 - [RatesResponsesRatesV1Data](docs/Model/RatesResponsesRatesV1Data.md)
+- [RefAddressAddressParts](docs/Model/RefAddressAddressParts.md)
+- [RefAddressAddressReturn](docs/Model/RefAddressAddressReturn.md)
+- [RefAddressAddressReturnAddress](docs/Model/RefAddressAddressReturnAddress.md)
+- [RefAddressAddressReturnAddressEmail](docs/Model/RefAddressAddressReturnAddressEmail.md)
+- [RefAddressContact](docs/Model/RefAddressContact.md)
+- [RefAddressPhone](docs/Model/RefAddressPhone.md)
 - [RefCapabilitiesContractDefinitionsResponseContractDefinitionsV1](docs/Model/RefCapabilitiesContractDefinitionsResponseContractDefinitionsV1.md)
 - [RefCapabilitiesContractDefinitionsResponseContractDefinitionsV2](docs/Model/RefCapabilitiesContractDefinitionsResponseContractDefinitionsV2.md)
 - [RefCapabilitiesContractDefinitionsResponseOptionsInsuranceOptionV1](docs/Model/RefCapabilitiesContractDefinitionsResponseOptionsInsuranceOptionV1.md)
@@ -227,6 +259,8 @@ Class | Method | HTTP request | Description
 - [RefCapabilitiesResponseCapabilityV1](docs/Model/RefCapabilitiesResponseCapabilityV1.md)
 - [RefCapabilitiesResponseCapabilityV2](docs/Model/RefCapabilitiesResponseCapabilityV2.md)
 - [RefCapabilitiesResponseCollo](docs/Model/RefCapabilitiesResponseCollo.md)
+- [RefCapabilitiesResponseIncotermsIncoterms](docs/Model/RefCapabilitiesResponseIncotermsIncoterms.md)
+- [RefCapabilitiesResponseIncotermsRule](docs/Model/RefCapabilitiesResponseIncotermsRule.md)
 - [RefCapabilitiesResponseOptionsInsuranceOptionV1](docs/Model/RefCapabilitiesResponseOptionsInsuranceOptionV1.md)
 - [RefCapabilitiesResponseOptionsInsuranceOptionV2](docs/Model/RefCapabilitiesResponseOptionsInsuranceOptionV2.md)
 - [RefCapabilitiesResponseOptionsOptionV1](docs/Model/RefCapabilitiesResponseOptionsOptionV1.md)
@@ -261,12 +295,14 @@ Class | Method | HTTP request | Description
 - [RefShipmentCustomsDeclarationItem](docs/Model/RefShipmentCustomsDeclarationItem.md)
 - [RefShipmentGeneralSettings](docs/Model/RefShipmentGeneralSettings.md)
 - [RefShipmentGeneralSettingsTracktrace](docs/Model/RefShipmentGeneralSettingsTracktrace.md)
+- [RefShipmentIncoterms](docs/Model/RefShipmentIncoterms.md)
 - [RefShipmentLabelPrintingPosition](docs/Model/RefShipmentLabelPrintingPosition.md)
 - [RefShipmentLocationType](docs/Model/RefShipmentLocationType.md)
 - [RefShipmentLocationTypeV2](docs/Model/RefShipmentLocationTypeV2.md)
 - [RefShipmentLocationV2](docs/Model/RefShipmentLocationV2.md)
 - [RefShipmentOptionsDeliveryTypeAll](docs/Model/RefShipmentOptionsDeliveryTypeAll.md)
 - [RefShipmentOptionsDeliveryTypeDeliveryDate](docs/Model/RefShipmentOptionsDeliveryTypeDeliveryDate.md)
+- [RefShipmentOptionsIncoterms](docs/Model/RefShipmentOptionsIncoterms.md)
 - [RefShipmentOptionsInsurance](docs/Model/RefShipmentOptionsInsurance.md)
 - [RefShipmentOptionsInsuranceMax](docs/Model/RefShipmentOptionsInsuranceMax.md)
 - [RefShipmentOptionsLabelDescription](docs/Model/RefShipmentOptionsLabelDescription.md)
@@ -294,6 +330,18 @@ Class | Method | HTTP request | Description
 - [RefShipmentShipmentTypeV2](docs/Model/RefShipmentShipmentTypeV2.md)
 - [RefShipmentTransactionStatus](docs/Model/RefShipmentTransactionStatus.md)
 - [RefShipmentType](docs/Model/RefShipmentType.md)
+- [RefShopBillingProperties](docs/Model/RefShopBillingProperties.md)
+- [RefShopBillingPropertiesAddress](docs/Model/RefShopBillingPropertiesAddress.md)
+- [RefShopBillingPropertiesAddressBillingEmail](docs/Model/RefShopBillingPropertiesAddressBillingEmail.md)
+- [RefShopBillingPropertiesPecEmail](docs/Model/RefShopBillingPropertiesPecEmail.md)
+- [RefShopBrandingPropertiesBranding](docs/Model/RefShopBrandingPropertiesBranding.md)
+- [RefShopDeliveryAddressPropertiesDeliveryAddress](docs/Model/RefShopDeliveryAddressPropertiesDeliveryAddress.md)
+- [RefShopGeneralSettingsPropertiesGeneralSettings](docs/Model/RefShopGeneralSettingsPropertiesGeneralSettings.md)
+- [RefShopGeneralSettingsPropertiesGeneralSettingsUpsExpressSaverConsent](docs/Model/RefShopGeneralSettingsPropertiesGeneralSettingsUpsExpressSaverConsent.md)
+- [RefShopReturnPropertiesReturn](docs/Model/RefShopReturnPropertiesReturn.md)
+- [RefShopReturnReasonSettingsPropertiesReturnReasonSettings](docs/Model/RefShopReturnReasonSettingsPropertiesReturnReasonSettings.md)
+- [RefShopReturnReasonSettingsPropertiesReturnReasonSettingsReturnReasonsInner](docs/Model/RefShopReturnReasonSettingsPropertiesReturnReasonSettingsReturnReasonsInner.md)
+- [RefShopTracktracePropertiesTracktrace](docs/Model/RefShopTracktracePropertiesTracktrace.md)
 - [RefTypesCarrier](docs/Model/RefTypesCarrier.md)
 - [RefTypesCarrierReturns](docs/Model/RefTypesCarrierReturns.md)
 - [RefTypesDeliveryType](docs/Model/RefTypesDeliveryType.md)
@@ -327,6 +375,7 @@ Class | Method | HTTP request | Description
 - [ShipmentDefsDeliveryOptionsPickupTime](docs/Model/ShipmentDefsDeliveryOptionsPickupTime.md)
 - [ShipmentDefsExternalProviderPropertiesDisplayName](docs/Model/ShipmentDefsExternalProviderPropertiesDisplayName.md)
 - [ShipmentDefsExternalTrackTraceLink](docs/Model/ShipmentDefsExternalTrackTraceLink.md)
+- [ShipmentDefsIncotermsRule](docs/Model/ShipmentDefsIncotermsRule.md)
 - [ShipmentDefsMainStatus](docs/Model/ShipmentDefsMainStatus.md)
 - [ShipmentDefsOccupancy](docs/Model/ShipmentDefsOccupancy.md)
 - [ShipmentDefsShipment](docs/Model/ShipmentDefsShipment.md)
@@ -362,15 +411,19 @@ Class | Method | HTTP request | Description
 - [ShipmentParametersCarrierIdentifier](docs/Model/ShipmentParametersCarrierIdentifier.md)
 - [ShipmentParametersCarrierIds](docs/Model/ShipmentParametersCarrierIds.md)
 - [ShipmentParametersCarrierName](docs/Model/ShipmentParametersCarrierName.md)
+- [ShipmentParametersDeliveryDate](docs/Model/ShipmentParametersDeliveryDate.md)
 - [ShipmentParametersDeliveryOptionsPackageType](docs/Model/ShipmentParametersDeliveryOptionsPackageType.md)
 - [ShipmentParametersDeliveryType](docs/Model/ShipmentParametersDeliveryType.md)
+- [ShipmentParametersDeliveryTypes](docs/Model/ShipmentParametersDeliveryTypes.md)
 - [ShipmentParametersLabelPosition](docs/Model/ShipmentParametersLabelPosition.md)
 - [ShipmentParametersPackageType](docs/Model/ShipmentParametersPackageType.md)
 - [ShipmentParametersPaperSize](docs/Model/ShipmentParametersPaperSize.md)
 - [ShipmentParametersRegion](docs/Model/ShipmentParametersRegion.md)
 - [ShipmentParametersShipmentType](docs/Model/ShipmentParametersShipmentType.md)
+- [ShipmentParametersSortLabels](docs/Model/ShipmentParametersSortLabels.md)
 - [ShipmentParametersSortShipment](docs/Model/ShipmentParametersSortShipment.md)
 - [ShipmentParametersStatus](docs/Model/ShipmentParametersStatus.md)
+- [ShipmentParametersTracktracesExtraInfo](docs/Model/ShipmentParametersTracktracesExtraInfo.md)
 - [ShipmentPatchShipmentsRequest](docs/Model/ShipmentPatchShipmentsRequest.md)
 - [ShipmentPatchShipmentsRequestData](docs/Model/ShipmentPatchShipmentsRequestData.md)
 - [ShipmentPatchShipmentsRequestDataShipmentsInner](docs/Model/ShipmentPatchShipmentsRequestDataShipmentsInner.md)
@@ -394,7 +447,6 @@ Class | Method | HTTP request | Description
 - [ShipmentPostShipmentsRequestV11DataShipmentsInnerGeneralSettings](docs/Model/ShipmentPostShipmentsRequestV11DataShipmentsInnerGeneralSettings.md)
 - [ShipmentPostShipmentsRequestV11DataShipmentsInnerPhysicalProperties](docs/Model/ShipmentPostShipmentsRequestV11DataShipmentsInnerPhysicalProperties.md)
 - [ShipmentPostShipmentsRequestV11DataShipmentsInnerRecipient](docs/Model/ShipmentPostShipmentsRequestV11DataShipmentsInnerRecipient.md)
-- [ShipmentPostShipmentsRequestV11DataShipmentsInnerRecipientEmail](docs/Model/ShipmentPostShipmentsRequestV11DataShipmentsInnerRecipientEmail.md)
 - [ShipmentPostShipmentsRequestV11DataShipmentsInnerSecondaryShipmentsInnerDropOffPoint](docs/Model/ShipmentPostShipmentsRequestV11DataShipmentsInnerSecondaryShipmentsInnerDropOffPoint.md)
 - [ShipmentPostShipmentsRequestV11DataShipmentsInnerSecondaryShipmentsInnerGeneralSettings](docs/Model/ShipmentPostShipmentsRequestV11DataShipmentsInnerSecondaryShipmentsInnerGeneralSettings.md)
 - [ShipmentPostShipmentsRequestV11DataShipmentsInnerSecondaryShipmentsInnerPhysicalProperties](docs/Model/ShipmentPostShipmentsRequestV11DataShipmentsInnerSecondaryShipmentsInnerPhysicalProperties.md)
