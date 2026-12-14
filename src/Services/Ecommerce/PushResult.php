@@ -74,8 +74,10 @@ final class PushResult
     }
 
     /**
-     * Get the problem that MyParcel sent for the item. Null for an accepted item, and for an item
-     * with a `type` that the spec does not name.
+     * Get the problem that MyParcel sent for the item. A problem with a `type` that the spec does not
+     * name comes as a `ProblemDetailsClient` for a 4xx status, or as a
+     * `ProblemDetailsInternalServerError` for a 5xx status, with that `type` as the raw text. Null
+     * for an accepted item, and for an item without a known `type` and without a 4xx or 5xx status.
      */
     public function getProblem(): ProblemDetailsClient|ProblemDetailsInvalidRequestSyntax|ProblemDetailsInternalServerError|null
     {

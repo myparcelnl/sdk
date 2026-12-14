@@ -19,7 +19,8 @@ use Symfony\Component\Serializer\Serializer;
  *
  * The spec describes an item as `anyOf` four schemas, without a `discriminator`. Jane therefore
  * cannot pick a model, and the generated client returns the decoded JSON. This class picks the
- * generated `ProblemDetails*` model by the `type` of the item.
+ * generated `ProblemDetails*` model by the `type` of the item. For a `type` that the spec does not
+ * name, it picks the model by the `status`, so a new problem type of MyParcel keeps its fields.
  *
  *     $response = $api->postWebhookOrder(requestBody: [$order]);
  *     $results  = (new PushResultReader())->read($response);
@@ -80,8 +81,26 @@ final class PushResultReader
             return PushResult::accepted();
         }
 
-        $model = self::PROBLEM_MODELS[$item['type'] ?? ''] ?? null;
+        $model = self::PROBLEM_MODELS[$item['type'] ?? ''] ?? self::modelForStatus($item['status'] ?? null);
 
         return PushResult::problem(null === $model ? null : $this->serializer->denormalize($item, $model));
+    }
+
+    /**
+     * Pick the generated model for a problem with a `type` that the spec does not name. The model
+     * keeps that `type` as the raw text, and the title, the detail and the errors of the problem.
+     *
+     * @param  mixed $status The `status` of the item.
+     * @return class-string|null `ProblemDetailsClient` for a 4xx status and
+     *                           `ProblemDetailsInternalServerError` for a 5xx status. Null for
+     *                           another value: the item is not a problem.
+     */
+    private static function modelForStatus($status): ?string
+    {
+        return match (is_int($status) ? intdiv($status, 100) : null) {
+            4       => ProblemDetailsClient::class,
+            5       => ProblemDetailsInternalServerError::class,
+            default => null,
+        };
     }
 }

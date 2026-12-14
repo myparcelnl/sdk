@@ -90,14 +90,38 @@ final class PushResultReaderTest extends TestCase
         );
     }
 
-    public function testAnItemOfAnotherTypeIsNotAcceptedAndHasNoProblemModel(): void
+    public function testAProblemOfANewTypeKeepsItsFieldsInTheModelForItsStatus(): void
+    {
+        $results = $this->read(
+            '{"type":"urn:problem:a-new-type","status":422,"title":"Unprocessable","detail":"The order is closed.","errors":[{"detail":"Closed.","pointer":"/body/0"}]}',
+            '{"type":"urn:problem:another-new-type","status":503,"title":"Unavailable","detail":"Try again later."}'
+        );
+
+        $clientProblem = $results[0]->getProblem();
+        $serverProblem = $results[1]->getProblem();
+
+        self::assertFalse($results[0]->isAccepted());
+        self::assertInstanceOf(ProblemDetailsClient::class, $clientProblem);
+        self::assertSame('urn:problem:a-new-type', $clientProblem->type);
+        self::assertSame(422, $clientProblem->status);
+        self::assertSame('The order is closed.', $clientProblem->detail);
+        self::assertSame('/body/0', $clientProblem->errors[0]->pointer);
+
+        self::assertFalse($results[1]->isAccepted());
+        self::assertInstanceOf(ProblemDetailsInternalServerError::class, $serverProblem);
+        self::assertSame('urn:problem:another-new-type', $serverProblem->type);
+        self::assertSame('Try again later.', $serverProblem->detail);
+    }
+
+    public function testAnItemThatIsNotAProblemIsNotAcceptedAndHasNoProblemModel(): void
     {
         // MyParcel did not say that it accepted the item, so the SDK does not say it either.
-        $result = $this->read('{"type":"urn:problem:a-new-type","status":400}', '{}');
+        $results = $this->read('{}', '{"status":200}', '{"status":"400"}');
 
-        self::assertFalse($result[0]->isAccepted());
-        self::assertNull($result[0]->getProblem());
-        self::assertFalse($result[1]->isAccepted());
+        foreach ($results as $result) {
+            self::assertFalse($result->isAccepted());
+            self::assertNull($result->getProblem());
+        }
     }
 
     public function testAnEmptyAnswerGivesNoResults(): void
