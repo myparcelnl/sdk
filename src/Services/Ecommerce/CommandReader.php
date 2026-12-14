@@ -93,7 +93,8 @@ final class CommandReader
         );
 
         // Jane does not check a required field when it reads (janephp#1126): the config validates only
-        // a request that goes out. A field that is missing stays not initialized.
+        // a request that goes out (`ValidationOption::NormalizeOnly` in `.jane-openapi`). A missing
+        // field stays uninitialized.
         try {
             $command = $this->serializer->denormalize($data, Command::class);
         } catch (TypeError $error) {

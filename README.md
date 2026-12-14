@@ -274,6 +274,9 @@ after the encryption key changed. Let that one reach your 5xx handler, so MyParc
 exactly as received: the digest is over those bytes, so a decoded and re-encoded body fails the check.
 
 `CommandReader::read()` turns the body into the model for its type, such as `OrderShipmentsCommand`.
+The generated e-commerce client also has a method `postWebhooksCommand()`. Do not call it: the spec
+describes the command that MyParcel sends to your plugin as a webhook, and Jane generates a client
+method for each webhook. MyParcel has no endpoint for it.
 The `type`, `commandId` and `connectionId` are on every model. A status value the SDK does not know
 yet stays a plain string.
 

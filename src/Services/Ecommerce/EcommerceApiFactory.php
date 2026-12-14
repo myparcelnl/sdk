@@ -47,6 +47,10 @@ final class EcommerceApiFactory
     /**
      * Create a client that signs every secured call with the key of the connected shop.
      *
+     * Use `postWebhookOrder()` and `postWebhookProduct()` of the client. Do not call its
+     * `postWebhooksCommand()`: Jane generates that method for the command that MyParcel sends to
+     * the plugin, and MyParcel has no endpoint for it. `CommandReader` reads a command.
+     *
      * Register your plugin with `ConnectService::setUserAgentForProposition()` before you call this:
      * the user agent is fixed when the client is built.
      *

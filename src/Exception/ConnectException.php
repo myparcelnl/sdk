@@ -216,7 +216,7 @@ class ConnectException extends Exception
      *
      * `ConnectService` reads every answer itself and does not use the generated exceptions. A
      * `ConnectException` keeps the status, the headers and the body of each failure, so a generated
-     * exception would only be read back into this class.
+     * exception would add nothing.
      *
      * @param ResponseInterface $response The response, with any status.
      * @param string            $content  The body of the response, as the caller read it.
