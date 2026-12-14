@@ -59,15 +59,85 @@ final class CommandReaderTest extends TestCase
     public function provideInvalidBodies(): array
     {
         return $this->createProviderDataset([
-            'not json'                 => ['not json'],
-            'a json string'            => ['"ORDER_SHIPMENTS"'],
-            'a json list'              => ['[1, 2]'],
-            'no type'                  => [self::body(['type' => null])],
-            'a type that is no string' => [self::body(['type' => 42])],
-            'a quantity that is no integer' => [
-                self::body(['shipment' => ['shipmentId' => 's', 'orderLines' => [['sourceId' => '5001', 'quantity' => 'two']]]]),
-            ],
+            'not json'                        => ['not json'],
+            'a json string'                   => ['"ORDER_SHIPMENTS"'],
+            'a json list'                     => ['[1, 2]'],
+            'no type'                         => [self::body(['type' => null])],
+            'a type that is no string'        => [self::body(['type' => 42])],
+            'a quantity that is no number'    => [self::bodyWithQuantity('two')],
+            'a quantity that is null'         => [self::bodyWithQuantity(null)],
+            'a quantity with a fraction'      => [self::bodyWithQuantity(2.5)],
+            'a quantity text with a fraction' => [self::bodyWithQuantity('2.5')],
         ]);
+    }
+
+    /**
+     * The generated code does not declare strict types, so PHP converts these values. No value
+     * loses data.
+     *
+     * @param mixed $quantity
+     *
+     * @dataProvider provideQuantitiesThatPhpConverts
+     */
+    public function testAQuantityOfAnotherTypeIsConvertedToAnInteger($quantity, int $expected): void
+    {
+        $command = (new CommandReader())->read(self::bodyWithQuantity($quantity));
+
+        self::assertSame($expected, $command->shipment->orderLines[0]->quantity);
+    }
+
+    public function provideQuantitiesThatPhpConverts(): array
+    {
+        return [
+            'a text with an integer'     => ['2', 2],
+            'a float without a fraction' => [100.0, 100],
+            'a boolean'                  => [true, 1],
+        ];
+    }
+
+    /**
+     * @param mixed $sourceId
+     *
+     * @dataProvider provideSourceIdsThatPhpConverts
+     */
+    public function testASourceIdOfAnotherTypeIsConvertedToAString($sourceId, string $expected): void
+    {
+        $command = (new CommandReader())->read(self::body(['order' => ['sourceId' => $sourceId]]));
+
+        self::assertSame($expected, $command->order->sourceId);
+    }
+
+    public function provideSourceIdsThatPhpConverts(): array
+    {
+        return [
+            'an integer' => [1001, '1001'],
+            'a float'    => [1.5, '1.5'],
+            'a boolean'  => [true, '1'],
+        ];
+    }
+
+    public function testTheErrorHandlerOfTheCallerIsBackAfterARead(): void
+    {
+        $handler = static fn (): bool => true;
+        set_error_handler($handler);
+
+        try {
+            (new CommandReader())->read(self::body());
+
+            try {
+                (new CommandReader())->read(self::bodyWithQuantity(2.5));
+                self::fail('A quantity with a fraction must stop the read');
+            } catch (InvalidCommandException $exception) {
+                self::assertStringContainsString('loses precision', $exception->getMessage());
+            }
+
+            $current = set_error_handler(null);
+            restore_error_handler();
+
+            self::assertSame($handler, $current);
+        } finally {
+            restore_error_handler();
+        }
     }
 
     /**
@@ -89,5 +159,17 @@ final class CommandReaderTest extends TestCase
         ], $override);
 
         return (string) json_encode(array_filter($command, static fn ($value): bool => null !== $value));
+    }
+
+    /**
+     * The test body with one order line that has this quantity.
+     *
+     * @param mixed $quantity
+     */
+    private static function bodyWithQuantity($quantity): string
+    {
+        return self::body([
+            'shipment' => ['shipmentId' => 's', 'orderLines' => [['sourceId' => '5001', 'quantity' => $quantity]]],
+        ]);
     }
 }

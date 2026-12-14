@@ -48,6 +48,10 @@ final class CommandReader
      * An enum value the SDK does not know stays the raw string, so a new value from MyParcel does
      * not stop the read.
      *
+     * A scalar of another type than the spec is converted to the type of the field when PHP can do
+     * that without loss: `"2"` becomes `2` for an integer field. A number that loses its fraction,
+     * such as `2.5` for an integer field, stops the read.
+     *
      * @param  string $body The raw request body, exactly as received.
      * @return \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\CommandEnvelope The model for the
      *         command type, a subclass such as OrderShipmentsCommand. Never a plain CommandEnvelope.
@@ -71,12 +75,31 @@ final class CommandReader
             throw new InvalidCommandException('The command has no type');
         }
 
+        // The generated code does not declare strict types, so PHP converts a scalar of another type
+        // to the type of the field. PHP reports a number that loses its fraction as a deprecation,
+        // and this handler makes it a failure.
+        // @todo INT-783: when the fixer adds strict types to the generated code, PHP throws a
+        //  TypeError for every value of another type. Then remove this handler.
+        $previousHandler = set_error_handler(
+            static function (int $level, string $message, string $file = '', int $line = 0) use (&$previousHandler): bool {
+                if (str_contains($message, 'loses precision')) {
+                    throw new InvalidCommandException('A command field has a number with a fraction where the spec has an integer: ' . $message);
+                }
+
+                // Another deprecation is not ours: give it to the handler that was there.
+                return null !== $previousHandler && false !== $previousHandler($level, $message, $file, $line);
+            },
+            E_DEPRECATED
+        );
+
         // @todo janephp#1126: once the generated code throws for a missing required field, wrap that
         //  exception in InvalidCommandException here.
         try {
             $command = $this->serializer->denormalize($data, CommandEnvelope::class);
         } catch (TypeError $error) {
             throw new InvalidCommandException('A command field has the wrong type: ' . $error->getMessage(), 0, $error);
+        } finally {
+            restore_error_handler();
         }
 
         // The generated normalizer picks the model from the spec's discriminator mapping, and falls
