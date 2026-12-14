@@ -7,6 +7,8 @@ namespace MyParcelNL\Sdk\Test\Services\Connect;
 use GuzzleHttp\Psr7\Response;
 use Jane\Component\OpenApiRuntime\Client\Plugin\AuthenticationRegistry;
 use Jane\Component\OpenApiRuntime\Client\Plugin\ServerUrlHttpClient;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Endpoint\PostWebhookOrder;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Endpoint\PostWebhookProduct;
 use MyParcelNL\Sdk\Services\Connect\DpopAuthentication;
 use MyParcelNL\Sdk\Support\Str;
 use Symfony\Component\HttpClient\MockHttpClient;
@@ -29,9 +31,12 @@ final class DpopAuthenticationTest extends ConnectServiceTestCase
         $this->seedConnectedShop();
     }
 
-    public function testItAppliesToTheDpopSchemeOfTheSpec(): void
+    public function testItAppliesToTheSchemeThatTheSpecSecuresAPushWith(): void
     {
-        self::assertSame('dpop', DpopAuthentication::SCOPE);
+        // The generated endpoints hold the security scheme of the spec. Jane calls the plugin only
+        // when its scope is the same text, so a new name in the spec must fail here.
+        self::assertSame([DpopAuthentication::SCOPE], (new PostWebhookOrder([]))->getAuthenticationScopes());
+        self::assertSame([DpopAuthentication::SCOPE], (new PostWebhookProduct([]))->getAuthenticationScopes());
         self::assertSame(DpopAuthentication::SCOPE, $this->plugin()->getScope());
     }
 
@@ -69,6 +74,18 @@ final class DpopAuthenticationTest extends ConnectServiceTestCase
 
         self::assertSame(self::RESOURCE, $claims['htu']);
         self::assertSame('GET', $claims['htm']);
+    }
+
+    public function testAServerUrlThatEndsInASlashGivesTheSameProofUrl(): void
+    {
+        // ServerUrlHttpClient sends the request to the host and the URI with one slash between
+        // them, so the proof must sign that URL too.
+        $plugin  = new DpopAuthentication($this->service(), self::HOST . '/');
+        $options = [];
+
+        $plugin->decorate('POST', self::URI, $options);
+
+        self::assertSame(self::RESOURCE, $this->proofOf($options)['htu']);
     }
 
     public function testTheProofIsBoundToTheTokenThatGoesOutWithIt(): void

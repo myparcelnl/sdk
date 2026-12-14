@@ -46,7 +46,11 @@ final class DpopAuthentication implements AuthenticationPlugin
      * Keep the service that gives the token and the proof, and the server URL of the client.
      *
      * @param string $serverUrl The URL that the `ServerUrlHttpClient` of the client puts before the
-     *                          URI, such as `https://shopify.ecommerce.api.myparcel.nl`.
+     *                          URI, such as `https://shopify.ecommerce.api.myparcel.nl`. Give both
+     *                          the same URL, with a scheme, a host, and a port or a base path when
+     *                          the server has one. `ServerUrlHttpClient` drops user info, a query
+     *                          and a fragment of the server URL, and this class does not: with one
+     *                          of these, the proof does not match the request.
      */
     public function __construct(ConnectService $connect, string $serverUrl)
     {
