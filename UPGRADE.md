@@ -233,6 +233,8 @@ This chapter is for users of an earlier v12 beta. A user who upgrades from v11 c
 | `Jane\EcommerceApi\Model\ProblemDetails`, `ProblemDetailsStatus` and `ProblemDetailsType` | Removed. No operation of the client returned them |
 | `Jane\EcommerceApi\Model\ConnectTokenPostResponse500` and `ConnectRefreshPostResponse500`, with their `Error` models | `Jane\EcommerceApi\Model\ConnectTokenPostJsonResponse500` and `ConnectRefreshPostJsonResponse500`, with their `Error` models |
 | A field of `Jane\EcommerceApi\Model\ShipmentOptions`, such as `$requiresSignature`, holds the decoded JSON value | It holds a model, such as `ShipmentOptionsRequiresSignature`. Read a shipment option as its model |
+| `CommandReader::read()` throws an `InvalidCommandException` for every value of another type than the spec has | It converts a scalar when PHP can do that without loss, such as `"2"` to `2` for `quantity`. A value that PHP cannot convert, and a number that loses its fraction, such as `2.5` for `quantity`, still throw |
+| The Jane e-commerce client sends a model without a check | It checks the model against the spec when the model goes out. A model that does not match the spec throws a `Jane\EcommerceApi\Runtime\Normalizer\ValidationException`, and nothing is sent |
 
 ## Upgrading to v11.2
 
