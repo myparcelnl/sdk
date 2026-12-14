@@ -164,7 +164,7 @@ A shipment without a reference identifier gets one that starts with `sdk_`, as i
 |-------|-------------|
 | `MyParcelNL\Sdk\Model\Shipment\Shipment` and `ShipmentOptions` | The generated `Jane\CoreApi\Model\ShipmentPostShipmentsRequestV11DataShipmentsItem` and `ShipmentPostShipmentsRequestV11DataShipmentsItemOptions`, see [Creating shipments](#creating-shipments) |
 | `MyParcelNL\Sdk\Collection\ShipmentCollection` | An array of the generated shipment models |
-| `MyParcelNL\Sdk\Services\Connect\DpopMiddleware` | None. `EcommerceApiFactory::make()` builds a client that signs each call and sends a call once more after a 401 |
+| `MyParcelNL\Sdk\Services\Connect\DpopMiddleware` | None. `EcommerceApiFactory::make()` builds a client that signs every secured call and sends such a call once more after a 401 |
 | `MyParcelNL\Sdk\Client\Generated\EcommerceApi\Model\FixedWebhookOrderResult` | `PushResult`, from `PushResultReader::read()`. See [Order push](#order-push) |
 | `MyParcelNL\Sdk\Support\EnumFallback` | None. A Jane client keeps an enum value that the SDK does not know as the raw value, without a listener |
 | `MyParcelNL\Sdk\Services\Shipment\Concerns\EnsuresShipmentReferenceIds` | None. The services give a shipment without a reference identifier one that starts with `sdk_` |
@@ -247,6 +247,11 @@ A Jane model has the same name as the old model when the old model came from a n
 | `CoreApi\Model\PhysicalPropertiesHeightV2`, `PhysicalPropertiesLengthV2`, `PhysicalPropertiesWidthV2` and `PhysicalPropertiesWeightV2` | `Jane\CoreApi\Model\CapabilitiesPostCapabilitiesRequestV2PhysicalPropertiesHeight`, `...Length`, `...Width` and `...Weight` |
 | `CoreApi\Model\FixedShipmentRecipient`, and `FixedShipment` of the v12 betas | `Jane\CoreApi\Model\ShipmentDefsShipment` and `ShipmentDefsShipmentRecipient`. Jane reads every region and street that the spec allows, so the overrides are not needed |
 | `IamApi\Model\FixedPrincipal` | `Jane\IamApi\Model\PrincipalShop` or `PrincipalUser`, which `ApiKeyService::getPrincipal()` returns |
+| `EcommerceApi\Model\PhysicalPropertiesHeight`, `PhysicalPropertiesLength` and `PhysicalPropertiesWidth`, with the constants `UNIT_MM`, `UNIT_CM` and `UNIT_M` | `Jane\EcommerceApi\Model\Dimension`, with the enum `DimensionUnit`, such as `DimensionUnit::Cm` |
+| `EcommerceApi\Model\ShipmentOptionsInsuranceAmount` and `ShipmentOptionsReturnContributionFeeAmount` | `Jane\EcommerceApi\Model\Money` |
+| `EcommerceApi\Model\OrderBillingDetails` | `Jane\EcommerceApi\Model\BillingDetails` |
+| `EcommerceApi\Model\Contact`, `MultiEmailContact` and `OrderShippingPickup`, with their `OneOf` and `AnyOf` classes | No Jane class: the spec describes these fields with `oneOf` or `anyOf`. `BillingDetails::$contact`, `OrderShippingRecipient::$contact` and `OrderShipping::$pickup` take an array with the field names of the API, such as `['firstName' => 'Jan']`. The client does not check that array |
+| `EcommerceApi\Model\ProblemDetails` | No Jane class with that name. Each problem has its own model, such as `Jane\EcommerceApi\Model\ProblemDetailsClient` |
 
 ### Changes between the v12 betas
 
