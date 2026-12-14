@@ -169,8 +169,8 @@ An accepted order is not processed yet: MyParcel handles it later.
 
 Push products in the same way: call `postWebhookProduct()`, and read its answer with `PushResultReader`.
 
-The client checks an order against the spec before it sends it. For an order that does not match,
-it throws a `ValidationException` from `MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\Normalizer`.
+The client checks an order or a product against the spec before it sends it. For one that does not
+match, it throws a `ValidationException` from `MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\Normalizer`.
 When MyParcel does not accept the whole request, the client throws a generated exception, such as
 `PostWebhookOrderBadRequestException`.
 

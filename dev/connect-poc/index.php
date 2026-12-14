@@ -258,8 +258,12 @@ function act(\MyParcelNL\Sdk\Services\Connect\ConnectService $connect, array $se
                 flash('error', 'Unknown action', []);
         }
     } catch (\MyParcelNL\Sdk\Exception\ConnectException $exception) {
-        // Everything the SDK refuses arrives as a ConnectException, whether it failed here or at
-        // MyParcel. getErrorCode(), getStatusCode() and getResponseBody() say which.
+        // A failure of a connect call arrives as a ConnectException, whether it failed here or at
+        // MyParcel. getErrorCode(), getStatusCode() and getResponseBody() say which. A failure of
+        // a push goes to the catch below. A call that MyParcel does not accept throws a generated
+        // exception, such as PostWebhookOrderBadRequestException. A token refresh that fails
+        // during a push throws a Symfony TransportException, with the ConnectException as its
+        // previous exception.
         flash('error', 'ConnectException: ' . $exception->getMessage(), connectExceptionFacts($exception));
     } catch (\Throwable $exception) {
         flash('error', get_class($exception) . ': ' . $exception->getMessage(), [
@@ -469,7 +473,7 @@ function describeResults(array $results): string
         $problem = $result->getProblem();
 
         if (null === $problem) {
-            $lines[] = sprintf('%d: a problem of a type that the SDK does not know', $index);
+            $lines[] = sprintf('%d: not accepted, and not a problem of the spec', $index);
 
             continue;
         }

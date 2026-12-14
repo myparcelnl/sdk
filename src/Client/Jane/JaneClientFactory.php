@@ -131,7 +131,8 @@ final class JaneClientFactory
         }
 
         // The timeout applies only to the client that this factory creates. A client that the caller
-        // passes keeps its own options.
+        // passes keeps its own timeouts and its other options. `withOptions()` lets the headers
+        // below win over the headers of that client.
         $httpClient = ($httpClient ?? self::createDefaultHttpClient())->withOptions(['headers' => $headers]);
 
         // The same order as the generated `Client::create()` with the `AuthenticationRegistry` in

@@ -56,6 +56,8 @@ final class EcommerceApiFactory
      *                                             the host that `ConnectConfig` builds.
      * @param string|null              $userAgent  Overrides the user agent of the SDK.
      * @param HttpClientInterface|null $httpClient Sends the requests, with its own options such as a timeout or a proxy.
+     *                                             The factory sets the User-Agent on it and stops it from
+     *                                             following a redirect.
      */
     public static function make(
         ConnectService $connect,
@@ -70,7 +72,8 @@ final class EcommerceApiFactory
         $resolvedUserAgent = '' !== (string) $userAgent ? $userAgent : $connect->getUserAgentHeader();
 
         // The timeouts apply only to the client that this factory creates. A client that the caller
-        // passes keeps its own options.
+        // passes keeps its own timeouts and its other options. `withOptions()` lets the options
+        // below win, so that client also gets this User-Agent and does not follow a redirect.
         $httpClient = ($httpClient ?? JaneClientFactory::createDefaultHttpClient())
             ->withOptions([
                 'headers'       => ['User-Agent' => $resolvedUserAgent],

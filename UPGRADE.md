@@ -57,7 +57,7 @@ This table names what differs from the rules above, per class.
 | `ApiKeyService`        | `getPrincipal()` returns an `IamApi\Model\Principal` with getters, such as `getShopIds()` | `getPrincipal()` returns a `Jane\IamApi\Model\PrincipalShop` or `PrincipalUser` with public properties, such as `$principal->shopIds`. `type` is the enum case `PrincipalShopType::Shop` or `PrincipalUserType::User`. `role` and `platform` are enums, or the raw string for a value that the SDK does not know. `features` and `fulfilmentPlatforms` hold `Jane\IamApi\Model\Feature` and `FulfilmentPlatform` enum cases, or the raw string for a value that the SDK does not know: compare with `Feature::OrderManagement`, or read `->value`. They are optional: read them with `$principal->features ?? []`, because a Jane model does not initialize a field that IAM leaves out. `impersonator` is the string that IAM sends, or `null`, where `getImpersonator()` returned an empty `IamApi\Model\PrincipalType` |
 | `ApiKeyService`        | `getPrincipal()` throws an `IamApi\ApiException` for every error, also for a network error. `isValid()` returns `false` for a 401 and throws the `ApiException` for every other error | `getPrincipal()` throws a `Jane\IamApi\Exception\ServerException` for a 500 with an `application/problem+json` body, a `Jane\IamApi\Exception\ClientException` for another error status or for a 200 without a JSON content type, a Symfony `TransportExceptionInterface` for a network error or a timeout, and a `Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException` for a 200 with a JSON content type and a body that is not valid JSON. `isValid()` returns `false` for a 401 and throws the others, also for a 200 without a JSON content type, where v11 returned `true` when the body was valid JSON. A 401 or a 500 with a JSON content type and a body that is not valid JSON throws a Symfony `NotEncodableValueException` in both methods. Every `Jane\IamApi` exception for an error response has the HTTP status as `getCode()`: read the body with `getResponse()->getContent(false)` where you called `getResponseBody()`. For a principal type that the SDK does not know, `getPrincipal()` throws an `UnexpectedValueException`, and `isValid()` returns `true`, because the 200 proves the key |
 | `IamApiFactory`        | `make()` returns an `IamApi\Api\DefaultApi` | `make()` returns a `Jane\IamApi\Client`. Its `getWhoami()` returns a `Jane\IamApi\Model\PrincipalShop` or `PrincipalUser`, or the decoded JSON for a principal type that the SDK does not know |
-| `EcommerceApiFactory`  | `make()` returns an `EcommerceApi\Api\DefaultApi` on a Guzzle client, with `webhookOrdersPost()`, `webhookProductsPost()` and an `...Async()`, `...WithHttpInfo()` and `...AsyncWithHttpInfo()` version of each | `make()` returns a `Jane\EcommerceApi\Client` on a Symfony HTTP client, and takes an `HttpClientInterface` as its fourth argument. Call `postWebhookOrder()` and `postWebhookProduct()`. The other versions have no replacement. When MyParcel does not accept the request, it throws a generated exception from `Jane\EcommerceApi\Exception`, such as `PostWebhookOrderBadRequestException`. See [Order push](#order-push) |
+| `EcommerceApiFactory`  | `make()` returns an `EcommerceApi\Api\DefaultApi` on a Guzzle client, with `webhookOrdersPost()`, `webhookProductsPost()` and an `...Async()`, `...WithHttpInfo()` and `...AsyncWithHttpInfo()` version of each | `make()` returns a `Jane\EcommerceApi\Client` on a Symfony HTTP client, and takes an `HttpClientInterface` as its fourth argument. Call `postWebhookOrder()` and `postWebhookProduct()`. The other versions have no replacement. When MyParcel does not accept the request, it throws a generated exception from `Jane\EcommerceApi\Exception`, such as `PostWebhookOrderBadRequestException`. An HTTP client that you pass keeps its timeouts and its other options, but `make()` sets its User-Agent and stops it from following a redirect. See [Order push](#order-push) |
 | `ApiMapperService`     | `allRows()` and `allDomains()` key a row by the constant name of the openapi-generator enum, such as `DHL_FOR_YOU` | They key a row by the case name of the Jane enum, such as `DhlForYou`. The values of a row do not change |
 | `ShipmentOptionMapper` | `v2PropertyFromName()` returns the property name of the openapi-generator model, such as `requires_signature` | It returns the property name of the Jane model, such as `requiresSignature`. A snake_case name, such as `requires_signature`, is still accepted as input |
 | `ShipmentOptionMapper` | `v1NameFromV2Property()` takes the property of the openapi-generator model, such as `requires_signature`, or the v2 JSON name | It takes the property of the Jane model, such as `requiresSignature`. A snake_case name, such as `requires_signature`, is still accepted for an option that the capabilities request can send |
@@ -197,7 +197,7 @@ foreach ((new PushResultReader())->read($response) as $result) {
 |-----|-----|
 | `new Order(['source_id' => 'ORDER-1', 'status' => Order::STATUS_OPEN])` and setters such as `setStatus()` | `new Order()` with public camelCase properties, such as `$order->sourceId`. The status is the enum case `OrderStatus::Open` or `OrderStatus::Canceled` |
 | `$api->webhookOrdersPost([$order])` | `$api->postWebhookOrder(requestBody: [$order])`. Pass a list: for an array whose keys do not start at 0, the generated client sends the request without a body |
-| A `FixedWebhookOrderResult` per order, with `getStatus()`, `getTitle()`, `getDetail()` and `getErrors()` | A `PushResult` per order from `PushResultReader::read()`, with `isAccepted()` and `getProblem()`. `getProblem()` returns the generated model of the problem, such as `Jane\EcommerceApi\Model\ProblemDetailsClient`, with `->title`, `->detail` and `->errors` |
+| A `FixedWebhookOrderResult` per order, with `getStatus()`, `getTitle()`, `getDetail()` and `getErrors()` | A `PushResult` per order from `PushResultReader::read()`, with `isAccepted()` and `getProblem()`. `getProblem()` returns the generated model of the problem, such as `Jane\EcommerceApi\Model\ProblemDetailsClient`, with `->title`, `->detail` and `->errors`. A problem with a `type` that the spec does not name comes as a `ProblemDetailsClient` for a 4xx status, and as a `ProblemDetailsInternalServerError`, which has no `->errors`, for a 5xx status |
 | `$order->listInvalidProperties()` | None. The client checks an order when it sends it, and throws a `Jane\EcommerceApi\Runtime\Normalizer\ValidationException` for an order that does not match the spec |
 
 The e-commerce service requires a status on every order. The client throws the `ValidationException`
@@ -205,13 +205,20 @@ for an order without a status, and no request goes out. Use `OrderStatus::Cancel
 and push the order again with the same `sourceId`. MyParcel sees the second push as an update of the
 order. See "Pushing orders" in `README.md`.
 
-The spec limits an order to 100 lines and a product to 50 children. The client throws the
-`ValidationException` for an order above the limit of 100 lines.
+The client checks a product in the same way: `postWebhookProduct()` throws the `ValidationException`
+for a product that does not match the spec, and no request goes out. The spec limits an order to
+100 lines and a product to 50 children. The client throws the `ValidationException` above either limit.
+
+When MyParcel does not accept the call, `postWebhookOrder()` and `postWebhookProduct()` throw a
+generated exception from `Jane\EcommerceApi\Exception`, such as `PostWebhookOrderBadRequestException`,
+in place of an `EcommerceApi\ApiException`: catch `Jane\EcommerceApi\Exception\ApiException`. An
+answer that the spec does not describe throws a `Jane\EcommerceApi\Exception\BadResponseException`,
+which is such an `ApiException`: a status that the spec does not list for the push, such as a 3xx, a
+403, a 429 or a 502, or a content type that the spec does not list for the status. The client does
+not follow a redirect, as in v11.
 
 A connection error or a timeout throws a Symfony `TransportExceptionInterface`, in place of an
 `EcommerceApi\ApiException`. Catch it too: `catch (ApiException $e)` no longer catches a network error.
-The client does not follow a redirect, as in v11. A 3xx answer throws a
-`Jane\EcommerceApi\Exception\BadResponseException` in place of an `EcommerceApi\ApiException`.
 
 ### Generated OpenAPI models
 
