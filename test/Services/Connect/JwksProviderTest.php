@@ -121,7 +121,7 @@ final class JwksProviderTest extends TestCase
             self::fail('A redirect must make the fetch fail.');
         } catch (CommandCheckUnavailableException) {
             self::assertCount(1, $this->requests);
-            self::assertSame(0, $this->requests[0]['options']['max_redirects']);
+            self::assertSame(0, $this->requests[0]['options']['max_redirects'] ?? null, 'The fetch must not follow a redirect.');
         }
     }
 
