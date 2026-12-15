@@ -9,8 +9,13 @@ use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Client;
 use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Endpoint\PostConnectRefresh;
 use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\BadResponseException;
 use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostWebhookOrderBadRequestException;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\Address;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\BillingDetails;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ContactOneOf1;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ContactOneOf1Type;
 use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\Order;
 use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\OrderStatus;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\Normalizer\ValidationException;
 use MyParcelNL\Sdk\Exception\ConnectException;
 use MyParcelNL\Sdk\Services\Connect\ConnectService;
 use MyParcelNL\Sdk\Services\Ecommerce\EcommerceApiFactory;
@@ -150,6 +155,40 @@ final class EcommerceApiFactoryTest extends ConnectServiceTestCase
 
         self::assertSame('', (string) ($this->sent[0]['body'] ?? ''));
         self::assertArrayNotHasKey('content-type', $this->sent[0]['headers']);
+    }
+
+    public function testAPushSendsAContactModelWithTheFieldNamesOfTheApi(): void
+    {
+        $order                 = self::order();
+        $order->billingDetails = self::billingDetails(self::privateContact());
+
+        $this->api($this->service())->postWebhookOrder(requestBody: [$order]);
+
+        $body = json_decode((string) $this->sent[0]['body'], true);
+
+        self::assertSame(
+            ['emailAddress' => 'jan@example.test', 'type' => 'PRIVATE', 'name' => 'Jan Jansen'],
+            $body[0]['billingDetails']['contact']
+        );
+    }
+
+    public function testAContactModelWithoutANameThrowsAndSendsNothing(): void
+    {
+        $contact = self::privateContact();
+        unset($contact->name);
+
+        $order                 = self::order();
+        $order->billingDetails = self::billingDetails($contact);
+        $api                   = $this->api($this->service());
+
+        try {
+            $api->postWebhookOrder(requestBody: [$order]);
+            self::fail('A contact without a name must not go out.');
+        } catch (ValidationException $exception) {
+            self::assertSame('[name]', $exception->getViolationList()->get(0)->getPropertyPath());
+        }
+
+        self::assertSame([], $this->sent);
     }
 
     public function testAShopThatIsNotConnectedThrowsAndSendsNothing(): void
@@ -313,6 +352,32 @@ final class EcommerceApiFactoryTest extends ConnectServiceTestCase
         $order->status    = OrderStatus::Open;
 
         return $order;
+    }
+
+    private static function privateContact(): ContactOneOf1
+    {
+        $contact               = new ContactOneOf1();
+        $contact->type         = ContactOneOf1Type::Private;
+        $contact->name         = 'Jan Jansen';
+        $contact->emailAddress = 'jan@example.test';
+
+        return $contact;
+    }
+
+    private static function billingDetails(ContactOneOf1 $contact): BillingDetails
+    {
+        $address              = new Address();
+        $address->street      = 'Antareslaan';
+        $address->houseNumber = '31';
+        $address->postalCode  = '2132JE';
+        $address->city        = 'Hoofddorp';
+        $address->countryCode = 'NL';
+
+        $billingDetails          = new BillingDetails();
+        $billingDetails->address = $address;
+        $billingDetails->contact = $contact;
+
+        return $billingDetails;
     }
 
     private static function accepted(): MockResponse
