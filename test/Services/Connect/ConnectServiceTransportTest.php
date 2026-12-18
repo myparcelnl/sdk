@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace MyParcelNL\Sdk\Test\Services\Connect;
 
-use GuzzleHttp\Exception\ConnectException as GuzzleConnectException;
-use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Response;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\Normalizer\ValidationException;
 use MyParcelNL\Sdk\Exception\ConnectException;
+use MyParcelNL\Sdk\Services\Connect\ConnectService;
+use RuntimeException;
+use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 
 /**
  * What the two connect calls put on the wire, and what the service makes of what comes back.
@@ -23,7 +25,7 @@ class ConnectServiceTransportTest extends ConnectServiceTestCase
         self::assertSame('POST', $request->getMethod());
         self::assertSame(self::HOST . '/connect/token', (string) $request->getUri());
         self::assertSame('application/json', $request->getHeaderLine('Content-Type'));
-        self::assertSame(['code' => 'a-code'], json_decode((string) $request->getBody(), true));
+        self::assertSame(['code' => self::CODE], json_decode((string) $request->getBody(), true));
         self::assertNotSame('', $request->getHeaderLine('DPoP'));
     }
 
@@ -40,9 +42,8 @@ class ConnectServiceTransportTest extends ConnectServiceTestCase
         self::assertFalse($this->request(1)->hasHeader('Authorization'));
     }
 
-    public function testTheRefreshPostsNoBodyButStillDeclaresJson(): void
+    public function testTheRefreshPostsNoBody(): void
     {
-        // Without the Content-Type the service answers 415, and Guzzle sends none for an empty body.
         $this->seedConnectedShop();
 
         $this->service($this->refreshResponse())->refresh();
@@ -50,7 +51,7 @@ class ConnectServiceTransportTest extends ConnectServiceTestCase
         $request = $this->request(0);
 
         self::assertSame(self::HOST . '/connect/refresh', (string) $request->getUri());
-        self::assertSame('application/json', $request->getHeaderLine('Content-Type'));
+        self::assertFalse($request->hasHeader('Content-Type'));
         self::assertSame('', (string) $request->getBody());
     }
 
@@ -118,13 +119,10 @@ class ConnectServiceTransportTest extends ConnectServiceTestCase
     public function testANetworkFailureKeepsItsCause(): void
     {
         // DNS failure, connection refused, a TLS error and a timeout are the commonest production
-        // failures, and Guzzle raises them as ConnectException, which is not a RequestException.
+        // failures. The HTTP client raises them as a transport exception, without an answer.
         $this->seedConnectedShop();
 
-        $failure = new GuzzleConnectException(
-            'cURL error 6: Could not resolve host',
-            new Request('POST', self::HOST . '/connect/refresh')
-        );
+        $failure = new RuntimeException('Could not resolve host');
 
         try {
             $this->service($failure)->refresh();
@@ -132,6 +130,56 @@ class ConnectServiceTransportTest extends ConnectServiceTestCase
         } catch (ConnectException $exception) {
             self::assertStringContainsString('Could not resolve host', $exception->getMessage());
             self::assertSame(0, $exception->getStatusCode(), 'nothing came back to report a status for');
+            self::assertInstanceOf(TransportExceptionInterface::class, $exception->getPrevious());
+        }
+    }
+
+    public function testACallbackCodeThatIsNotInTheFormOfTheSpecIsRefusedAndNotSent(): void
+    {
+        // The generated client checks the code against the pattern of the spec before it sends it.
+        $this->seedInstallation();
+
+        $service = $this->service();
+        $service->start('My Shop', 'https://shop.example.test');
+
+        try {
+            $service->handleCallback([
+                'nonce' => $this->storage->row('nonces')['startNonce'],
+                'code'  => 'not a code',
+                'htm'   => 'POST',
+                'htu'   => self::HTU,
+            ]);
+            self::fail('expected a ConnectException');
+        } catch (ConnectException $exception) {
+            self::assertStringContainsString('code', $exception->getMessage());
+            self::assertInstanceOf(ValidationException::class, $exception->getPrevious(), 'the violation stays on the chain');
+        }
+
+        self::assertSame(0, $this->callCount(), 'nothing went out');
+    }
+
+    public function testAFailureCarriesItsHeadersWithLowerCaseNames(): void
+    {
+        // The HTTP client reports the names of response headers in lower case.
+        $this->seedConnectedShop();
+
+        try {
+            $this->service(self::errorResponse(401, 'invalid_dpop_proof', ['X-Request-Id' => 'abc']))->refresh();
+            self::fail('expected a ConnectException');
+        } catch (ConnectException $exception) {
+            self::assertSame(['abc'], $exception->getResponseHeaders()['x-request-id']);
+        }
+    }
+
+    public function testASuccessBodyThatIsNotAnObjectIsAnHttpFailure(): void
+    {
+        $this->seedConnectedShop();
+
+        try {
+            $this->service(new Response(200, ['Content-Type' => 'application/json'], '"a token"'))->refresh();
+            self::fail('expected a ConnectException');
+        } catch (ConnectException $exception) {
+            self::assertSame(200, $exception->getStatusCode());
         }
     }
 
@@ -143,6 +191,43 @@ class ConnectServiceTransportTest extends ConnectServiceTestCase
 
         self::assertStringContainsString('MyParcelNL-SDK/', $sent);
         self::assertStringNotContainsString('OpenAPI-Generator', $sent, 'that names the generator, not us');
+    }
+
+    public function testARevokedConnectionIsReadWithBufferingOff(): void
+    {
+        // With `buffer => false` the HTTP client gives the body of an answer only once. The service
+        // must read it once, or the failure becomes a transport error and the token stays stored.
+        $this->seedConnectedShop();
+
+        try {
+            $this->unbufferedService(self::errorResponse(400, 'invalid_grant'))->refresh();
+            self::fail('expected a ConnectException');
+        } catch (ConnectException $exception) {
+            self::assertSame('invalid_grant', $exception->getErrorCode());
+        }
+
+        self::assertNull($this->storage->row('token'), 'the token is gone');
+    }
+
+    public function testANonceDemandIsReadWithBufferingOff(): void
+    {
+        $this->seedConnectedShop();
+
+        $this->unbufferedService(self::nonceDemand('use-this'), $this->refreshResponse())->refresh();
+
+        self::assertSame(2, $this->callCount(), 'the call went out once more with the nonce');
+    }
+
+    public function testWithoutAClientOfYourOwnTheServiceUsesTheTimeoutsOfTheSdk(): void
+    {
+        // The default client stops a call when no data arrives for 10 seconds, or after 60
+        // seconds in total, as every client that the SDK creates.
+        $service = new ConnectService($this->config(), $this->storage);
+        $client  = (new \ReflectionProperty($service, 'http'))->getValue($service);
+        $options = (new \ReflectionProperty($client, 'defaultOptions'))->getValue($client);
+
+        self::assertSame(10.0, $options['timeout']);
+        self::assertSame(60.0, $options['max_duration']);
     }
 
     public function testAPluginNameGoesInFrontOfTheSdkUserAgent(): void
@@ -158,6 +243,20 @@ class ConnectServiceTransportTest extends ConnectServiceTestCase
         self::assertStringStartsWith(
             'MyParcelNL-WooCommerce/5.1.0 MyParcelNL-SDK/',
             $this->request(0)->getHeaderLine('User-Agent')
+        );
+    }
+
+    /**
+     * A service whose HTTP client gives the body of an answer only once.
+     *
+     * @param mixed ...$answers The answers, as `httpAnswering()` takes them.
+     */
+    private function unbufferedService(...$answers): ConnectService
+    {
+        return new ConnectService(
+            $this->config(),
+            $this->storage,
+            $this->httpAnswering(...$answers)->withOptions(['buffer' => false])
         );
     }
 }

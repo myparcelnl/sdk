@@ -8,6 +8,7 @@ use Exception;
 use Throwable;
 use MyParcelNL\Sdk\Model\Connect\ConnectCallbackError;
 use MyParcelNL\Sdk\Model\Connect\ConnectErrorCode;
+use Symfony\Contracts\HttpClient\ResponseInterface;
 
 /**
  * Everything that can go wrong in MyParcel Connect.
@@ -106,10 +107,12 @@ class ConnectException extends Exception
 
     /**
      * The callback did not belong to a flow this shop started, or it arrived twice.
+     *
+     * @param \Throwable|null $previous The check that refused the callback, if it threw.
      */
-    public static function invalidCallback(string $reason): self
+    public static function invalidCallback(string $reason, ?Throwable $previous = null): self
     {
-        return new self(sprintf('The connect callback was refused: %s', $reason));
+        return new self(sprintf('The connect callback was refused: %s', $reason), 0, $previous);
     }
 
     /**
@@ -163,10 +166,12 @@ class ConnectException extends Exception
 
     /**
      * A value the caller passed cannot be used.
+     *
+     * @param \Throwable|null $previous The exception that found the problem, if one did.
      */
-    public static function invalidArgument(string $reason): self
+    public static function invalidArgument(string $reason, ?Throwable $previous = null): self
     {
-        return new self($reason);
+        return new self($reason, 0, $previous);
     }
 
     /**
@@ -182,12 +187,9 @@ class ConnectException extends Exception
      * DPoP-Nonce header off it.
      *
      * @param int                          $statusCode
-     * @param array<string, string[]>      $headers    As Guzzle reports them: one list of values
-     *                                                 per header, names in the wire's own casing.
+     * @param array<string, string[]>      $headers    One list of values per header.
      * @param array<string, mixed>|null    $body       The decoded response body.
-     * @param \Throwable|null              $previous   What the HTTP layer raised. Its message names
-     *                                                 the method, the URL and part of the body,
-     *                                                 which this message does not carry.
+     * @param \Throwable|null              $previous   What failed while the SDK read the response, if anything.
      */
     public static function httpError(
         int $statusCode,
@@ -204,6 +206,32 @@ class ConnectException extends Exception
         $exception->responseBody    = $body;
 
         return $exception;
+    }
+
+    /**
+     * Make the exception for a connect call whose response is not a 200. Reads the status and the
+     * headers from `$response`, and the body from `$content`.
+     *
+     * The header names are in lower case, as the Symfony HTTP client reports them: `dpop-nonce`.
+     *
+     * @todo janephp#1179: for a 400 of `/connect/token` with the content type `application/json`, the
+     *       generated client throws a `TypeError`. When a Jane release fixes this, check if
+     *       `ConnectService` can use the generated exceptions for the connect calls.
+     *
+     * @param ResponseInterface $response The response, with any status.
+     * @param string            $content  The body of the response, as the caller read it.
+     * @param \Throwable|null   $previous What failed while the SDK read the response, if anything.
+     */
+    public static function fromResponse(ResponseInterface $response, string $content, ?Throwable $previous = null): self
+    {
+        $body = json_decode($content, true);
+
+        return self::httpError(
+            $response->getStatusCode(),
+            $response->getHeaders(false),
+            is_array($body) ? $body : null,
+            $previous
+        );
     }
 
     /**
@@ -227,10 +255,12 @@ class ConnectException extends Exception
 
     /**
      * The call never reached MyParcel: no DNS, no route, no TLS, or it timed out.
+     *
+     * @param \Throwable|null $previous The exception of the HTTP client, such as a timeout.
      */
-    public static function networkFailure(string $reason): self
+    public static function networkFailure(string $reason, ?Throwable $previous = null): self
     {
-        $exception             = new self(sprintf('Could not reach MyParcel: %s', $reason));
+        $exception             = new self(sprintf('Could not reach MyParcel: %s', $reason), 0, $previous);
         $exception->statusCode = 0;
 
         return $exception;

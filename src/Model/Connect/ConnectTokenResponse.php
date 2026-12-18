@@ -5,9 +5,16 @@ declare(strict_types=1);
 namespace MyParcelNL\Sdk\Model\Connect;
 
 use DateTimeImmutable;
-use MyParcelNL\Sdk\Client\Generated\EcommerceApi\Model\ConnectRefreshPost200Response;
-use MyParcelNL\Sdk\Client\Generated\EcommerceApi\Model\ConnectTokenPost200Response;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectRefreshPostResponse200;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectTokenPostResponse200;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Normalizer\JaneObjectNormalizer;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\Normalizer\ValidatorRegistry;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ConnectRefreshPostResponse200Constraint;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ConnectTokenPostResponse200Constraint;
 use MyParcelNL\Sdk\Exception\ConnectException;
+use Symfony\Component\Serializer\Normalizer\ArrayDenormalizer;
+use Symfony\Component\Serializer\Serializer;
+use Symfony\Component\Validator\Constraint;
 
 /**
  * What /connect/token and /connect/refresh answer with.
@@ -21,7 +28,7 @@ use MyParcelNL\Sdk\Exception\ConnectException;
 final class ConnectTokenResponse
 {
     /**
-     * @var \MyParcelNL\Sdk\Client\Generated\EcommerceApi\Model\ConnectRefreshPost200Response|\MyParcelNL\Sdk\Client\Generated\EcommerceApi\Model\ConnectTokenPost200Response
+     * @var \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectRefreshPostResponse200|\MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectTokenPostResponse200
      */
     private $model;
 
@@ -41,29 +48,10 @@ final class ConnectTokenResponse
     private $receivedAt;
 
     /**
-     * @param  \MyParcelNL\Sdk\Client\Generated\EcommerceApi\Model\ConnectRefreshPost200Response|\MyParcelNL\Sdk\Client\Generated\EcommerceApi\Model\ConnectTokenPost200Response $model
-     * @throws \MyParcelNL\Sdk\Exception\ConnectException
+     * @param \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectRefreshPostResponse200|\MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ConnectTokenPostResponse200 $model
      */
     private function __construct($model, ?string $connectionId, ?string $dpopNonce)
     {
-        $invalid = $model->listInvalidProperties();
-
-        if ([] !== $invalid) {
-            throw ConnectException::invalidArgument(
-                sprintf('MyParcel returned an unusable token: %s', implode('; ', $invalid))
-            );
-        }
-
-        // The spec puts exclusiveMinimum 0 on expiresIn, but the generator emits only the null check.
-        if ((int) $model->getExpiresIn() < 1) {
-            throw ConnectException::invalidArgument('MyParcel returned no usable expiresIn');
-        }
-
-        // Same for refreshExpiresIn.
-        if ((int) $model->getRefreshExpiresIn() < 1) {
-            throw ConnectException::invalidArgument('MyParcel returned no usable refreshExpiresIn');
-        }
-
         $this->model        = $model;
         $this->connectionId = $connectionId;
         $this->dpopNonce    = $dpopNonce;
@@ -73,26 +61,39 @@ final class ConnectTokenResponse
     }
 
     /**
-     * @param  string|null $dpopNonce The DPoP-Nonce response header, when there was one.
-     * @throws \MyParcelNL\Sdk\Exception\ConnectException
+     * Wrap what `/connect/token` answered.
+     *
+     * @param  array<string, mixed> $body      The decoded body of the answer.
+     * @param  string|null          $dpopNonce The DPoP-Nonce response header, when one was sent.
+     * @throws \MyParcelNL\Sdk\Exception\ConnectException When the body is not a token of the spec.
      */
-    public static function fromExchange(ConnectTokenPost200Response $model, ?string $dpopNonce = null): self
+    public static function fromExchange(array $body, ?string $dpopNonce = null): self
     {
-        return new self($model, $model->getConnectionId(), $dpopNonce);
+        /** @var ConnectTokenPostResponse200 $model */
+        $model = self::read($body, ConnectTokenPostResponse200::class, new ConnectTokenPostResponse200Constraint());
+
+        return new self($model, $model->connectionId, $dpopNonce);
     }
 
     /**
-     * @param  string|null $dpopNonce The DPoP-Nonce response header, when there was one.
-     * @throws \MyParcelNL\Sdk\Exception\ConnectException
+     * Wrap what `/connect/refresh` answered.
+     *
+     * @param  array<string, mixed> $body      The decoded body of the answer.
+     * @param  string|null          $dpopNonce The DPoP-Nonce response header, when one was sent.
+     * @throws \MyParcelNL\Sdk\Exception\ConnectException When the body is not a token of the spec.
      */
-    public static function fromRefresh(ConnectRefreshPost200Response $model, ?string $dpopNonce = null): self
+    public static function fromRefresh(array $body, ?string $dpopNonce = null): self
     {
-        return new self($model, null, $dpopNonce);
+        return new self(
+            self::read($body, ConnectRefreshPostResponse200::class, new ConnectRefreshPostResponse200Constraint()),
+            null,
+            $dpopNonce
+        );
     }
 
     public function getAccessToken(): string
     {
-        return (string) $this->model->getAccessToken();
+        return $this->model->accessToken;
     }
 
     /**
@@ -108,7 +109,7 @@ final class ConnectTokenResponse
      */
     public function getExpiresIn(): int
     {
-        return (int) $this->model->getExpiresIn();
+        return $this->model->expiresIn;
     }
 
     /**
@@ -124,7 +125,7 @@ final class ConnectTokenResponse
      */
     public function getRefreshExpiresIn(): int
     {
-        return (int) $this->model->getRefreshExpiresIn();
+        return $this->model->refreshExpiresIn;
     }
 
     /**
@@ -137,14 +138,48 @@ final class ConnectTokenResponse
 
     public function getScope(): string
     {
-        return (string) $this->model->getScope();
+        return $this->model->scope;
     }
 
     /**
-     * The DPoP-Nonce header, when MyParcel sent one. Store it and put it in the next proof.
+     * Get the DPoP-Nonce header, when MyParcel sent one. Store it and put it in the next proof.
      */
     public function getDpopNonce(): ?string
     {
         return $this->dpopNonce;
+    }
+
+    /**
+     * Check a body against the spec, and read it into its generated model.
+     *
+     * The generated models check a value when it goes out, not when it comes in. So this runs the
+     * generated constraint of the spec on the body that MyParcel sent, before it reads the body.
+     *
+     * This is stricter than the other reads of the SDK, which keep a value that the spec does not
+     * have. The SDK sends the token as a DPoP token, so it refuses an answer with another
+     * `tokenType`.
+     *
+     * @param  array<string, mixed> $body
+     * @param  class-string         $class
+     * @return object
+     * @throws \MyParcelNL\Sdk\Exception\ConnectException
+     */
+    private static function read(array $body, string $class, Constraint $constraint)
+    {
+        $violations = ValidatorRegistry::get()->validate($body, $constraint);
+
+        if ($violations->count() > 0) {
+            $problems = [];
+
+            foreach ($violations as $violation) {
+                $problems[] = trim($violation->getPropertyPath() . ' ' . $violation->getMessage());
+            }
+
+            throw ConnectException::invalidArgument(
+                sprintf('MyParcel returned an unusable token: %s', implode('; ', $problems))
+            );
+        }
+
+        return (new Serializer([new ArrayDenormalizer(), new JaneObjectNormalizer()]))->denormalize($body, $class);
     }
 }
