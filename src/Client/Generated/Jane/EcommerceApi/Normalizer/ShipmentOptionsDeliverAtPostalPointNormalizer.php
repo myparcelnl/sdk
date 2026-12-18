@@ -43,7 +43,7 @@ class ShipmentOptionsDeliverAtPostalPointNormalizer implements DenormalizerInter
     {
         $dataArray = [];
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ShipmentOptionsDeliverAtPostalPointConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ShipmentOptionsDeliverAtPostalPointConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ShipmentOptionsDeliverAtPostalPointConstraint()));
         }
         return $dataArray;
     }

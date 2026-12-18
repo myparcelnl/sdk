@@ -43,7 +43,7 @@ class ShipmentOptionsNoTrackingNormalizer implements DenormalizerInterface, Norm
     {
         $dataArray = [];
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ShipmentOptionsNoTrackingConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ShipmentOptionsNoTrackingConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ShipmentOptionsNoTrackingConstraint()));
         }
         return $dataArray;
     }

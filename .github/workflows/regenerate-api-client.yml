@@ -88,6 +88,8 @@ jobs:
             Automated update of OpenAPI-based clients in the SDK based on changes in the MyParcel OpenAPI schemas.
 
             - Generated the Jane clients via `composer generate:jane` (the Jane version that `composer.json` requires)
+
+            Before the merge, check the diff for a model, a property or a method that has another name or another type. A new Jane version can change them, also when the spec did not change. For each one, add a row to `UPGRADE.md`, and end this description with a `BREAKING CHANGE:` footer.
           labels: |
             automated
             api-client

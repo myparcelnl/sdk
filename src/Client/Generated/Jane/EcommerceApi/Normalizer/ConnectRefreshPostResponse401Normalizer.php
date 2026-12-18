@@ -60,7 +60,7 @@ class ConnectRefreshPostResponse401Normalizer implements DenormalizerInterface, 
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ConnectRefreshPostResponse401Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ConnectRefreshPostResponse401Constraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ConnectRefreshPostResponse401Constraint()));
         }
         return $dataArray;
     }

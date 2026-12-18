@@ -152,25 +152,37 @@ class RefShippingRulesShipmentOptionsNormalizer implements DenormalizerInterface
             $object->tracked = $data['tracked'];
         }
         if (\array_key_exists('contribution', $data) && $data['contribution'] !== null) {
-            $object->contribution = $data['contribution'];
+            $value = $data['contribution'];
+            if (is_null($data['contribution'])) {
+                $value = $data['contribution'];
+            } elseif (is_array($data['contribution']) and \array_key_exists('amount', $data['contribution']) and \array_key_exists('currency', $data['contribution'])) {
+                $value = $this->denormalizer->denormalize($data['contribution'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\RefShippingRulesCurrencyAmountOneOf1::class, 'json', $context);
+            }
+            $object->contribution = $value;
         }
         elseif (\array_key_exists('contribution', $data)) {
             $object->contribution = null;
         }
         if (\array_key_exists('insurance', $data) && $data['insurance'] !== null) {
-            $object->insurance = $data['insurance'];
+            $value_1 = $data['insurance'];
+            if (is_null($data['insurance'])) {
+                $value_1 = $data['insurance'];
+            } elseif (is_array($data['insurance']) and \array_key_exists('amount', $data['insurance']) and \array_key_exists('currency', $data['insurance'])) {
+                $value_1 = $this->denormalizer->denormalize($data['insurance'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\RefShippingRulesCurrencyAmountOneOf1::class, 'json', $context);
+            }
+            $object->insurance = $value_1;
         }
         elseif (\array_key_exists('insurance', $data)) {
             $object->insurance = null;
         }
         if (\array_key_exists('label_description', $data) && $data['label_description'] !== null) {
-            $value = $data['label_description'];
+            $value_2 = $data['label_description'];
             if (is_null($data['label_description'])) {
-                $value = $data['label_description'];
+                $value_2 = $data['label_description'];
             } elseif (is_string($data['label_description'])) {
-                $value = $data['label_description'];
+                $value_2 = $data['label_description'];
             }
-            $object->labelDescription = $value;
+            $object->labelDescription = $value_2;
         }
         elseif (\array_key_exists('label_description', $data)) {
             $object->labelDescription = null;
@@ -241,25 +253,39 @@ class RefShippingRulesShipmentOptionsNormalizer implements DenormalizerInterface
             $dataArray['tracked'] = $data->tracked;
         }
         if (array_key_exists('contribution', get_object_vars($data))) {
-            $dataArray['contribution'] = $data->contribution;
+            $value = $data->contribution;
+            if (is_null($data->contribution)) {
+                $value = $data->contribution;
+            } elseif (is_object($data->contribution)) {
+                $normalized = $this->normalizer->normalize($data->contribution, 'json', $context);
+                $value = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Runtime\JsonObject($normalized) : $normalized;
+            }
+            $dataArray['contribution'] = $value;
         }
         if (array_key_exists('insurance', get_object_vars($data))) {
-            $dataArray['insurance'] = $data->insurance;
+            $value_1 = $data->insurance;
+            if (is_null($data->insurance)) {
+                $value_1 = $data->insurance;
+            } elseif (is_object($data->insurance)) {
+                $normalized_1 = $this->normalizer->normalize($data->insurance, 'json', $context);
+                $value_1 = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Runtime\JsonObject($normalized_1) : $normalized_1;
+            }
+            $dataArray['insurance'] = $value_1;
         }
         if (array_key_exists('labelDescription', get_object_vars($data))) {
-            $value = $data->labelDescription;
+            $value_2 = $data->labelDescription;
             if (is_null($data->labelDescription)) {
-                $value = $data->labelDescription;
+                $value_2 = $data->labelDescription;
             } elseif (is_string($data->labelDescription)) {
-                $value = $data->labelDescription;
+                $value_2 = $data->labelDescription;
             }
-            $dataArray['label_description'] = $value;
+            $dataArray['label_description'] = $value_2;
         }
         if (array_key_exists('packageType', get_object_vars($data))) {
             $dataArray['package_type'] = $data->packageType instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\RefShipmentPackageType ? $data->packageType->value : $data->packageType;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\RefShippingRulesShipmentOptionsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\RefShippingRulesShipmentOptionsConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\RefShippingRulesShipmentOptionsConstraint()));
         }
         return $dataArray;
     }

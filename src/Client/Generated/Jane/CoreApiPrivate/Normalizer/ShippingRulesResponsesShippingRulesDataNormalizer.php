@@ -58,7 +58,7 @@ class ShippingRulesResponsesShippingRulesDataNormalizer implements DenormalizerI
             $dataArray['shipping_rules'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\ShippingRulesResponsesShippingRulesDataConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\ShippingRulesResponsesShippingRulesDataConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\ShippingRulesResponsesShippingRulesDataConstraint()));
         }
         return $dataArray;
     }

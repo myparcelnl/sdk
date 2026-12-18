@@ -67,7 +67,7 @@ class ProductDescriptionsItemNormalizer implements DenormalizerInterface, Normal
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ProductDescriptionsItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ProductDescriptionsItemConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Validator\ProductDescriptionsItemConstraint()));
         }
         return $dataArray;
     }

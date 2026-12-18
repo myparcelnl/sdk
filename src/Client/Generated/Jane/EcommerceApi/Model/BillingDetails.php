@@ -16,7 +16,7 @@ class BillingDetails implements AdditionalPropertiesInterface
     /**
      * A contact.
      *
-     * @var mixed
+     * @var ContactOneOf0|ContactOneOf1
      */
     public $contact;
     public function definedProperties(): array

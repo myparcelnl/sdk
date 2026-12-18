@@ -92,8 +92,9 @@ final class CommandReader
             E_DEPRECATED
         );
 
-        // @todo janephp#1126: once the generated code throws for a missing required field, wrap that
-        //  exception in InvalidCommandException here.
+        // Jane does not check a required field when it reads (janephp#1126): the config validates only
+        // a request that goes out (`ValidationOption::NormalizeOnly` in `.jane-openapi`). A missing
+        // field stays uninitialized.
         try {
             $command = $this->serializer->denormalize($data, Command::class);
         } catch (TypeError $error) {

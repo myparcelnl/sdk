@@ -174,10 +174,9 @@ match, it throws a `ValidationException` from `MyParcelNL\Sdk\Client\Generated\J
 When MyParcel does not accept the whole request, the client throws a generated exception, such as
 `PostWebhookOrderBadRequestException`.
 
-Pass the orders as a list, such as `array_values($orders)`: an array with the keys 0, 1, 2 and so on.
-For an empty array, and for an array without the key 0, the generated client sends the request
-without a body. For an array with a gap in its keys, it sends a JSON object and not a list. The
-client does not check how many orders the list holds. The spec allows 1 to 50.
+The client sends the orders as a JSON list, whatever the keys of the array. For an empty array, it
+sends the request without a body. The client does not check how many orders the array holds. The
+spec allows 1 to 50.
 
 To update an order, push it again with the same `sourceId`. For example, when the merchant cancels
 the order in the shop:
@@ -275,6 +274,9 @@ after the encryption key changed. Let that one reach your 5xx handler, so MyParc
 exactly as received: the digest is over those bytes, so a decoded and re-encoded body fails the check.
 
 `CommandReader::read()` turns the body into the model for its type, such as `OrderShipmentsCommand`.
+The generated e-commerce client also has a method `postWebhooksCommand()`. Do not call it: the spec
+describes the command that MyParcel sends to your plugin as a webhook, and Jane generates a client
+method for each webhook. MyParcel has no endpoint for it.
 The `type`, `commandId` and `connectionId` are on every model. A status value the SDK does not know
 yet stays a plain string.
 
