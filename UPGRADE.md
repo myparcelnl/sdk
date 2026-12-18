@@ -220,6 +220,24 @@ The e-commerce client in `MyParcelNL\Sdk\Client\Generated\EcommerceApi` still co
 
 `EnumFallback::setListener()` now gets only an unknown enum value of this client. The Jane clients keep an unknown value as the raw value, without a listener.
 
+### Changes between the v12 betas
+
+This chapter is for users of an earlier v12 beta. A user who upgrades from v11 can skip it. The release notes of each beta list every change.
+
+| Earlier v12 beta | This version |
+|------------------|--------------|
+| `Jane\EcommerceApi\Model\CommandEnvelope` | `Jane\EcommerceApi\Model\Command`, which `CommandReader::read()` returns. The fields are the same |
+| `Jane\EcommerceApi\Model\OrderBillingDetails`, the type of `Order::$billingDetails` | `Jane\EcommerceApi\Model\BillingDetails` |
+| `Jane\EcommerceApi\Model\PhysicalPropertiesHeight`, `PhysicalPropertiesLength` and `PhysicalPropertiesWidth`, the types of `PhysicalProperties::$height`, `$length` and `$width` | `Jane\EcommerceApi\Model\Dimension` |
+| `Jane\EcommerceApi\Model\ShipmentOptionsInsuranceAmount` and `ShipmentOptionsReturnContributionFeeAmount`, the types of `$amount` of `ShipmentOptionsInsurance` and `ShipmentOptionsReturnContributionFee` | `Jane\EcommerceApi\Model\Money` |
+| `Jane\EcommerceApi\Model\ProblemDetails`, `ProblemDetailsStatus` and `ProblemDetailsType` | Removed. No operation of the client returned them |
+| `Jane\EcommerceApi\Model\ConnectTokenPostResponse500` and `ConnectRefreshPostResponse500`, with their `Error` models | `Jane\EcommerceApi\Model\ConnectTokenPostJsonResponse500` and `ConnectRefreshPostJsonResponse500`, with their `Error` models |
+| A field of `Jane\EcommerceApi\Model\ShipmentOptions`, such as `$requiresSignature`, has no type, so you set it to a `stdClass`, an array or `true` | Each field has the type of its model. Set a shipment option to its model, such as `$options->requiresSignature = new ShipmentOptionsRequiresSignature()`. A `stdClass`, an array or `true` throws a `TypeError` |
+| `OrderShippingDeliveryOptions::$notifyOnDelivery` of `Jane\EcommerceApi\Model` has no type | It is an `OrderShippingDeliveryOptionsNotifyOnDelivery`. Set it to that model. Another value, such as `true`, throws a `TypeError` |
+| `ConnectStartConfig::$platform` and `$version` of `Jane\EcommerceApi\Model` are a `?string` | `$platform` is a `ConnectStartConfigPlatform` or a string. `$version` is a string with the default `'0.0.1'`. `null` throws a `TypeError` for both: do not set a field that has no value |
+| `CommandReader::read()` throws an `InvalidCommandException` for every value of another type than the spec has | It converts a scalar when PHP can do that without loss, such as `"2"` to `2` for `quantity`. A value that PHP cannot convert, and a number that loses its fraction, such as `2.5` for `quantity`, still throw |
+| The Jane e-commerce client sends a model without a check | It checks the model against the spec when the model goes out. A model that does not match the spec throws a `Jane\EcommerceApi\Runtime\Normalizer\ValidationException`, and nothing is sent |
+
 ## Upgrading to v11.2
 
 v11.2 renames generated models in the Ecommerce client. Code that uses them must change.

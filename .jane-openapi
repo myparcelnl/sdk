@@ -30,8 +30,8 @@ return [
             'namespace' => 'MyParcelNL\Sdk\Client\Generated\Jane\OrderApi',
             'directory' => __DIR__ . '/src/Client/Generated/Jane/OrderApi',
         ],
-        // A local copy of docs/api/openapi.yaml in mypadev/oauth-connect-library, because that spec is
-        // not hosted yet.
+        // A local copy of docs/api/openapi.yaml in mypadev/oauth-connect-library, at commit 532e63c0 of
+        // 2026-12-03, because that spec is not hosted yet.
         // @todo INT-2076: use the hosted spec, and remove openapi/specs/oauth-connect.yaml.
         __DIR__ . '/openapi/specs/oauth-connect.yaml' => [
             'namespace' => 'MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi',
