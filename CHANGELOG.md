@@ -3,6 +3,115 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [12.0.0-beta.12](https://github.com/myparcelnl/sdk/compare/v12.0.0-beta.11...v12.0.0-beta.12) (2026-12-18)
+
+### ⚠ BREAKING CHANGES
+
+* **api:** For users of an earlier v12 beta: after a read,
+`BillingDetails::$contact`, `OrderShippingRecipient::$contact` and
+`OrderShipping::$pickup` of `Jane\EcommerceApi\Model` hold a generated
+model in place of the decoded JSON value: read these fields as models.
+`$contribution` and `$insurance` of
+`Jane\CoreApiPrivate\Model\RefShippingRulesShipmentOptions` hold a
+`RefShippingRulesCurrencyAmountOneOf1`, and are not set when the API
+leaves the key out: check them with `isset()`.
+`PostConnectTokenBadRequestException::getProblemDetailsInvalidRequestSyntax()`
+returns the model of the `anyOf` branch of the answer, or a
+`ProblemDetailsInvalidRequestSyntax`: check the class of the result.
+`PostConnectRefreshBadRequestException` takes the model of the answer as
+its first constructor argument, and
+`getConnectRefreshPostResponse400AnyOf()` returns it.
+`Jane\EcommerceApi\Client::postWebhooksCommand()` is new and not for
+use: read a command with `CommandReader::read()`. See "Changes between
+the v12 betas" in `UPGRADE.md`.
+* **api:** The classes in
+`MyParcelNL\Sdk\Client\Generated\EcommerceApi` are removed: use
+`Jane\EcommerceApi` through `EcommerceApiFactory::make()`.
+`DpopMiddleware` and `EnumFallback` are removed without a replacement.
+The third constructor argument of `CommandRequestVerifier` and
+`JwksProvider`, two classes of the v12 betas, is a Symfony
+`HttpClientInterface` in place of a Guzzle `ClientInterface`. The SDK no
+longer requires `guzzlehttp/guzzle`, `psr/http-client` and
+`psr/http-message`: require them in your own `composer.json` when your
+code uses them. See "Removed classes" and "Changes between the v12
+betas" in `UPGRADE.md`.
+* **connect:** The third constructor argument of `ConnectService` is a
+Symfony `HttpClientInterface` in place of a Guzzle `ClientInterface`:
+pass a client from `Symfony\Component\HttpClient\HttpClient::create()`.
+`ConnectException::getResponseHeaders()` gives the header names in lower
+case, such as `dpop-nonce`. `ConnectTokenResponse::fromExchange()` and
+`fromRefresh()` take the decoded body as an array. See "Services" in
+`UPGRADE.md`.
+* **api:** `EcommerceApiFactory::make()` returns a
+`Jane\EcommerceApi\Client` in place of an `EcommerceApi\Api\DefaultApi`.
+Call `postWebhookOrder()` in place of `webhookOrdersPost()` and
+`postWebhookProduct()` in place of `webhookProductsPost()`. The
+`...Async()`, `...WithHttpInfo()` and `...AsyncWithHttpInfo()` methods
+have no replacement. Build orders with `Jane\EcommerceApi\Model\Order`
+and its public properties, and read the answer with
+`PushResultReader::read()`. For an order or a product that does not
+match the spec, `postWebhookOrder()` and `postWebhookProduct()` throw a
+`Jane\EcommerceApi\Runtime\Normalizer\ValidationException` and send
+nothing. `listInvalidProperties()` has no replacement. When MyParcel
+does not accept the call, `postWebhookOrder()` and
+`postWebhookProduct()` throw a generated exception from
+`Jane\EcommerceApi\Exception`, such as
+`PostWebhookOrderBadRequestException`, in place of an
+`EcommerceApi\ApiException`: catch
+`Jane\EcommerceApi\Exception\ApiException`. An answer with a status or a
+content type that the spec does not list for the push, such as a 3xx, a
+403, a 429 or a 502, throws a
+`Jane\EcommerceApi\Exception\BadResponseException`, which is such an
+`ApiException`. A connection error or a timeout throws a Symfony
+`TransportExceptionInterface` in place of an
+`EcommerceApi\ApiException`: catch it too. See "Order push" in
+`UPGRADE.md`.
+* **api:** The regenerated e-commerce client changes public models
+of the v12 betas. `CommandReader::read()` returns `Command` in place of
+`CommandEnvelope`. `Order::$billingDetails` is a `BillingDetails`, and
+`OrderBillingDetails` is removed. `PhysicalProperties::$height`,
+`$length` and `$width` are a `Dimension`, and
+`PhysicalPropertiesHeight`, `PhysicalPropertiesLength` and
+`PhysicalPropertiesWidth` are removed. The `$amount` of
+`ShipmentOptionsInsurance` and `ShipmentOptionsReturnContributionFee` is
+a `Money`, and `ShipmentOptionsInsuranceAmount` and
+`ShipmentOptionsReturnContributionFeeAmount` are removed.
+`ProblemDetails`, `ProblemDetailsStatus` and `ProblemDetailsType` are
+removed. `ConnectTokenPostResponse500` and
+`ConnectRefreshPostResponse500`, with their `Error` models, are now
+`ConnectTokenPostJsonResponse500` and
+`ConnectRefreshPostJsonResponse500`. Each field of `ShipmentOptions` has
+the type of its model: set a shipment option to its model, such as
+`$options->requiresSignature = new ShipmentOptionsRequiresSignature()`,
+because a `stdClass`, an array or `true` throws a `TypeError`.
+`OrderShippingDeliveryOptions::$notifyOnDelivery` is an
+`OrderShippingDeliveryOptionsNotifyOnDelivery`, and another value throws
+a `TypeError`. `ConnectStartConfig::$platform` is a
+`ConnectStartConfigPlatform` or a string, and `$version` is a string
+with the default `'0.0.1'`: `null` throws a `TypeError` for both. Use
+the new names in your types. See "Changes between the v12 betas" in
+`UPGRADE.md`.
+* **api:** The generated e-commerce client checks a model against
+the spec when the model goes out. A model that does not match the spec
+throws a `Jane\EcommerceApi\Runtime\Normalizer\ValidationException`, and
+nothing is sent: correct the model, or catch the exception.
+`CommandReader::read()` converts a scalar of another type to the type of
+the field when PHP can do that without loss, such as `"2"` to `2` for
+`quantity`, in place of an `InvalidCommandException`: check the value
+yourself when you need the exact type.
+
+### build
+
+* **api:** generate all Jane clients from one config ([#732](https://github.com/myparcelnl/sdk/issues/732)) ([f7efb8f](https://github.com/myparcelnl/sdk/commit/f7efb8f842b77872b6d41c86c0e64d9fe168e554))
+
+### :sparkles: New Features
+
+* **api:** build the contact and the pickup of an order with models ([#751](https://github.com/myparcelnl/sdk/issues/751)) ([a777006](https://github.com/myparcelnl/sdk/commit/a77700638f678b6f1de2f69fcd104aed223ef2b5)), closes [janephp#1180](https://github.com/myparcelnl/janephp/issues/1180) [#1182](https://github.com/myparcelnl/sdk/issues/1182) [#1186](https://github.com/myparcelnl/sdk/issues/1186) [janephp#1214](https://github.com/myparcelnl/janephp/issues/1214)
+* **api:** read plugin commands into the renamed Command model ([#733](https://github.com/myparcelnl/sdk/issues/733)) ([15ad743](https://github.com/myparcelnl/sdk/commit/15ad74345a7c9521d2f5851eed308a995acb3506))
+* **api:** remove the openapi-generator e-commerce client and Guzzle ([#742](https://github.com/myparcelnl/sdk/issues/742)) ([36cdf0e](https://github.com/myparcelnl/sdk/commit/36cdf0e879b8af8c861e9330db911cb308dffb1a))
+* **api:** return the Jane client from EcommerceApiFactory::make() ([#740](https://github.com/myparcelnl/sdk/issues/740)) ([4633dc9](https://github.com/myparcelnl/sdk/commit/4633dc9693051371985f7b803a9302692e660e56))
+* **connect:** take a Symfony HTTP client in ConnectService ([#741](https://github.com/myparcelnl/sdk/issues/741)) ([2d028a5](https://github.com/myparcelnl/sdk/commit/2d028a540cd101c93154260da37ee1ebc969adc2))
+
 ## [12.0.0-beta.11](https://github.com/myparcelnl/sdk/compare/v12.0.0-beta.10...v12.0.0-beta.11) (2026-12-02)
 
 ### :sparkles: New Features
