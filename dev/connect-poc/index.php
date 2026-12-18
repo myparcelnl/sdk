@@ -28,7 +28,7 @@ declare(strict_types=1);
  * 5. A route at the command endpoint you pass to start(), where MyParcel posts commands such as
  *    ORDER_SHIPMENTS. See receiveCommand().
  *
- * Once connected, EcommerceApiFactory gives you an API client that signs every call. See pushOrder().
+ * Once connected, EcommerceApiFactory gives you an API client that signs every secured call. See pushOrder().
  *
  * The file is in two halves. Everything down to connectExceptionFacts() is what your integration
  * does. Everything after that draws this page and is none of your concern.

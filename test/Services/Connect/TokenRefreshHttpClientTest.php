@@ -193,7 +193,7 @@ final class TokenRefreshHttpClientTest extends ConnectServiceTestCase
 
     public function testTheSecondAttemptCarriesAFreshTokenAndANewProof(): void
     {
-        $connect = new ConnectService($this->config(), $this->storage, $this->httpAnswering($this->refreshResponse()));
+        $connect = new ConnectService($this->config(), $this->storage, $this->answering($this->refreshResponse()));
         $client  = $this->clientWithDpop($this->mock([self::answer(401), self::answer(202)]), $connect);
 
         $client->request('POST', self::URI, self::DPOP_SCOPE + ['body' => self::ORDERS])->getStatusCode();
@@ -274,13 +274,13 @@ final class TokenRefreshHttpClientTest extends ConnectServiceTestCase
      * The client under test, on a mock that answers in order and records what went out.
      *
      * @param \Symfony\Component\HttpClient\Response\MockResponse[] $answers        What the e-commerce host answers.
-     * @param \GuzzleHttp\Psr7\Response[]                           $connectAnswers What /connect/refresh answers.
+     * @param \Symfony\Component\HttpClient\Response\MockResponse[] $connectAnswers What /connect/refresh answers.
      */
     private function client(array $answers, array $connectAnswers = []): TokenRefreshHttpClient
     {
         return new TokenRefreshHttpClient(
             $this->mock($answers),
-            new ConnectService($this->config(), $this->storage, $this->httpAnswering(...$connectAnswers))
+            new ConnectService($this->config(), $this->storage, $this->answering(...$connectAnswers))
         );
     }
 

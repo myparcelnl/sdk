@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace MyParcelNL\Sdk\Test\Services\Connect;
 
-use GuzzleHttp\Psr7\Response;
 use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\Normalizer\ValidationException;
 use MyParcelNL\Sdk\Exception\ConnectException;
 use MyParcelNL\Sdk\Services\Connect\ConnectService;
-use RuntimeException;
+use Symfony\Component\HttpClient\Response\MockResponse;
 use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 
 /**
@@ -22,11 +21,11 @@ class ConnectServiceTransportTest extends ConnectServiceTestCase
 
         $request = $this->request(0);
 
-        self::assertSame('POST', $request->getMethod());
-        self::assertSame(self::HOST . '/connect/token', (string) $request->getUri());
-        self::assertSame('application/json', $request->getHeaderLine('Content-Type'));
-        self::assertSame(['code' => self::CODE], json_decode((string) $request->getBody(), true));
-        self::assertNotSame('', $request->getHeaderLine('DPoP'));
+        self::assertSame('POST', $request['method']);
+        self::assertSame(self::HOST . '/connect/token', $request['url']);
+        self::assertSame('application/json', $this->header('content-type'));
+        self::assertSame(['code' => self::CODE], json_decode($request['options']['body'], true));
+        self::assertNotNull($this->header('dpop'));
     }
 
     public function testNeitherCallSendsAnAuthorizationHeader(): void
@@ -34,12 +33,12 @@ class ConnectServiceTransportTest extends ConnectServiceTestCase
         // Holding the key is the credential at both connect endpoints.
         $this->connect();
 
-        self::assertFalse($this->request(0)->hasHeader('Authorization'));
+        self::assertNull($this->header('authorization', 0));
 
         $this->seedConnectedShop();
         $this->service($this->refreshResponse())->refresh();
 
-        self::assertFalse($this->request(1)->hasHeader('Authorization'));
+        self::assertNull($this->header('authorization', 1));
     }
 
     public function testTheRefreshPostsNoBody(): void
@@ -50,9 +49,9 @@ class ConnectServiceTransportTest extends ConnectServiceTestCase
 
         $request = $this->request(0);
 
-        self::assertSame(self::HOST . '/connect/refresh', (string) $request->getUri());
-        self::assertFalse($request->hasHeader('Content-Type'));
-        self::assertSame('', (string) $request->getBody());
+        self::assertSame(self::HOST . '/connect/refresh', $request['url']);
+        self::assertNull($this->header('content-type'));
+        self::assertSame('', $request['options']['body'] ?? '');
     }
 
     public function testARepeatedNonceHeaderTakesTheFirstValue(): void
@@ -61,17 +60,13 @@ class ConnectServiceTransportTest extends ConnectServiceTestCase
         // flow into a permanent retry loop.
         $this->seedConnectedShop();
 
-        $this->service(new Response(
-            200,
-            ['DPoP-Nonce' => ['first', 'second'], 'Content-Type' => 'application/json'],
-            (string) json_encode([
-                'accessToken'      => $this->jwt(['cnf' => ['jkt' => self::THUMBPRINT]]),
-                'tokenType'        => 'DPoP',
-                'expiresIn'        => 3600,
-                'refreshExpiresIn' => 31536000,
-                'scope'            => 'integration',
-            ])
-        ))->refresh();
+        $this->service(self::jsonBody(200, [
+            'accessToken'      => $this->jwt(['cnf' => ['jkt' => self::THUMBPRINT]]),
+            'tokenType'        => 'DPoP',
+            'expiresIn'        => 3600,
+            'refreshExpiresIn' => 31536000,
+            'scope'            => 'integration',
+        ], ['DPoP-Nonce' => ['first', 'second']]))->refresh();
 
         self::assertSame('first', $this->storage->row('nonces')['dpopNonce']);
     }
@@ -81,7 +76,7 @@ class ConnectServiceTransportTest extends ConnectServiceTestCase
         $this->seedConnectedShop();
 
         try {
-            $this->service(new Response(200, ['Content-Type' => 'application/json'], 'not json'))->refresh();
+            $this->service(new MockResponse('not json', ['response_headers' => ['Content-Type' => 'application/json']]))->refresh();
             self::fail('expected a ConnectException');
         } catch (ConnectException $exception) {
             self::assertSame(200, $exception->getStatusCode(), 'it did reach MyParcel');
@@ -94,7 +89,7 @@ class ConnectServiceTransportTest extends ConnectServiceTestCase
         $this->seedConnectedShop();
 
         try {
-            $this->service(new Response(415, [], '<html>no</html>'))->refresh();
+            $this->service(new MockResponse('<html>no</html>', ['http_code' => 415]))->refresh();
             self::fail('expected a ConnectException');
         } catch (ConnectException $exception) {
             self::assertSame(415, $exception->getStatusCode());
@@ -122,10 +117,8 @@ class ConnectServiceTransportTest extends ConnectServiceTestCase
         // failures. The HTTP client raises them as a transport exception, without an answer.
         $this->seedConnectedShop();
 
-        $failure = new RuntimeException('Could not resolve host');
-
         try {
-            $this->service($failure)->refresh();
+            $this->service(new MockResponse('', ['error' => 'Could not resolve host']))->refresh();
             self::fail('expected a ConnectException');
         } catch (ConnectException $exception) {
             self::assertStringContainsString('Could not resolve host', $exception->getMessage());
@@ -176,7 +169,7 @@ class ConnectServiceTransportTest extends ConnectServiceTestCase
         $this->seedConnectedShop();
 
         try {
-            $this->service(new Response(200, ['Content-Type' => 'application/json'], '"a token"'))->refresh();
+            $this->service(new MockResponse('"a token"', ['response_headers' => ['Content-Type' => 'application/json']]))->refresh();
             self::fail('expected a ConnectException');
         } catch (ConnectException $exception) {
             self::assertSame(200, $exception->getStatusCode());
@@ -187,7 +180,7 @@ class ConnectServiceTransportTest extends ConnectServiceTestCase
     {
         $this->connect();
 
-        $sent = $this->request(0)->getHeaderLine('User-Agent');
+        $sent = (string) $this->header('user-agent');
 
         self::assertStringContainsString('MyParcelNL-SDK/', $sent);
         self::assertStringNotContainsString('OpenAPI-Generator', $sent, 'that names the generator, not us');
@@ -242,21 +235,21 @@ class ConnectServiceTransportTest extends ConnectServiceTestCase
 
         self::assertStringStartsWith(
             'MyParcelNL-WooCommerce/5.1.0 MyParcelNL-SDK/',
-            $this->request(0)->getHeaderLine('User-Agent')
+            (string) $this->header('user-agent')
         );
     }
 
     /**
      * A service whose HTTP client gives the body of an answer only once.
      *
-     * @param mixed ...$answers The answers, as `httpAnswering()` takes them.
+     * @param MockResponse ...$answers The answers, as `answering()` takes them.
      */
-    private function unbufferedService(...$answers): ConnectService
+    private function unbufferedService(MockResponse ...$answers): ConnectService
     {
         return new ConnectService(
             $this->config(),
             $this->storage,
-            $this->httpAnswering(...$answers)->withOptions(['buffer' => false])
+            $this->answering(...$answers)->withOptions(['buffer' => false])
         );
     }
 }
