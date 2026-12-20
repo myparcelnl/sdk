@@ -94,9 +94,10 @@ class SplitStreet
 
         $regex = ValidateStreet::getStreetRegexByCountry($local, $destination);
 
-        if ($destination === CountryCodes::CC_BE) {
-            preg_match(ValidateStreet::SPLIT_STREET_REGEX_BE, $fullStreet, $matches);
-
+        if (
+            $destination === CountryCodes::CC_BE
+            && preg_match(ValidateStreet::SPLIT_STREET_REGEX_BE, $fullStreet, $matches)
+        ) {
             if (in_array($matches['box_separator'], self::BOX_SEPARATOR)) {
                 $matches['box_separator'] = self::BOX_NL;
             }
@@ -109,7 +110,7 @@ class SplitStreet
                     $matches['box_separator'],
                     $matches['box_number'],
                     $matches['number_suffix'],
-                ])
+                ], 'strlen')
             );
 
             // When a character is present at BOX_SEPARATOR_BY_REGEX and followed by a number, it must be replaced by bus

@@ -37,6 +37,32 @@ class SplitStreetTest extends TestCase
         $this->assertInstanceOf(FullStreet::class, $result);
     }
 
+    public function testSplitStreetBeKeepsBoxZero(): void
+    {
+        $street = 'Kerkstraat 12 bus 0';
+        $local = SplitStreet::splitStreet($street, CountryCodes::CC_BE, CountryCodes::CC_BE);
+        $fromNl = SplitStreet::splitStreet($street, CountryCodes::CC_NL, CountryCodes::CC_BE);
+
+        $this->assertSame('0', $local->getBoxNumber());
+        $this->assertSame($street, $fromNl->getStreet());
+    }
+
+    public function testSplitStreetBeWithoutNumber(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid full street supplied: Kerkstraat');
+
+        SplitStreet::splitStreet('Kerkstraat', CountryCodes::CC_BE, CountryCodes::CC_BE);
+    }
+
+    public function testSplitStreetNlToBeWithoutNumber(): void
+    {
+        $result = SplitStreet::splitStreet('Kerkstraat', CountryCodes::CC_NL, CountryCodes::CC_BE);
+
+        $this->assertSame('Kerkstraat', $result->getStreet());
+        $this->assertNull($result->getNumber());
+    }
+
     public function testSplitStreetOtherCountryReturnsFull(): void
     {
         $result = SplitStreet::splitStreet('Hauptstraße 1', 'DE', 'DE');
