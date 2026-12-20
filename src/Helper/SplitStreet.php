@@ -110,7 +110,7 @@ class SplitStreet
                     $matches['box_separator'],
                     $matches['box_number'],
                     $matches['number_suffix'],
-                ])
+                ], 'strlen')
             );
 
             // When a character is present at BOX_SEPARATOR_BY_REGEX and followed by a number, it must be replaced by bus
