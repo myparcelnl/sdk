@@ -299,8 +299,8 @@ class CreateOrderFromShippablePackagesAnyOf1 implements ModelInterface, ArrayAcc
             $invalidProperties[] = "invalid value for 'shop_id', the character length must be bigger than or equal to 1.";
         }
 
-        if (!is_null($this->container['customer_reference']) && (mb_strlen($this->container['customer_reference']) > 100)) {
-            $invalidProperties[] = "invalid value for 'customer_reference', the character length must be smaller than or equal to 100.";
+        if (!is_null($this->container['customer_reference']) && (mb_strlen($this->container['customer_reference']) > 255)) {
+            $invalidProperties[] = "invalid value for 'customer_reference', the character length must be smaller than or equal to 255.";
         }
 
         if (!is_null($this->container['customer_reference']) && (mb_strlen($this->container['customer_reference']) < 1)) {
@@ -381,8 +381,8 @@ class CreateOrderFromShippablePackagesAnyOf1 implements ModelInterface, ArrayAcc
         if (is_null($customer_reference)) {
             throw new \InvalidArgumentException('non-nullable customer_reference cannot be null');
         }
-        if ((mb_strlen($customer_reference) > 100)) {
-            throw new \InvalidArgumentException('invalid length for $customer_reference when calling CreateOrderFromShippablePackagesAnyOf1., must be smaller than or equal to 100.');
+        if ((mb_strlen($customer_reference) > 255)) {
+            throw new \InvalidArgumentException('invalid length for $customer_reference when calling CreateOrderFromShippablePackagesAnyOf1., must be smaller than or equal to 255.');
         }
         if ((mb_strlen($customer_reference) < 1)) {
             throw new \InvalidArgumentException('invalid length for $customer_reference when calling CreateOrderFromShippablePackagesAnyOf1., must be bigger than or equal to 1.');
