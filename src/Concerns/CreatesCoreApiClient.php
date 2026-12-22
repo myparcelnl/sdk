@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace MyParcelNL\Sdk\Concerns;
 
 use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Client;
-use MyParcelNL\Sdk\Services\CoreApi\ShipmentApiFactory;
+use MyParcelNL\Sdk\Services\CoreApi\CoreApiFactory;
 
 /**
  * Gives a service the Core API client that it was given, or one that it creates on the first request.
@@ -24,9 +24,9 @@ trait CreatesCoreApiClient
      * Create the service with an API key, or with a client that keeps its own User-Agent.
      *
      * @param string|null $apiKey The API key of the client that the first request creates. Without one,
-     *                            `ShipmentApiFactory` reads `API_KEY`, `API_KEY_NL` or `API_KEY_BE`.
+     *                            `CoreApiFactory` reads `API_KEY`, `API_KEY_NL` or `API_KEY_BE`.
      * @param Client|null $api    A client with its own API key, host, headers or User-Agent, such as one
-     *                            from `ShipmentApiFactory`. With a client, `$apiKey` and `$host` are not used.
+     *                            from `CoreApiFactory`. With a client, `$apiKey` and `$host` are not used.
      * @param string|null $host   The host of the client that the first request creates.
      */
     public function __construct(?string $apiKey = null, ?Client $api = null, ?string $host = null)
@@ -42,7 +42,7 @@ trait CreatesCoreApiClient
      */
     private function api(): Client
     {
-        return $this->api ??= ShipmentApiFactory::make($this->apiKey, $this->host, $this->getUserAgentHeader());
+        return $this->api ??= CoreApiFactory::make($this->apiKey, $this->host, $this->getUserAgentHeader());
     }
 
     /**

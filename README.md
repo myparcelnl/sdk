@@ -397,9 +397,9 @@ method. A Jane model has public properties, and an enum of the spec is a PHP enu
 
 ```php
 use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefTypesCarrier;
-use MyParcelNL\Sdk\Services\CoreApi\ShipmentApiFactory;
+use MyParcelNL\Sdk\Services\CoreApi\CoreApiFactory;
 
-$client   = ShipmentApiFactory::make('your-api-key');
+$client   = CoreApiFactory::make('your-api-key');
 $response = $client->getShipments(queryParameters: ['reference_identifier' => 'order-1001']);
 
 foreach ($response->data->shipments as $shipment) {
@@ -407,7 +407,7 @@ foreach ($response->data->shipments as $shipment) {
 }
 ```
 
-`IamApiFactory::make()` builds the IAM client. The client of `ShipmentApiFactory::make()` also has the methods for the
+`IamApiFactory::make()` builds the IAM client. The client of `CoreApiFactory::make()` also has the methods for the
 webhook endpoints, such as `getWebhookSubscriptions()`. `EcommerceApiFactory::make()` builds the e-commerce client for a connected shop. The SDK has no factory for the private Core API client and the Order API client. [UPGRADE.md](UPGRADE.md) lists the
 differences with the openapi-generator clients of v11.
 
