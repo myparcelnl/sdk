@@ -1,7 +1,7 @@
 <?php
 
-// Jane config for all generated clients: the Core API, the private Core API, the IAM API, the Order
-// API and the e-commerce API.
+// Jane config for all generated clients: the Core API, the private Core API, the IAM API, the address
+// API, the Order API and the e-commerce API.
 // Jane applies the top-level options to every spec in 'mapping'. In a 'mapping' entry, Jane reads only
 // 'namespace', 'directory' and the endpoint options, such as 'whitelisted-paths'.
 // `Jane` stays in the namespace, so a client of another generator can live next to it later.
@@ -11,8 +11,11 @@
 // Jane 8.2.0 of 2026-12-14 has these fixes, but a client that it generates does not validate a
 // `oneOf` model below the first level when it sends it (janephp#1214). An example is the contact in
 // the billing details of an order. A client that the pin generates validates it.
-// @todo INT-2509: go back to a version constraint when a Jane release has the fix for janephp#1214,
-// and generate all clients again.
+// The address API client is generated with the fix of janephp#1216, which the pin does not have. Do
+// not commit an address API client that the pin generates: a search result of most countries is then
+// an array, not an `AddressInternational`.
+// @todo INT-2509: go back to a version constraint when a Jane release has the fixes for janephp#1214
+// and janephp#1216, and generate all clients again.
 
 return [
     'mapping' => [
@@ -30,6 +33,10 @@ return [
         'https://iam.api.myparcel.nl/openapi.json' => [
             'namespace' => 'MyParcelNL\Sdk\Client\Generated\Jane\IamApi',
             'directory' => __DIR__ . '/src/Client/Generated/Jane/IamApi',
+        ],
+        'https://address.api.myparcel.nl/openapi.json' => [
+            'namespace' => 'MyParcelNL\Sdk\Client\Generated\Jane\AddressApi',
+            'directory' => __DIR__ . '/src/Client/Generated/Jane/AddressApi',
         ],
         // No SDK code uses the Order API. The PDK and the Magento plugin use some of its models.
         // Jane always generates the client too.
