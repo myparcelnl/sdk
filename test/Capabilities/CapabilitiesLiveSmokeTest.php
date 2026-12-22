@@ -38,9 +38,8 @@ final class CapabilitiesLiveSmokeTest extends TestCase
         $host = self::liveApiHost();
 
         // Skip if no API key is present
-        $hasAnyKey = getenv('API_KEY') || getenv('API_KEY_NL') || getenv('API_KEY_BE');
-        if (! $hasAnyKey) {
-            $this->markTestSkipped('Skipping live smoke tests: no API key found in env (API_KEY / API_KEY_NL / API_KEY_BE).');
+        if (! getenv('API_KEY')) {
+            $this->markTestSkipped('Skipping live smoke tests: no API key found in env (API_KEY).');
         }
 
         $this->service = new CapabilitiesService(
