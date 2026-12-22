@@ -49,7 +49,7 @@ class CapabilitiesPostCapabilitiesRequestV1DataCapabilitiesItemPickupNormalizer 
             $dataArray['location_type'] = $data->locationType instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentLocationType ? $data->locationType->value : $data->locationType;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CapabilitiesPostCapabilitiesRequestV1DataCapabilitiesItemPickupConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CapabilitiesPostCapabilitiesRequestV1DataCapabilitiesItemPickupConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CapabilitiesPostCapabilitiesRequestV1DataCapabilitiesItemPickupConstraint()));
         }
         return $dataArray;
     }

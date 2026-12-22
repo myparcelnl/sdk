@@ -139,7 +139,15 @@ class ShipmentDefsTrackTraceNormalizer implements DenormalizerInterface, Normali
             $object->deliveryMoment = null;
         }
         if (\array_key_exists('signature', $data) && $data['signature'] !== null) {
-            $object->signature = $data['signature'];
+            $value_5 = $data['signature'];
+            if (is_null($data['signature'])) {
+                $value_5 = $data['signature'];
+            } elseif (is_string($data['signature'])) {
+                $value_5 = $data['signature'];
+            } elseif (is_array($data['signature']) and \array_key_exists('content', $data['signature']) and \array_key_exists('content_type', $data['signature'])) {
+                $value_5 = $this->denormalizer->denormalize($data['signature'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsTrackTraceProofOfDeliveryAnyOf2::class, 'json', $context);
+            }
+            $object->signature = $value_5;
         }
         elseif (\array_key_exists('signature', $data)) {
             $object->signature = null;
@@ -148,13 +156,13 @@ class ShipmentDefsTrackTraceNormalizer implements DenormalizerInterface, Normali
             $object->returnable = $data['returnable'];
         }
         if (\array_key_exists('last_mile_carrier_name', $data) && $data['last_mile_carrier_name'] !== null) {
-            $value_5 = $data['last_mile_carrier_name'];
+            $value_6 = $data['last_mile_carrier_name'];
             if (is_string($data['last_mile_carrier_name'])) {
-                $value_5 = $data['last_mile_carrier_name'];
+                $value_6 = $data['last_mile_carrier_name'];
             } elseif (is_null($data['last_mile_carrier_name'])) {
-                $value_5 = $data['last_mile_carrier_name'];
+                $value_6 = $data['last_mile_carrier_name'];
             }
-            $object->lastMileCarrierName = $value_5;
+            $object->lastMileCarrierName = $value_6;
         }
         elseif (\array_key_exists('last_mile_carrier_name', $data)) {
             $object->lastMileCarrierName = null;
@@ -254,22 +262,31 @@ class ShipmentDefsTrackTraceNormalizer implements DenormalizerInterface, Normali
             $dataArray['delivery_moment'] = \is_iterable($normalized_8) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_8) : $normalized_8;
         }
         if (array_key_exists('signature', get_object_vars($data))) {
-            $dataArray['signature'] = $data->signature;
+            $value_5 = $data->signature;
+            if (is_null($data->signature)) {
+                $value_5 = $data->signature;
+            } elseif (is_string($data->signature)) {
+                $value_5 = $data->signature;
+            } elseif (is_object($data->signature)) {
+                $normalized_9 = $this->normalizer->normalize($data->signature, 'json', $context);
+                $value_5 = \is_iterable($normalized_9) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_9) : $normalized_9;
+            }
+            $dataArray['signature'] = $value_5;
         }
         if (array_key_exists('returnable', get_object_vars($data))) {
             $dataArray['returnable'] = $data->returnable;
         }
         if (array_key_exists('lastMileCarrierName', get_object_vars($data))) {
-            $value_5 = $data->lastMileCarrierName;
+            $value_6 = $data->lastMileCarrierName;
             if (is_string($data->lastMileCarrierName)) {
-                $value_5 = $data->lastMileCarrierName;
+                $value_6 = $data->lastMileCarrierName;
             } elseif (is_null($data->lastMileCarrierName)) {
-                $value_5 = $data->lastMileCarrierName;
+                $value_6 = $data->lastMileCarrierName;
             }
-            $dataArray['last_mile_carrier_name'] = $value_5;
+            $dataArray['last_mile_carrier_name'] = $value_6;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsTrackTraceConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsTrackTraceConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsTrackTraceConstraint()));
         }
         return $dataArray;
     }

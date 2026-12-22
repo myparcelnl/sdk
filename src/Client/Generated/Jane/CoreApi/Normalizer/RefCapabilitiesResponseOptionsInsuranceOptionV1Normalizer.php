@@ -135,7 +135,7 @@ class RefCapabilitiesResponseOptionsInsuranceOptionV1Normalizer implements Denor
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesResponseOptionsInsuranceOptionV1Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesResponseOptionsInsuranceOptionV1Constraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesResponseOptionsInsuranceOptionV1Constraint()));
         }
         return $dataArray;
     }

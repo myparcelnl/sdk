@@ -169,7 +169,7 @@ class ShipmentResponsesDropOffPointDefinitionsOpeningHoursNormalizer implements 
             $dataArray['sunday'] = $values_6;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDropOffPointDefinitionsOpeningHoursConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDropOffPointDefinitionsOpeningHoursConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDropOffPointDefinitionsOpeningHoursConstraint()));
         }
         return $dataArray;
     }

@@ -73,6 +73,9 @@ class RefCapabilitiesResponseCapabilityV2Normalizer implements DenormalizerInter
         if (\array_key_exists('collo', $data)) {
             $object->collo = $this->denormalizer->denormalize($data['collo'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefCapabilitiesResponseCollo::class, 'json', $context);
         }
+        if (\array_key_exists('incoterms', $data)) {
+            $object->incoterms = $this->denormalizer->denormalize($data['incoterms'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefCapabilitiesResponseIncotermsIncoterms::class, 'json', $context);
+        }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
@@ -118,8 +121,12 @@ class RefCapabilitiesResponseCapabilityV2Normalizer implements DenormalizerInter
             $normalized_3 = $this->normalizer->normalize($data->collo, 'json', $context);
             $dataArray['collo'] = \is_iterable($normalized_3) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
+        if (array_key_exists('incoterms', get_object_vars($data))) {
+            $normalized_4 = $data->incoterms === null ? null : $this->normalizer->normalize($data->incoterms, 'json', $context);
+            $dataArray['incoterms'] = \is_iterable($normalized_4) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_4) : $normalized_4;
+        }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesResponseCapabilityV2Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesResponseCapabilityV2Constraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesResponseCapabilityV2Constraint()));
         }
         return $dataArray;
     }

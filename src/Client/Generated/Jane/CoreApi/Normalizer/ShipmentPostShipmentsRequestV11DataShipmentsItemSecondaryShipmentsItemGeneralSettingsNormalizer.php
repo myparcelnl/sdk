@@ -49,7 +49,7 @@ class ShipmentPostShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemGene
             $dataArray['save_recipient_address'] = $data->saveRecipientAddress instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentPostShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemGeneralSettingsSaveRecipientAddress ? $data->saveRecipientAddress->value : $data->saveRecipientAddress;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemGeneralSettingsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemGeneralSettingsConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemGeneralSettingsConstraint()));
         }
         return $dataArray;
     }

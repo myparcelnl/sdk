@@ -49,7 +49,7 @@ class ShipmentPostShipmentsRequestDataShipmentsItemMultiColliNormalizer implemen
             $dataArray['amount'] = $data->amount;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostShipmentsRequestDataShipmentsItemMultiColliConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostShipmentsRequestDataShipmentsItemMultiColliConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostShipmentsRequestDataShipmentsItemMultiColliConstraint()));
         }
         return $dataArray;
     }

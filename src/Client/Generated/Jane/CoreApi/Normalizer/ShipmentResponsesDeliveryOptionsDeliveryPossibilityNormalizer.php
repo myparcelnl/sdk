@@ -125,7 +125,7 @@ class ShipmentResponsesDeliveryOptionsDeliveryPossibilityNormalizer implements D
             $dataArray['label_type'] = $data->labelType;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDeliveryOptionsDeliveryPossibilityConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDeliveryOptionsDeliveryPossibilityConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDeliveryOptionsDeliveryPossibilityConstraint()));
         }
         return $dataArray;
     }

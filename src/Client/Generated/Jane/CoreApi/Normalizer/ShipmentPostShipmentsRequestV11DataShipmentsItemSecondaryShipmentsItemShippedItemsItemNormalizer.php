@@ -67,7 +67,7 @@ class ShipmentPostShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemShip
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemShippedItemsItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemShippedItemsItemConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemShippedItemsItemConstraint()));
         }
         return $dataArray;
     }

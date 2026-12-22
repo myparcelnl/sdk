@@ -8,10 +8,12 @@ class GetTrackTracesByIds extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\
     protected $accept;
     /**
      * Get detailed Track & Trace information for one or more shipments.
-     * @param mixed $ids One or more shipment IDs. Separate multiple shipment IDs using `;`.
+     * @param mixed $ids One or more shipment IDs. Separate multiple IDs with `;` or `,`, such as `1;2` or `1,2`.
      * @param array{
      *    "sort"?: string, //Sort order. Defaults to `desc`.
-     *    "extra_info"?: string, //Enables extra info in the response that is not included by default for performance reasons.
+     *    "extra_info"?: string|array, //Enables extra info in the response that is not included by default for performance reasons. Give one value, a
+     *                                 //`;`-separated list such as `delivery_moment;signature`, or a `,`-separated list such as
+     *                                 //`delivery_moment,signature`. The `signature` is only included for authorized requests.
      * } $queryParameters
      * @param array{
      *    "User-Agent"?: string, //To give us insight into where requests come from and API documentation usage, you should send a `User-Agent` header with all your requests. This header should include information about your integration, the CMS/platform and the backend you are using.
@@ -32,7 +34,7 @@ class GetTrackTracesByIds extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\
     }
     public function getUri(): string
     {
-        return str_replace(['{ids}'], [rawurlencode((string) $this->ids)], '/tracktraces/{ids}');
+        return str_replace(['{ids}'], [$this->encodePathStyledValue('ids', $this->ids)], '/tracktraces/{ids}');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -51,7 +53,7 @@ class GetTrackTracesByIds extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\
         $optionsResolver->setDefined(['sort', 'extra_info']);
         $optionsResolver->setRequired([]);
         $optionsResolver->setDefaults([]);
-        $optionsResolver->addAllowedTypes('extra_info', ['string']);
+        $optionsResolver->addAllowedTypes('extra_info', ['string', 'array']);
         return $optionsResolver;
     }
     protected function getHeadersOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
@@ -62,6 +64,10 @@ class GetTrackTracesByIds extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\
         $optionsResolver->setDefaults([]);
         $optionsResolver->addAllowedTypes('User-Agent', ['string']);
         return $optionsResolver;
+    }
+    protected function getQueryStyles(): array
+    {
+        return ['extra_info' => ['style' => 'form', 'explode' => false]];
     }
     /**
      * {@inheritdoc}

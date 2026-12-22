@@ -60,7 +60,7 @@ class ShipmentPostReturnShipmentsRequestDataReturnShipmentsItemGeneralSettingsNo
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostReturnShipmentsRequestDataReturnShipmentsItemGeneralSettingsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostReturnShipmentsRequestDataReturnShipmentsItemGeneralSettingsConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostReturnShipmentsRequestDataReturnShipmentsItemGeneralSettingsConstraint()));
         }
         return $dataArray;
     }

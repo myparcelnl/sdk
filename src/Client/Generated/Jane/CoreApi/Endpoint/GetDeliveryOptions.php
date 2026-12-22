@@ -21,14 +21,16 @@ class GetDeliveryOptions extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\R
      *    "city"?: string, //Only available for carriers Bpost and DPD. This can be used to narrow the search results for locations outside NL.
      *    "street"?: string, //This can be used to narrow the search results for locations outside NL.
      *    "platform"?: string, //The platform where you want the data from.
-     *    "shop_id"?: mixed,
+     *    "shop_id"?: int, //The ID of one shop.
      *    "carrier"?: string,
      *    "delivery_date"?: string, //The date on which the package has to be delivered.
      *    "delivery_time"?: string, //The time on which a package has to be delivered.
      *                              //> __Note__: This is only an indication of time the package will be
      *                              //>           delivered on the selected date.
      *    "cutoff_time"?: string, //This option allows the **Merchant** to indicate the latest cutoff time before which a consumer order will still be picked, packed and dispatched on the same/first set drop-off day, taking into account the drop-off delay. Default time is 15:30. For example, if cutoff time is 15:30, Monday is a delivery day and there's no delivery delay; all orders placed Monday before 15:30 will be dropped of at PostNL on that same Monday in time for the Monday collection.
-     *    "dropoff_days"?: string, //This options allows the **Merchant** to set the days she normally goes to PostNL to hand in her parcels. By default Saturday and Sunday are excluded.
+     *    "dropoff_days"?: string|array, //This options allows the **Merchant** to set the days she normally goes to PostNL to hand in her parcels. By default Saturday and Sunday are excluded.
+     *                                   //
+     *                                   //Give one weekday digit, a `;`-separated list such as `1;2;3`, or a `,`-separated list such as `1,2,3`.
      *    "monday_delivery"?: mixed, //Monday delivery is only possible when the package is delivered before
      *                               //15.00 on Saturday at the designated PostNL locations.
      *                               //> __Note__: To activate Monday delivery, value 6 must be given with
@@ -37,10 +39,11 @@ class GetDeliveryOptions extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\R
      *                               //> so that Monday will be shown.
      *    "dropoff_delay"?: int, //This options allows the **Merchant** to set the number of days it takes them to pick, pack and hand in their parcels at the carrier when ordered before the cutoff time. The default value is 0.
      *    "deliverydays_window"?: int, //This options allows the Merchant to set the number of days into the future for which they want to show their consumers delivery options. For example, if set to 3 in their check-out, a consumer ordering on Monday will see possible delivery options for Tuesday, Wednesday and Thursday (provided there is no drop-off delay, it's before the cutoff time, and they go to PostNL on Mondays).
-     *    "exclude_delivery_type"?: string, //Exclude shipments with a specific delivery type. This parameter can be used multiple times to exclude multiple delivery types. The string `null` is treated as if the parameter were omitted.
+     *    "exclude_delivery_type"?: string|array, //Exclude shipments with a specific delivery type. Give one delivery type, a `;`-separated list such as `1;3`,
+     *                                            //or a `,`-separated list such as `1,3`. The string `null` is treated as if the parameter were omitted.
      *    "exclude_parcel_lockers"?: mixed, //This option allows to filter out pickup locations that are parcel lockers.
-     *    "latitude"?: int, //This provides the ability to search locations through the coordinates. If only latitude is provided without longitude, it will be ignored.
-     *    "longitude"?: int, //This provides the ability to search locations through the coordinates. If only longitude is provided without latitude, it will be ignored.
+     *    "latitude"?: int|string, //This provides the ability to search locations through the coordinates. If only latitude is provided without longitude, it will be ignored.
+     *    "longitude"?: int|string, //This provides the ability to search locations through the coordinates. If only longitude is provided without latitude, it will be ignored.
      *    "package_type"?: string, //Package type to get the delivery options for. When omitted a
      *                             //carrier-specific default is used.
      *    "weight"?: int, //Weight in grams. Used to determine which package types and delivery
@@ -50,8 +53,8 @@ class GetDeliveryOptions extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\R
      *                                 //support it.
      *    "saturday_delivery"?: mixed, //Include Saturday delivery options. Only available for carriers that
      *                                 //support it.
-     *    "include"?: string, //Semicolon-separated list of related resources to include in the response.
-     *                        //Currently only `price` is supported.
+     *    "include"?: string|array, //Related resources to include in the response. Currently only `price` is supported.
+     *                              //Give one value, a `;`-separated list, or a `,`-separated list.
      *    "shipment_id"?: int, //Identifier of an existing shipment to base the delivery options on.
      *                         //Used by carriers such as UPS and bol.com.
      * } $queryParameters
@@ -94,22 +97,27 @@ class GetDeliveryOptions extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\R
         $optionsResolver->addAllowedTypes('city', ['string', 'null']);
         $optionsResolver->addAllowedTypes('street', ['string', 'null']);
         $optionsResolver->addAllowedTypes('platform', ['string', 'null']);
+        $optionsResolver->addAllowedTypes('shop_id', ['int', 'null']);
         $optionsResolver->addAllowedTypes('carrier', ['string', 'null']);
         $optionsResolver->addAllowedTypes('delivery_date', ['string', 'null']);
         $optionsResolver->addAllowedTypes('delivery_time', ['string', 'null']);
         $optionsResolver->addAllowedTypes('cutoff_time', ['string', 'null']);
-        $optionsResolver->addAllowedTypes('dropoff_days', ['string', 'null']);
+        $optionsResolver->addAllowedTypes('dropoff_days', ['string', 'array', 'null']);
         $optionsResolver->addAllowedTypes('dropoff_delay', ['int', 'null']);
         $optionsResolver->addAllowedTypes('deliverydays_window', ['int', 'null']);
-        $optionsResolver->addAllowedTypes('exclude_delivery_type', ['string']);
-        $optionsResolver->addAllowedTypes('latitude', ['int', 'null']);
-        $optionsResolver->addAllowedTypes('longitude', ['int', 'null']);
+        $optionsResolver->addAllowedTypes('exclude_delivery_type', ['string', 'array']);
+        $optionsResolver->addAllowedTypes('latitude', ['int', 'string', 'null']);
+        $optionsResolver->addAllowedTypes('longitude', ['int', 'string', 'null']);
         $optionsResolver->addAllowedTypes('package_type', ['string']);
         $optionsResolver->addAllowedTypes('weight', ['int', 'null']);
         $optionsResolver->addAllowedTypes('delivery_type', ['string']);
-        $optionsResolver->addAllowedTypes('include', ['string', 'null']);
+        $optionsResolver->addAllowedTypes('include', ['string', 'array', 'null']);
         $optionsResolver->addAllowedTypes('shipment_id', ['int']);
         return $optionsResolver;
+    }
+    protected function getQueryStyles(): array
+    {
+        return ['dropoff_days' => ['style' => 'form', 'explode' => false], 'exclude_delivery_type' => ['style' => 'form', 'explode' => false], 'include' => ['style' => 'form', 'explode' => false]];
     }
     /**
      * {@inheritdoc}

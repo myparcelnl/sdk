@@ -87,7 +87,7 @@ class ShipmentResponsesDropOffPointDefinitionsTimeframeNormalizer implements Den
             $dataArray['end'] = $value_1;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDropOffPointDefinitionsTimeframeConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDropOffPointDefinitionsTimeframeConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDropOffPointDefinitionsTimeframeConstraint()));
         }
         return $dataArray;
     }

@@ -70,7 +70,7 @@ class CommonDefsPriceNormalizer implements DenormalizerInterface, NormalizerInte
             $dataArray['currency'] = $data->currency instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonDefsPriceCurrency ? $data->currency->value : $data->currency;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonDefsPriceConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonDefsPriceConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonDefsPriceConstraint()));
         }
         return $dataArray;
     }

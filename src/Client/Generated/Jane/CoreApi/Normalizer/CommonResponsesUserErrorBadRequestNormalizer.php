@@ -93,7 +93,7 @@ class CommonResponsesUserErrorBadRequestNormalizer implements DenormalizerInterf
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonResponsesUserErrorBadRequestConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonResponsesUserErrorBadRequestConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonResponsesUserErrorBadRequestConstraint()));
         }
         return $dataArray;
     }

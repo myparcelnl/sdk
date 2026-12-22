@@ -14,7 +14,7 @@ class GetDropOffPoints extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Run
      *    "cc"?: string, //The country code for which to fetch the delivery options.
      *    "limit"?: int, //Limit the number of resources returned.
      *    "carrier_id"?: string,
-     *    "shop_id"?: mixed,
+     *    "shop_id"?: int, //The ID of one shop.
      *    "reference"?: string, //Filter by `reference`.
      *    "location_name"?: string, //Filter by location name.
      *    "external_identifier"?: string,
@@ -22,8 +22,8 @@ class GetDropOffPoints extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Run
      *    "cut_off_time"?: string,
      *    "min_cut_off_time"?: string,
      *    "max_cut_off_time"?: string,
-     *    "latitude"?: int, //This provides the ability to search locations through the coordinates. If only latitude is provided without longitude, it will be ignored.
-     *    "longitude"?: int, //This provides the ability to search locations through the coordinates. If only longitude is provided without latitude, it will be ignored.
+     *    "latitude"?: int|string, //This provides the ability to search locations through the coordinates. If only latitude is provided without longitude, it will be ignored.
+     *    "longitude"?: int|string, //This provides the ability to search locations through the coordinates. If only longitude is provided without latitude, it will be ignored.
      *    "exclude_parcel_lockers"?: mixed, //This option allows to filter out pickup locations that are parcel lockers.
      * } $queryParameters
      * @param array{
@@ -69,6 +69,7 @@ class GetDropOffPoints extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Run
         $optionsResolver->addAllowedTypes('cc', ['string', 'null']);
         $optionsResolver->addAllowedTypes('limit', ['int', 'null']);
         $optionsResolver->addAllowedTypes('carrier_id', ['string', 'null']);
+        $optionsResolver->addAllowedTypes('shop_id', ['int', 'null']);
         $optionsResolver->addAllowedTypes('reference', ['string', 'null']);
         $optionsResolver->addAllowedTypes('location_name', ['string', 'null']);
         $optionsResolver->addAllowedTypes('external_identifier', ['string', 'null']);
@@ -76,8 +77,8 @@ class GetDropOffPoints extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Run
         $optionsResolver->addAllowedTypes('cut_off_time', ['string', 'null']);
         $optionsResolver->addAllowedTypes('min_cut_off_time', ['string', 'null']);
         $optionsResolver->addAllowedTypes('max_cut_off_time', ['string', 'null']);
-        $optionsResolver->addAllowedTypes('latitude', ['int', 'null']);
-        $optionsResolver->addAllowedTypes('longitude', ['int', 'null']);
+        $optionsResolver->addAllowedTypes('latitude', ['int', 'string', 'null']);
+        $optionsResolver->addAllowedTypes('longitude', ['int', 'string', 'null']);
         return $optionsResolver;
     }
     protected function getHeadersOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver

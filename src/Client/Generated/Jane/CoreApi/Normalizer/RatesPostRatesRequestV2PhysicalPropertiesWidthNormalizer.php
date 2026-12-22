@@ -55,7 +55,7 @@ class RatesPostRatesRequestV2PhysicalPropertiesWidthNormalizer implements Denorm
             $dataArray['unit'] = $data->unit instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RatesPostRatesRequestV2PhysicalPropertiesWidthUnit ? $data->unit->value : $data->unit;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RatesPostRatesRequestV2PhysicalPropertiesWidthConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RatesPostRatesRequestV2PhysicalPropertiesWidthConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RatesPostRatesRequestV2PhysicalPropertiesWidthConstraint()));
         }
         return $dataArray;
     }

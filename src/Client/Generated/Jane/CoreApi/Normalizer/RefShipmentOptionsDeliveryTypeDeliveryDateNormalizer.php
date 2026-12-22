@@ -76,7 +76,7 @@ class RefShipmentOptionsDeliveryTypeDeliveryDateNormalizer implements Denormaliz
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefShipmentOptionsDeliveryTypeDeliveryDateConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefShipmentOptionsDeliveryTypeDeliveryDateConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefShipmentOptionsDeliveryTypeDeliveryDateConstraint()));
         }
         return $dataArray;
     }

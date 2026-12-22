@@ -50,7 +50,7 @@ class RatesPostRatesRequestV2OptionsRequiresCashOnDeliveryNormalizer implements 
             $dataArray['dueAmount'] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RatesPostRatesRequestV2OptionsRequiresCashOnDeliveryConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RatesPostRatesRequestV2OptionsRequiresCashOnDeliveryConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RatesPostRatesRequestV2OptionsRequiresCashOnDeliveryConstraint()));
         }
         return $dataArray;
     }

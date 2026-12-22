@@ -114,7 +114,7 @@ class BillingDefsPaymentDataNormalizer implements DenormalizerInterface, Normali
             $dataArray['invoices'] = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\BillingDefsPaymentDataConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\BillingDefsPaymentDataConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\BillingDefsPaymentDataConstraint()));
         }
         return $dataArray;
     }

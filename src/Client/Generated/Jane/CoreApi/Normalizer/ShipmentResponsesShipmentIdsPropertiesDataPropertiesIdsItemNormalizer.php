@@ -74,7 +74,7 @@ class ShipmentResponsesShipmentIdsPropertiesDataPropertiesIdsItemNormalizer impl
             $dataArray['reference_identifier'] = $value;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesShipmentIdsPropertiesDataPropertiesIdsItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesShipmentIdsPropertiesDataPropertiesIdsItemConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesShipmentIdsPropertiesDataPropertiesIdsItemConstraint()));
         }
         return $dataArray;
     }

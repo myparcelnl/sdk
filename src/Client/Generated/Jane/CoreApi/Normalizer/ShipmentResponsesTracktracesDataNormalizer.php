@@ -58,7 +58,7 @@ class ShipmentResponsesTracktracesDataNormalizer implements DenormalizerInterfac
             $dataArray['tracktraces'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesTracktracesDataConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesTracktracesDataConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesTracktracesDataConstraint()));
         }
         return $dataArray;
     }

@@ -264,7 +264,7 @@ class AccountDefsContactNormalizer implements DenormalizerInterface, NormalizerI
             $dataArray['box_number'] = $value_8;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\AccountDefsContactConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\AccountDefsContactConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\AccountDefsContactConstraint()));
         }
         return $dataArray;
     }

@@ -100,7 +100,7 @@ class ShipmentDefsTrackTrace
      */
     public ?ShipmentDefsDeliveryMomentPropertiesTimeFrame $deliveryMoment;
     /**
-     * @var mixed|null
+     * @var null|string|ShipmentDefsTrackTraceProofOfDeliveryAnyOf2
      */
     public $signature;
     /**

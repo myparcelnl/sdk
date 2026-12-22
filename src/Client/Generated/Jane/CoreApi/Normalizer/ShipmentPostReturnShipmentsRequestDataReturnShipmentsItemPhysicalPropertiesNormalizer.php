@@ -73,7 +73,7 @@ class ShipmentPostReturnShipmentsRequestDataReturnShipmentsItemPhysicalPropertie
             $dataArray['volume'] = $data->volume;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostReturnShipmentsRequestDataReturnShipmentsItemPhysicalPropertiesConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostReturnShipmentsRequestDataReturnShipmentsItemPhysicalPropertiesConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostReturnShipmentsRequestDataReturnShipmentsItemPhysicalPropertiesConstraint()));
         }
         return $dataArray;
     }

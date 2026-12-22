@@ -11,6 +11,12 @@ class RefCapabilitiesContractDefinitionsResponseContractDefinitionsV2
      */
     public RefCapabilitiesSharedCarrierV2|string $carrier;
     /**
+     * Contract definition for capabilities endpoints (v2)
+     *
+     * @var RefCapabilitiesSharedContractV2
+     */
+    public RefCapabilitiesSharedContractV2 $contract;
+    /**
      * @var list<RefShipmentPackageTypeV2|string>
      */
     public array $packageTypes;

@@ -85,7 +85,7 @@ class ShipmentDefsDeliveryOptionsPickup
      */
     public ?string $retailNetworkId;
     /**
-     * @var mixed
+     * @var ShipmentDefsDeliveryOptionsPickupHolidayAnyOf0|list<mixed>
      */
     public $holiday;
 }

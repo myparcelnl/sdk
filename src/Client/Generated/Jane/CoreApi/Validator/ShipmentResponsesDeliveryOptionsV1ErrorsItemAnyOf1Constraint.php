@@ -2,7 +2,7 @@
 
 namespace MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator;
 
-class ShipmentResponsesDeliveryOptionsV1ErrorsItemAnyOfConstraint extends \Symfony\Component\Validator\Constraints\Compound
+class ShipmentResponsesDeliveryOptionsV1ErrorsItemAnyOf1Constraint extends \Symfony\Component\Validator\Constraints\Compound
 {
     protected function getConstraints($options): array
     {

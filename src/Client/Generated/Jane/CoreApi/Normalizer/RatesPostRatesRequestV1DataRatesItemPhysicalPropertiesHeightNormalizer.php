@@ -55,7 +55,7 @@ class RatesPostRatesRequestV1DataRatesItemPhysicalPropertiesHeightNormalizer imp
             $dataArray['unit'] = $data->unit instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RatesPostRatesRequestV1DataRatesItemPhysicalPropertiesHeightUnit ? $data->unit->value : $data->unit;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RatesPostRatesRequestV1DataRatesItemPhysicalPropertiesHeightConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RatesPostRatesRequestV1DataRatesItemPhysicalPropertiesHeightConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RatesPostRatesRequestV1DataRatesItemPhysicalPropertiesHeightConstraint()));
         }
         return $dataArray;
     }

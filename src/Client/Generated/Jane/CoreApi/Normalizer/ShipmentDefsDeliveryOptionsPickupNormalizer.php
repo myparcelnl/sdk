@@ -158,7 +158,17 @@ class ShipmentDefsDeliveryOptionsPickupNormalizer implements DenormalizerInterfa
             $object->retailNetworkId = null;
         }
         if (\array_key_exists('holiday', $data)) {
-            $object->holiday = $data['holiday'];
+            $value_7 = $data['holiday'];
+            if (is_array($data['holiday']) && $this->isOnlyNumericKeys($data['holiday'])) {
+                $values_1 = [];
+                foreach ($data['holiday'] as $value_8) {
+                    $values_1[] = $value_8;
+                }
+                $value_7 = $values_1;
+            } elseif (is_array($data['holiday'])) {
+                $value_7 = $this->denormalizer->denormalize($data['holiday'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsDeliveryOptionsPickupHolidayAnyOf0::class, 'json', $context);
+            }
+            $object->holiday = $value_7;
         }
         return $object;
     }
@@ -271,10 +281,21 @@ class ShipmentDefsDeliveryOptionsPickupNormalizer implements DenormalizerInterfa
             $dataArray['retail_network_id'] = $value_6;
         }
         if (array_key_exists('holiday', get_object_vars($data)) && null !== ($data->holiday ?? null)) {
-            $dataArray['holiday'] = $data->holiday;
+            $value_7 = $data->holiday;
+            if (is_array($data->holiday)) {
+                $values_1 = [];
+                foreach ($data->holiday as $value_8) {
+                    $values_1[] = $value_8;
+                }
+                $value_7 = $values_1;
+            } elseif (is_object($data->holiday)) {
+                $normalized_2 = $this->normalizer->normalize($data->holiday, 'json', $context);
+                $value_7 = \is_iterable($normalized_2) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_2) : $normalized_2;
+            }
+            $dataArray['holiday'] = $value_7;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsDeliveryOptionsPickupConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsDeliveryOptionsPickupConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsDeliveryOptionsPickupConstraint()));
         }
         return $dataArray;
     }

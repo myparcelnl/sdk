@@ -8,7 +8,7 @@ class GetWebhookSubscriptionsById extends \MyParcelNL\Sdk\Client\Generated\Jane\
     protected $accept;
     /**
      * Retrieve specific webhook subscriptions by id. You can specify multiple subscription ids by semicolon separating them on the URI. Returns an array of webhook subscriptions.
-     * @param mixed $ids One or more webhook subscription IDs. Separate multiple IDs using `;`.
+     * @param mixed $ids One or more webhook subscription IDs. Separate multiple IDs with `;` or `,`, such as `1;2` or `1,2`.
      * @param array{
      *    "hook"?: string, //Filter by webhook event type.
      * } $queryParameters
@@ -31,7 +31,7 @@ class GetWebhookSubscriptionsById extends \MyParcelNL\Sdk\Client\Generated\Jane\
     }
     public function getUri(): string
     {
-        return str_replace(['{ids}'], [rawurlencode((string) $this->ids)], '/webhook_subscriptions/{ids}');
+        return str_replace(['{ids}'], [$this->encodePathStyledValue('ids', $this->ids)], '/webhook_subscriptions/{ids}');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

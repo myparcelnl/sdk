@@ -117,7 +117,7 @@ class RefRatesResponsePriceCompositionPriceCompositionV2Normalizer implements De
             $dataArray['total'] = \is_iterable($normalized_5) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_5) : $normalized_5;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefRatesResponsePriceCompositionPriceCompositionV2Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefRatesResponsePriceCompositionPriceCompositionV2Constraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefRatesResponsePriceCompositionPriceCompositionV2Constraint()));
         }
         return $dataArray;
     }

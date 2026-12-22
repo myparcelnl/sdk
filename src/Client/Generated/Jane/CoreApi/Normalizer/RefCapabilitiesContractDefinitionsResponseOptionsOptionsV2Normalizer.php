@@ -213,7 +213,7 @@ class RefCapabilitiesContractDefinitionsResponseOptionsOptionsV2Normalizer imple
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesContractDefinitionsResponseOptionsOptionsV2Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesContractDefinitionsResponseOptionsOptionsV2Constraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesContractDefinitionsResponseOptionsOptionsV2Constraint()));
         }
         return $dataArray;
     }

@@ -105,7 +105,7 @@ class RefCapabilitiesContractDefinitionsResponseOptionsInsuranceOptionV2Normaliz
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesContractDefinitionsResponseOptionsInsuranceOptionV2Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesContractDefinitionsResponseOptionsInsuranceOptionV2Constraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesContractDefinitionsResponseOptionsInsuranceOptionV2Constraint()));
         }
         return $dataArray;
     }

@@ -21,4 +21,6 @@ enum RefCapabilitiesSharedCarrier : int
     case Spring = 19;
     case ViaTim = 20;
     case DhlFreight = 21;
+    case Gofo = 22;
+    case Instabee = 23;
 }

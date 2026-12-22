@@ -25,4 +25,6 @@ enum ShipmentParametersCarrierName : string
     case Spring = 'spring';
     case ViaTim = 'viatim';
     case DhlFreight = 'dhlfreight';
+    case Gofo = 'gofo';
+    case Instabee = 'instabee';
 }

@@ -55,7 +55,7 @@ class RatesPostRatesRequestV2PhysicalPropertiesHeightNormalizer implements Denor
             $dataArray['unit'] = $data->unit instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RatesPostRatesRequestV2PhysicalPropertiesHeightUnit ? $data->unit->value : $data->unit;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RatesPostRatesRequestV2PhysicalPropertiesHeightConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RatesPostRatesRequestV2PhysicalPropertiesHeightConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RatesPostRatesRequestV2PhysicalPropertiesHeightConstraint()));
         }
         return $dataArray;
     }

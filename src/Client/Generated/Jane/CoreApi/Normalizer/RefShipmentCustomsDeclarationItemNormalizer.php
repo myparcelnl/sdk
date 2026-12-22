@@ -73,6 +73,25 @@ class RefShipmentCustomsDeclarationItemNormalizer implements DenormalizerInterfa
         elseif (\array_key_exists('external_product_reference', $data)) {
             $object->externalProductReference = null;
         }
+        if (\array_key_exists('taric_document_code', $data) && $data['taric_document_code'] !== null) {
+            $value_2 = $data['taric_document_code'];
+            if (is_string($data['taric_document_code'])) {
+                $value_2 = $data['taric_document_code'];
+            } elseif (is_null($data['taric_document_code'])) {
+                $value_2 = $data['taric_document_code'];
+            }
+            $object->taricDocumentCode = $value_2;
+        }
+        elseif (\array_key_exists('taric_document_code', $data)) {
+            $object->taricDocumentCode = null;
+        }
+        if (\array_key_exists('dds_reference_numbers', $data)) {
+            $values = [];
+            foreach ($data['dds_reference_numbers'] as $value_3) {
+                $values[] = $value_3;
+            }
+            $object->ddsReferenceNumbers = $values;
+        }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
@@ -112,8 +131,27 @@ class RefShipmentCustomsDeclarationItemNormalizer implements DenormalizerInterfa
             }
             $dataArray['external_product_reference'] = $value_1;
         }
+        if (array_key_exists('taricDocumentCode', get_object_vars($data))) {
+            $value_2 = $data->taricDocumentCode;
+            if (is_string($data->taricDocumentCode)) {
+                $value_2 = $data->taricDocumentCode;
+            } elseif (is_null($data->taricDocumentCode)) {
+                $value_2 = $data->taricDocumentCode;
+            }
+            $dataArray['taric_document_code'] = $value_2;
+        }
+        if (array_key_exists('ddsReferenceNumbers', get_object_vars($data))) {
+            $values = null;
+            if (null !== $data->ddsReferenceNumbers) {
+                $values = [];
+                foreach ($data->ddsReferenceNumbers as $value_3) {
+                    $values[] = $value_3;
+                }
+            }
+            $dataArray['dds_reference_numbers'] = $values;
+        }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefShipmentCustomsDeclarationItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefShipmentCustomsDeclarationItemConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefShipmentCustomsDeclarationItemConstraint()));
         }
         return $dataArray;
     }

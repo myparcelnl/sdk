@@ -67,7 +67,7 @@ class ShipmentPatchShipmentsRequestDataShipmentsItemNormalizer implements Denorm
             $dataArray['delivered'] = $data->delivered instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentPatchShipmentsRequestDataShipmentsItemDelivered ? $data->delivered->value : $data->delivered;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPatchShipmentsRequestDataShipmentsItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPatchShipmentsRequestDataShipmentsItemConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPatchShipmentsRequestDataShipmentsItemConstraint()));
         }
         return $dataArray;
     }

@@ -49,7 +49,7 @@ class WebhooksResponsesPostWebhookSubscriptionsDataIdsItemNormalizer implements 
             $dataArray['id'] = $data->id;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\WebhooksResponsesPostWebhookSubscriptionsDataIdsItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\WebhooksResponsesPostWebhookSubscriptionsDataIdsItemConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\WebhooksResponsesPostWebhookSubscriptionsDataIdsItemConstraint()));
         }
         return $dataArray;
     }

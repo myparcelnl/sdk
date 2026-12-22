@@ -58,7 +58,7 @@ class RefTypesValueWithUnitNormalizer implements DenormalizerInterface, Normaliz
             $dataArray['unit'] = $data->unit instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefTypesValueWithUnitUnit ? $data->unit->value : $data->unit;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefTypesValueWithUnitConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefTypesValueWithUnitConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefTypesValueWithUnitConstraint()));
         }
         return $dataArray;
     }

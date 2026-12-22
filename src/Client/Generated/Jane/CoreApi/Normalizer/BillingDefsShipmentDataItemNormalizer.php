@@ -63,7 +63,7 @@ class BillingDefsShipmentDataItemNormalizer implements DenormalizerInterface, No
             $dataArray['price_after_vat'] = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\BillingDefsShipmentDataItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\BillingDefsShipmentDataItemConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\BillingDefsShipmentDataItemConstraint()));
         }
         return $dataArray;
     }

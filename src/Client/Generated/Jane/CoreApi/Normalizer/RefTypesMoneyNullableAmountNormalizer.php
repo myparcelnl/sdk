@@ -74,7 +74,7 @@ class RefTypesMoneyNullableAmountNormalizer implements DenormalizerInterface, No
             $dataArray['amount'] = $value;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefTypesMoneyNullableAmountConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefTypesMoneyNullableAmountConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefTypesMoneyNullableAmountConstraint()));
         }
         return $dataArray;
     }

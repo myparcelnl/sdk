@@ -148,7 +148,7 @@ class RefShipmentPickupNormalizer implements DenormalizerInterface, NormalizerIn
             $dataArray['retail_network_id'] = $data->retailNetworkId;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefShipmentPickupConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefShipmentPickupConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefShipmentPickupConstraint()));
         }
         return $dataArray;
     }

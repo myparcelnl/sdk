@@ -161,7 +161,7 @@ class ShipmentPostReturnShipmentsRequestDataReturnShipmentsItemNormalizer implem
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostReturnShipmentsRequestDataReturnShipmentsItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostReturnShipmentsRequestDataReturnShipmentsItemConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostReturnShipmentsRequestDataReturnShipmentsItemConstraint()));
         }
         return $dataArray;
     }

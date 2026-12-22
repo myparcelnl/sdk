@@ -49,7 +49,7 @@ class CommonResponsesDownloadLinkDefinitionsUrlNormalizer implements Denormalize
             $dataArray['url'] = $data->url;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonResponsesDownloadLinkDefinitionsUrlConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonResponsesDownloadLinkDefinitionsUrlConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonResponsesDownloadLinkDefinitionsUrlConstraint()));
         }
         return $dataArray;
     }

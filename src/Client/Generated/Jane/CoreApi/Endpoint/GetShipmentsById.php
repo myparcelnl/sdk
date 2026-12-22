@@ -8,7 +8,7 @@ class GetShipmentsById extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Run
     protected $accept;
     /**
      * Get shipments by id. A maximum of 100 shipment IDs can be requested at once.
-     * @param mixed $ids One or more shipment IDs. Separate multiple shipment IDs using `;`.
+     * @param mixed $ids One or more shipment IDs. Separate multiple IDs with `;` or `,`, such as `1;2` or `1,2`.
      * @param array{
      *    "link_consumer_portal"?: bool,
      * } $queryParameters
@@ -31,7 +31,7 @@ class GetShipmentsById extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Run
     }
     public function getUri(): string
     {
-        return str_replace(['{ids}'], [rawurlencode((string) $this->ids)], '/shipments/{ids}');
+        return str_replace(['{ids}'], [$this->encodePathStyledValue('ids', $this->ids)], '/shipments/{ids}');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

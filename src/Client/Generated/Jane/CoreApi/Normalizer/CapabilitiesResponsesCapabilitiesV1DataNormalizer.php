@@ -58,7 +58,7 @@ class CapabilitiesResponsesCapabilitiesV1DataNormalizer implements DenormalizerI
             $dataArray['capabilities'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CapabilitiesResponsesCapabilitiesV1DataConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CapabilitiesResponsesCapabilitiesV1DataConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CapabilitiesResponsesCapabilitiesV1DataConstraint()));
         }
         return $dataArray;
     }

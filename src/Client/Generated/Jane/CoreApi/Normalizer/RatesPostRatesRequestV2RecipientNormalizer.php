@@ -64,7 +64,7 @@ class RatesPostRatesRequestV2RecipientNormalizer implements DenormalizerInterfac
             $dataArray['isBusiness'] = $data->isBusiness;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RatesPostRatesRequestV2RecipientConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RatesPostRatesRequestV2RecipientConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RatesPostRatesRequestV2RecipientConstraint()));
         }
         return $dataArray;
     }

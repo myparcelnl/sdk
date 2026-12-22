@@ -25,6 +25,12 @@ class RefShipmentGeneralSettings
      */
     public string $printerIdentifier;
     /**
+     * The deadline until which the carrier accepts a cancellation of the shipment, as an ISO 8601 date-time. A date-time in the past means the cancellation window has closed. An empty string means a carrier status update moved the shipment past the point where it can be cancelled. The field is absent when the carrier never set a cancellation window.
+     *
+     * @var string
+     */
+    public string $cancellableUntil;
+    /**
      * @var RefShipmentGeneralSettingsTracktrace
      */
     public RefShipmentGeneralSettingsTracktrace $tracktrace;

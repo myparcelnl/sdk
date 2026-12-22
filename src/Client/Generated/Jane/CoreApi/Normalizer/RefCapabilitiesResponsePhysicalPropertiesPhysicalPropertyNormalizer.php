@@ -63,7 +63,7 @@ class RefCapabilitiesResponsePhysicalPropertiesPhysicalPropertyNormalizer implem
             $dataArray['calculation'] = $data->calculation;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesResponsePhysicalPropertiesPhysicalPropertyConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesResponsePhysicalPropertiesPhysicalPropertyConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesResponsePhysicalPropertiesPhysicalPropertyConstraint()));
         }
         return $dataArray;
     }

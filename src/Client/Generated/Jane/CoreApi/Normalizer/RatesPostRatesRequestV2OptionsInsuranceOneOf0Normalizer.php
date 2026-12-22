@@ -11,7 +11,7 @@ use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
-class ShipmentResponsesDeliveryOptionsV1ErrorsItemAnyOfNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class RatesPostRatesRequestV2OptionsInsuranceOneOf0Normalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
 {
     use DenormalizerAwareTrait;
     use NormalizerAwareTrait;
@@ -19,15 +19,15 @@ class ShipmentResponsesDeliveryOptionsV1ErrorsItemAnyOfNormalizer implements Den
     use ValidatorTrait;
     public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        return $type === \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesDeliveryOptionsV1ErrorsItemAnyOf::class;
+        return $type === \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RatesPostRatesRequestV2OptionsInsuranceOneOf0::class;
     }
     public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        return is_object($data) && get_class($data) === \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesDeliveryOptionsV1ErrorsItemAnyOf::class;
+        return is_object($data) && get_class($data) === \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RatesPostRatesRequestV2OptionsInsuranceOneOf0::class;
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        $object = new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesDeliveryOptionsV1ErrorsItemAnyOf();
+        $object = new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RatesPostRatesRequestV2OptionsInsuranceOneOf0();
         if (null === $data || false === \is_array($data)) {
             return $object;
         }
@@ -37,36 +37,25 @@ class ShipmentResponsesDeliveryOptionsV1ErrorsItemAnyOfNormalizer implements Den
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        if (\array_key_exists('code', $data)) {
-            $object->code = $data['code'];
-        }
-        if (\array_key_exists('message', $data)) {
-            $object->message = $data['message'];
-        }
-        if (\array_key_exists('human', $data)) {
-            $object->human = $data['human'];
+        if (\array_key_exists('insuredAmount', $data)) {
+            $object->insuredAmount = $this->denormalizer->denormalize($data['insuredAmount'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefTypesMoney::class, 'json', $context);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->code ?? null)) {
-            $dataArray['code'] = $data->code;
-        }
-        if (null !== ($data->message ?? null)) {
-            $dataArray['message'] = $data->message;
-        }
-        if (array_key_exists('human', get_object_vars($data))) {
-            $dataArray['human'] = $data->human;
+        if (null !== ($data->insuredAmount ?? null)) {
+            $normalized = $this->normalizer->normalize($data->insuredAmount, 'json', $context);
+            $dataArray['insuredAmount'] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDeliveryOptionsV1ErrorsItemAnyOfConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RatesPostRatesRequestV2OptionsInsuranceOneOf0Constraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RatesPostRatesRequestV2OptionsInsuranceOneOf0Constraint()));
         }
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array
     {
-        return [\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesDeliveryOptionsV1ErrorsItemAnyOf::class => false];
+        return [\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RatesPostRatesRequestV2OptionsInsuranceOneOf0::class => false];
     }
 }

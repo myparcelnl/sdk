@@ -115,7 +115,7 @@ class ShipmentPostShipmentsRequestV11DataShipmentsItemDropOffPointNormalizer imp
             $dataArray['retail_network_id'] = $data->retailNetworkId;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostShipmentsRequestV11DataShipmentsItemDropOffPointConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostShipmentsRequestV11DataShipmentsItemDropOffPointConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostShipmentsRequestV11DataShipmentsItemDropOffPointConstraint()));
         }
         return $dataArray;
     }

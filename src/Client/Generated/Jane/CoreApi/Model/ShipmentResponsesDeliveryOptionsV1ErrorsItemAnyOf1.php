@@ -2,7 +2,7 @@
 
 namespace MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model;
 
-class ShipmentResponsesDeliveryOptionsV1ErrorsItemAnyOf
+class ShipmentResponsesDeliveryOptionsV1ErrorsItemAnyOf1
 {
     /**
      * @var int

@@ -258,7 +258,7 @@ class ShipmentDefsShipmentPhysicalPropertiesNormalizer implements DenormalizerIn
             $dataArray['carrier_volume'] = $value_8;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsShipmentPhysicalPropertiesConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsShipmentPhysicalPropertiesConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsShipmentPhysicalPropertiesConstraint()));
         }
         return $dataArray;
     }

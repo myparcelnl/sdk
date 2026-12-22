@@ -85,7 +85,7 @@ class RefCapabilitiesSharedOptionsInsuranceBaseInsuranceV1Normalizer implements 
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesSharedOptionsInsuranceBaseInsuranceV1Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesSharedOptionsInsuranceBaseInsuranceV1Constraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesSharedOptionsInsuranceBaseInsuranceV1Constraint()));
         }
         return $dataArray;
     }

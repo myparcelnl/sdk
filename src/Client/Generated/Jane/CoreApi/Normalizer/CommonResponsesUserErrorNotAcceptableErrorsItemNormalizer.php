@@ -67,7 +67,7 @@ class CommonResponsesUserErrorNotAcceptableErrorsItemNormalizer implements Denor
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonResponsesUserErrorNotAcceptableErrorsItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonResponsesUserErrorNotAcceptableErrorsItemConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonResponsesUserErrorNotAcceptableErrorsItemConstraint()));
         }
         return $dataArray;
     }
