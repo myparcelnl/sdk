@@ -6,6 +6,7 @@ namespace MyParcelNL\Sdk\Services\CoreApi;
 
 use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Client;
 use MyParcelNL\Sdk\Client\Jane\JaneClientFactory;
+use MyParcelNL\Sdk\Concerns\ResolvesApiKey;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 /**
@@ -16,6 +17,8 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
  */
 final class ShipmentApiFactory
 {
+    use ResolvesApiKey;
+
     /**
      * The idle timeout of the client in seconds, the same value as `JaneClientFactory::DEFAULT_HTTP_TIMEOUT`.
      */
@@ -37,39 +40,6 @@ final class ShipmentApiFactory
         array $headers = [],
         ?HttpClientInterface $httpClient = null
     ): Client {
-        $resolvedKey = self::resolveApiKey($apiKey);
-
-        if ('' === $resolvedKey) {
-            throw new \InvalidArgumentException('API key cannot be empty');
-        }
-
-        return JaneClientFactory::coreApi($resolvedKey, $host, $userAgent, $headers, $httpClient);
-    }
-
-    /**
-     * Resolve the API key from arguments or environment variables.
-     *
-     * Resolution order:
-     * 1. Explicit argument
-     * 2. Unified API_KEY
-     * 3. Legacy API_KEY_NL / API_KEY_BE (backward compatibility)
-     */
-    private static function resolveApiKey(?string $apiKey): string
-    {
-        if (null !== $apiKey && '' !== $apiKey) {
-            return $apiKey;
-        }
-
-        $unifiedKey = getenv('API_KEY');
-        if ($unifiedKey && '' !== $unifiedKey) {
-            return $unifiedKey;
-        }
-
-        $legacyKey = getenv('API_KEY_NL') ?: getenv('API_KEY_BE');
-        if ($legacyKey && '' !== $legacyKey) {
-            return $legacyKey;
-        }
-
-        return '';
+        return JaneClientFactory::coreApi(self::resolveApiKey($apiKey), $host, $userAgent, $headers, $httpClient);
     }
 }
