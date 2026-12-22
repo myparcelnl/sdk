@@ -1,7 +1,7 @@
 <?php
 
 // Jane config for all generated clients: the Core API, the private Core API, the IAM API, the address
-// API, the Order API and the e-commerce API.
+// API, the Direct Printing API, the Order API and the e-commerce API.
 // Jane applies the top-level options to every spec in 'mapping'. In a 'mapping' entry, Jane reads only
 // 'namespace', 'directory' and the endpoint options, such as 'whitelisted-paths'.
 // `Jane` stays in the namespace, so a client of another generator can live next to it later.
@@ -37,6 +37,13 @@ return [
         'https://address.api.myparcel.nl/openapi.json' => [
             'namespace' => 'MyParcelNL\Sdk\Client\Generated\Jane\AddressApi',
             'directory' => __DIR__ . '/src/Client/Generated/Jane/AddressApi',
+        ],
+        // The SDK documents only `GET /printer-groups`. Do not limit the paths with 'whitelisted-paths':
+        // Jane then leaves out the enums of the error models, and a 401 or a 500 gives a PHP Error for a
+        // missing class instead of an ApiException.
+        'https://printing.api.myparcel.nl/openapi.json' => [
+            'namespace' => 'MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi',
+            'directory' => __DIR__ . '/src/Client/Generated/Jane/PrintingApi',
         ],
         // No SDK code uses the Order API. The PDK and the Magento plugin use some of its models.
         // Jane always generates the client too.
