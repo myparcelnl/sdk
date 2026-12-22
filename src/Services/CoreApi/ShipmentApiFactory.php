@@ -12,8 +12,8 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 /**
  * Factory for creating the Jane Core API client that the shipment services use.
  *
- * `make()` reads the API key from `API_KEY`, `API_KEY_NL` or `API_KEY_BE` when the caller passes
- * none. `JaneClientFactory` builds the client.
+ * `make()` reads the API key from the `API_KEY` environment variable when the caller passes none.
+ * `JaneClientFactory` builds the client.
  */
 final class ShipmentApiFactory
 {

@@ -15,7 +15,7 @@ trait ResolvesApiKey
 {
     /**
      * Resolve the API key from the argument, or else from the `API_KEY` environment variable. The
-     * legacy variables `API_KEY_NL` and `API_KEY_BE` come last.
+     * legacy variables `API_KEY_NL` and `API_KEY_BE` come last, and trigger a deprecation warning.
      *
      * @throws \InvalidArgumentException When there is no API key.
      */
@@ -30,9 +30,13 @@ trait ResolvesApiKey
             return $apiKey;
         }
 
-        $legacyKey = getenv('API_KEY_NL') ?: getenv('API_KEY_BE');
-        if ($legacyKey && '' !== $legacyKey) {
-            return $legacyKey;
+        foreach (['API_KEY_NL', 'API_KEY_BE'] as $legacyName) {
+            $legacyKey = getenv($legacyName);
+            if ($legacyKey) {
+                trigger_error(sprintf('The environment variable %s is deprecated. Use API_KEY.', $legacyName), E_USER_DEPRECATED);
+
+                return $legacyKey;
+            }
         }
 
         throw new InvalidArgumentException('API key cannot be empty');
