@@ -438,7 +438,7 @@ foreach ($printerGroups as $printerGroup) {
 
 The following are still available but will be replaced in a future release:
 
-- **Web services (@internal):** `AccountWebService`, `CarrierOptionsWebService`, `PrinterGroupWebService`
+- **Web services (@internal):** `AccountWebService`, `CarrierOptionsWebService`
 - **Order v1 fulfilment:** `OrderCollection` (@internal), `OrderNotesCollection` (@internal), `Order`, `OrderLine`, `OrderNote`, `Product`
 - **Carrier models, shared models, helpers (@internal)** — see [UPGRADE.md](UPGRADE.md) for the full list
 

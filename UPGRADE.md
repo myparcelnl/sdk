@@ -28,7 +28,7 @@ These services run on the Jane Core API client:
 
 `EcommerceApiFactory` and `ConnectService` work with MyParcel Connect, which gives a shop a token in place of an API key. The rows about the API key do not hold for these two classes: see their rows in the Services table and [Order push](#order-push).
 
-In this file, a class name that starts with `Jane\CoreApi`, `Jane\IamApi` or `Jane\EcommerceApi` is in `MyParcelNL\Sdk\Client\Generated\Jane`. A name that starts with `CoreApi`, `IamApi` or `EcommerceApi` is the v11 class in `MyParcelNL\Sdk\Client\Generated`, which v12 removes. `Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException` is a class of the Jane runtime, and `UnexpectedValueException` is the PHP class.
+In this file, a class name that starts with `Jane\CoreApi`, `Jane\IamApi`, `Jane\EcommerceApi` or `Jane\PrintingApi` is in `MyParcelNL\Sdk\Client\Generated\Jane`. A name that starts with `CoreApi`, `IamApi` or `EcommerceApi` is the v11 class in `MyParcelNL\Sdk\Client\Generated`, which v12 removes. `Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException` is a class of the Jane runtime, and `UnexpectedValueException` is the PHP class.
 
 | Subject | v11 | v12 |
 |---------|-----|-----|
@@ -175,7 +175,28 @@ A shipment without a reference identifier gets one that starts with `sdk_`, as i
 | `MyParcelNL\Sdk\Model\Capabilities\CapabilitiesRequest` | The generated `Jane\CoreApi\Model\CapabilitiesPostCapabilitiesRequestV2`: pass it to `CapabilitiesService::get()`, or pass a shipment to `CapabilitiesService::fromShipment()`. It replaces the builder with `forCountry()`, the `with*()` methods and `getUnsupportedOptions()`, which took the option names of the SDK, such as `signature`, and snake_case keys, such as `country_code`. For an option name of the SDK, `ShipmentOptionMapper::v2PropertyFromName()` gives the property of the options model, such as `requiresSignature`, or `null` for an option that the request cannot send, such as `tracked` |
 | `MyParcelNL\Sdk\Model\Capabilities\CapabilitiesResponse` | The generated `Jane\CoreApi\Model\CapabilitiesResponsesCapabilitiesV2` that `CapabilitiesService::get()` returns. `CapabilitiesResponse` merged the results into one list per kind, such as `getPackageTypes()`, which could name a combination that no single carrier contract offers. Read `$response->results`: one result per carrier contract, with `carrier`, `contract`, `packageTypes`, `deliveryTypes`, `transactionTypes`, `collo->max`, the physical limits in `physicalProperties`, and per option in `options` whether it is required, selected by default, and which options it requires or excludes. `array_keys(CoreApiModels::toArray($result->options))` gives the API names of the options, such as `requiresSignature` |
 | `MyParcelNL\Sdk\Model\Capabilities\CapabilitiesMapper` | None. The services take and return the generated models |
+| `MyParcelNL\Sdk\Services\Web\PrinterGroupWebService` and `MyParcelNL\Sdk\Model\Account\PrinterGroup` | `PrintingApiFactory::make()`, see [Printer groups](#printer-groups) |
+| `MyParcelRequest::PRINTING_API_URL` and `MyParcelRequest::setBaseUrl()` | None. Pass a host to `PrintingApiFactory::make()` to use another host for the Direct Printing API |
 | `MyParcelNL\Sdk\Client\CoreApiModels` | `MyParcelNL\Sdk\Client\Jane\CoreApiModels`. `toArray()` gives the API field names and keeps an enum value that the SDK does not know, as in v11. It leaves out most fields that the API sent as `null` |
+
+### Printer groups
+
+`PrintingApiFactory::make()` returns the generated client of the Direct Printing API. It replaces `PrinterGroupWebService`:
+
+```php
+use MyParcelNL\Sdk\Services\PrintingApi\PrintingApiFactory;
+use MyParcelNL\Sdk\Services\Web\PrinterGroupWebService;
+
+// v11
+$groups = (new PrinterGroupWebService())->setApiKey('your-api-key')->getPrinterGroups();
+$id     = $groups->first()->getId();
+
+// v12
+$groups = PrintingApiFactory::make('your-api-key')->getPrinterGroup()->results;
+$id     = $groups[0]->id;
+```
+
+`results` is an array of `Jane\PrintingApi\Model\PrinterGroupResponse`, not a `Collection`. For an error response, the client throws a `Jane\PrintingApi\Exception\ApiException`.
 
 ### Order push
 
@@ -670,7 +691,7 @@ $collection->save();
 The following legacy classes are still available. Classes marked `@internal` should not be used in new integrations.
 
 - **Order v1 (fulfilment):** `OrderCollection` (@internal), `OrderNotesCollection` (@internal), `Order`, `OrderLine`, `OrderNote`, `Product`
-- **Web services (legacy):** `AccountWebService` (@internal), `CarrierOptionsWebService` (@internal), `PrinterGroupWebService` (@internal). Use `CarrierContractDefinitionsService` for new account-level carrier contract definition lookups.
+- **Web services (legacy):** `AccountWebService` (@internal), `CarrierOptionsWebService` (@internal), `PrinterGroupWebService` (@internal, removed in v12). Use `CarrierContractDefinitionsService` for new account-level carrier contract definition lookups.
 - **Shared models (@internal):** `BaseModel`, `Recipient`, `CustomsDeclaration`, `MyParcelCustomsItem`, `PickupLocation`, `PhysicalProperties`, `MyParcelRequest`, `RequestBody`, `PrinterlessReturnRequest`, `FullStreet`
 - **Carrier value objects (@internal):** `AbstractCarrier`, `CarrierFactory`, `CarrierPostNL`, `CarrierBpost`, `CarrierDHLForYou`, `CarrierDHLEuroplus`, `CarrierDHLParcelConnect`, `CarrierDPD`, `CarrierGLS`, `CarrierBRT`, `CarrierTrunkrs`, `CarrierInPost`, `CarrierPosteItaliane`, `CarrierUPSExpressSaver`, `CarrierUPSStandard`
 - **Web service infra (@internal):** `AbstractWebService`, `HasCarrier` (trait)
