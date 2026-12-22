@@ -431,7 +431,7 @@ differences with the openapi-generator clients of v11.
 
 The following are still available but will be replaced in a future release:
 
-- **Web services (@internal):** `AccountWebService`, `CarrierOptionsWebService`, `PrinterGroupWebService`
+- **Web services (@internal):** `CarrierOptionsWebService`, `PrinterGroupWebService`
 - **Order v1 fulfilment:** `OrderCollection` (@internal), `OrderNotesCollection` (@internal), `Order`, `OrderLine`, `OrderNote`, `Product`
 - **Carrier models, shared models, helpers (@internal)** — see [UPGRADE.md](UPGRADE.md) for the full list
 

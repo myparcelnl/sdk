@@ -174,8 +174,38 @@ A shipment without a reference identifier gets one that starts with `sdk_`, as i
 | `MyParcelNL\Sdk\Model\Capabilities\CapabilitiesRequest` | The generated `Jane\CoreApi\Model\CapabilitiesPostCapabilitiesRequestV2`: pass it to `CapabilitiesService::get()`, or pass a shipment to `CapabilitiesService::fromShipment()`. It replaces the builder with `forCountry()`, the `with*()` methods and `getUnsupportedOptions()`, which took the option names of the SDK, such as `signature`, and snake_case keys, such as `country_code`. For an option name of the SDK, `ShipmentOptionMapper::v2PropertyFromName()` gives the property of the options model, such as `requiresSignature`, or `null` for an option that the request cannot send, such as `tracked` |
 | `MyParcelNL\Sdk\Model\Capabilities\CapabilitiesResponse` | The generated `Jane\CoreApi\Model\CapabilitiesResponsesCapabilitiesV2` that `CapabilitiesService::get()` returns. `CapabilitiesResponse` merged the results into one list per kind, such as `getPackageTypes()`, which could name a combination that no single carrier contract offers. Read `$response->results`: one result per carrier contract, with `carrier`, `contract`, `packageTypes`, `deliveryTypes`, `transactionTypes`, `collo->max`, the physical limits in `physicalProperties`, and per option in `options` whether it is required, selected by default, and which options it requires or excludes. `array_keys(CoreApiModels::toArray($result->options))` gives the API names of the options, such as `requiresSignature` |
 | `MyParcelNL\Sdk\Model\Capabilities\CapabilitiesMapper` | None. The services take and return the generated models |
+| `MyParcelNL\Sdk\Services\Web\AccountWebService`, and `Account`, `Shop` and `GeneralSettings` in `MyParcelNL\Sdk\Model\Account` | `CoreApiFactory::make()->getAccounts()`, see [Accounts and shops](#accounts-and-shops) |
 | `MyParcelNL\Sdk\Client\CoreApiModels` | `MyParcelNL\Sdk\Client\Jane\CoreApiModels`. `toArray()` gives the API field names and keeps an enum value that the SDK does not know, as in v11. It leaves out most fields that the API sent as `null` |
 | `MyParcelNL\Sdk\Services\CoreApi\WebhookApiFactory` | `CoreApiFactory::make()`, with the same arguments. It returns the `Jane\CoreApi\Client` that has the webhook methods, such as `getWebhookSubscriptions()`. For `WebhookApiFactory::DEFAULT_HTTP_TIMEOUT`, use `CoreApiFactory::DEFAULT_HTTP_TIMEOUT`. To set a timeout, pass your own Symfony `HttpClientInterface` to `make()` |
+
+### Accounts and shops
+
+The generated Core API client reads the account and the shop of an API key. It replaces `AccountWebService`:
+
+```php
+use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefTypesIntBoolean;
+use MyParcelNL\Sdk\Services\CoreApi\CoreApiFactory;
+use MyParcelNL\Sdk\Services\Web\AccountWebService;
+
+// v11
+$account     = (new AccountWebService())->setApiKey('your-api-key')->getAccount();
+$shopId      = $account->getShops()->first()->getId();
+$isOrderMode = $account->getGeneralSettings()->isOrderMode();
+
+// v12
+$account     = CoreApiFactory::make('your-api-key')->getAccounts()->data->accounts[0];
+$shopId      = $account->shops[0]->id;
+$isOrderMode = RefTypesIntBoolean::True === ($account->generalSettings->orderMode ?? null);
+```
+
+An API key belongs to one shop, so `shops` holds only that shop. Do not use `getShops()` of the client for this: the API answers with a 401 when the account has more than one shop.
+
+| v11 | v12 |
+|-----|-----|
+| `getShops()` returns a `Collection` | `$account->shops` is an array of `Jane\CoreApi\Model\AccountDefsShop` |
+| `getPlatformId()` and `getPropositionId()` return an `int` | `$account->platformId` is the enum case `AccountDefsPlatformId`, or the int for a value that the SDK does not know |
+| `getGeneralSettings()->isOrderMode()` and the other methods of `GeneralSettings` return a `bool` | `$account->generalSettings->orderMode` and the other flags are the enum case `RefTypesIntBoolean::True` or `RefTypesIntBoolean::False`. For a flag that the API did not send, v11 returned `false`. In v12 the property is not initialized: read it with `??`, such as `RefTypesIntBoolean::True === ($account->generalSettings->orderMode ?? null)`. `myReturns` is an `AccountDefsGeneralSettingsMyReturns` |
+| An inactive account throws an `AccountNotActiveException`, and another error an `ApiException` of the SDK | An error response throws a generated exception, such as `GetAccountsClientErrorException` |
 
 ### Order push
 
@@ -678,7 +708,7 @@ $collection->save();
 The following legacy classes are still available. Classes marked `@internal` should not be used in new integrations.
 
 - **Order v1 (fulfilment):** `OrderCollection` (@internal), `OrderNotesCollection` (@internal), `Order`, `OrderLine`, `OrderNote`, `Product`
-- **Web services (legacy):** `AccountWebService` (@internal), `CarrierOptionsWebService` (@internal), `PrinterGroupWebService` (@internal). Use `CarrierContractDefinitionsService` for new account-level carrier contract definition lookups.
+- **Web services (legacy):** `AccountWebService` (@internal, removed in v12), `CarrierOptionsWebService` (@internal), `PrinterGroupWebService` (@internal). Use `CarrierContractDefinitionsService` for new account-level carrier contract definition lookups.
 - **Shared models (@internal):** `BaseModel`, `Recipient`, `CustomsDeclaration`, `MyParcelCustomsItem`, `PickupLocation`, `PhysicalProperties`, `MyParcelRequest`, `RequestBody`, `PrinterlessReturnRequest`, `FullStreet`
 - **Carrier value objects (@internal):** `AbstractCarrier`, `CarrierFactory`, `CarrierPostNL`, `CarrierBpost`, `CarrierDHLForYou`, `CarrierDHLEuroplus`, `CarrierDHLParcelConnect`, `CarrierDPD`, `CarrierGLS`, `CarrierBRT`, `CarrierTrunkrs`, `CarrierInPost`, `CarrierPosteItaliane`, `CarrierUPSExpressSaver`, `CarrierUPSStandard`
 - **Web service infra (@internal):** `AbstractWebService`, `HasCarrier` (trait)
