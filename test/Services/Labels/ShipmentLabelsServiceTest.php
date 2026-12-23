@@ -140,31 +140,51 @@ final class ShipmentLabelsServiceTest extends TestCase
         self::assertSame($result, $service->getLabelPdf());
     }
 
-    /**
-     * @dataProvider providePaymentRequiredContentTypes
-     */
-    public function testAPaymentRequiredResponseThrowsTheGeneratedException(string $method, string $contentType): void
+    public function testAPaymentRequiredResponseForThePdfGivesThePaymentUrl(): void
     {
-        $service = $this->createService(
-            json_encode(['data' => ['payment_instructions' => ['payment_url' => 'https://pay.test/1'], 'shipments' => []]]),
-            402,
-            $contentType
-        );
+        $payment = [
+            'id'                         => '1',
+            'hash'                       => 'test-hash',
+            'type'                       => 1,
+            'notification_hash'          => 'test-hash',
+            'original_notification_hash' => 'test-hash',
+            'paid'                       => 0,
+            'price'                      => ['amount' => 695, 'currency' => 'EUR'],
+            'payment_url'                => 'https://pay.test/1',
+            'invoices'                   => ['id' => 1, 'number' => 'TEST-1', 'status' => 1],
+        ];
+        $service = $this->createService(json_encode(['data' => ['payment_instructions' => [$payment]]]), 402);
 
-        $this->expectException(GetShipmentsLabelsPaymentRequiredException::class);
+        try {
+            $service->setPdfOfLabels([101]);
+            self::fail('A 402 response must throw.');
+        } catch (GetShipmentsLabelsPaymentRequiredException $exception) {
+            $instructions = $exception->getShipmentResponsesPaymentInstructions()->data->paymentInstructions;
 
-        $service->{$method}([101]);
+            self::assertSame('https://pay.test/1', $instructions[0]->paymentUrl);
+        }
     }
 
     /**
-     * @return array<string, array{string, string}>
+     * The API sends the unpaid shipments as `application/json`, which the spec has only for payment
+     * instructions. The model of the exception is then empty, so this test reads the response body.
      */
-    public static function providePaymentRequiredContentTypes(): array
+    public function testAPaymentRequiredResponseForTheLinkGivesTheUnpaidShipmentsInTheBody(): void
     {
-        return [
-            'label link' => ['setLinkOfLabels', 'application/vnd.shipment_label_link+json'],
-            'JSON'       => ['setPdfOfLabels', 'application/json'],
+        $unpaid  = [
+            'shipment_id'     => 101,
+            'price'           => ['amount' => 574, 'currency' => 'EUR'],
+            'price_after_vat' => ['amount' => 695, 'currency' => 'EUR'],
         ];
+        $body    = json_encode(['data' => ['shipments' => ['unpaid_shipments' => [$unpaid], 'blocked_shipments' => []]]]);
+        $service = $this->createService($body, 402);
+
+        try {
+            $service->setLinkOfLabels([101]);
+            self::fail('A 402 response must throw.');
+        } catch (GetShipmentsLabelsPaymentRequiredException $exception) {
+            self::assertSame($body, $exception->getResponse()->getContent(false));
+        }
     }
 
     public function testAnErrorResponseThatIsNotJsonThrowsTheBadResponseException(): void
