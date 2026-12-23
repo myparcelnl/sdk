@@ -7,6 +7,7 @@ namespace MyParcelNL\Sdk\Test\Services\Labels;
 use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\ApiException as GeneratedApiException;
 use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\BadResponseException;
 use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsLabelsBadRequestException;
+use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsLabelsNotAcceptableException;
 use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsLabelsNotFoundException;
 use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsLabelsPaymentRequiredException;
 use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsLabelsUnauthorizedException;
@@ -122,9 +123,10 @@ final class ShipmentLabelsServiceTest extends TestCase
     public static function provideErrorResponses(): array
     {
         return [
-            'bad request'  => [400, GetShipmentsLabelsBadRequestException::class],
-            'unauthorized' => [401, GetShipmentsLabelsUnauthorizedException::class],
-            'not found'    => [404, GetShipmentsLabelsNotFoundException::class],
+            'bad request'    => [400, GetShipmentsLabelsBadRequestException::class],
+            'unauthorized'   => [401, GetShipmentsLabelsUnauthorizedException::class],
+            'not found'      => [404, GetShipmentsLabelsNotFoundException::class],
+            'not acceptable' => [406, GetShipmentsLabelsNotAcceptableException::class],
         ];
     }
 
@@ -159,17 +161,16 @@ final class ShipmentLabelsServiceTest extends TestCase
             $service->setPdfOfLabels([101]);
             self::fail('A 402 response must throw.');
         } catch (GetShipmentsLabelsPaymentRequiredException $exception) {
-            $instructions = $exception->getShipmentResponsesPaymentInstructions()->data->paymentInstructions;
+            $instructions = $exception->getShipmentResponsesBulkShipmentLabelsPaymentRequired()->data->paymentInstructions;
 
             self::assertSame('https://pay.test/1', $instructions[0]->paymentUrl);
         }
     }
 
     /**
-     * The API sends the unpaid shipments as `application/json`, which the spec has only for payment
-     * instructions. The model of the exception is then empty, so this test reads the response body.
+     * The API sends the unpaid shipments as `application/json`, not with the content type that the request accepts.
      */
-    public function testAPaymentRequiredResponseForTheLinkGivesTheUnpaidShipmentsInTheBody(): void
+    public function testAPaymentRequiredResponseForTheLinkGivesTheUnpaidShipments(): void
     {
         $unpaid  = [
             'shipment_id'     => 101,
@@ -183,7 +184,9 @@ final class ShipmentLabelsServiceTest extends TestCase
             $service->setLinkOfLabels([101]);
             self::fail('A 402 response must throw.');
         } catch (GetShipmentsLabelsPaymentRequiredException $exception) {
-            self::assertSame($body, $exception->getResponse()->getContent(false));
+            $shipments = $exception->getShipmentResponsesBulkShipmentLabelsPaymentRequired()->data->shipments;
+
+            self::assertSame(101, $shipments->unpaidShipments[0]->shipmentId);
         }
     }
 
