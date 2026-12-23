@@ -103,6 +103,13 @@ final class ShipmentQueryServiceTest extends TestCase
         self::assertSame(['carrier_id' => '1', 'size' => '300'], $this->queryOfRequest(0));
     }
 
+    public function testQuerySendsABooleanFilterThatIsAnInteger(): void
+    {
+        $this->createService([])->query(['delivered' => 0, 'hidden' => 1]);
+
+        self::assertSame(['delivered' => '0', 'hidden' => '1', 'size' => '300'], $this->queryOfRequest(0));
+    }
+
     /**
      * The spec documents a `;`-separated string for a list of integers.
      */
