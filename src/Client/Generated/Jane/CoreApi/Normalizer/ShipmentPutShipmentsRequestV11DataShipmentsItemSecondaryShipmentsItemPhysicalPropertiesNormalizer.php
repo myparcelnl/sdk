@@ -73,7 +73,7 @@ class ShipmentPutShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemPhysi
             $dataArray['volume'] = $data->volume;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPutShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemPhysicalPropertiesConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPutShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemPhysicalPropertiesConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPutShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemPhysicalPropertiesConstraint()));
         }
         return $dataArray;
     }

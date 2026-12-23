@@ -117,7 +117,7 @@ class RefCapabilitiesResponsePhysicalPropertiesPhysicalPropertiesV1Normalizer im
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesResponsePhysicalPropertiesPhysicalPropertiesV1Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesResponsePhysicalPropertiesPhysicalPropertiesV1Constraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesResponsePhysicalPropertiesPhysicalPropertiesV1Constraint()));
         }
         return $dataArray;
     }

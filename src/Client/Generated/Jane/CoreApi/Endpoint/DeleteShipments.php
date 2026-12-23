@@ -9,7 +9,7 @@ class DeleteShipments extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runt
     /**
      * This operation can be used to delete shipments for which a label has not yet been created.
      * However, outside of housekeeping, this is not really necessary since Shipments not handed over to the distributor will not be billed by MyParcel; thus unused shipments which are not deleted have no financial consequences.
-     * @param mixed $ids One or more shipment IDs. Separate multiple shipment IDs using `;`.
+     * @param mixed $ids One or more shipment IDs. Separate multiple IDs with `;` or `,`, such as `1;2` or `1,2`.
      * @param array{
      *    "User-Agent"?: string, //To give us insight into where requests come from and API documentation usage, you should send a `User-Agent` header with all your requests. This header should include information about your integration, the CMS/platform and the backend you are using.
      * } $headerParameters
@@ -28,7 +28,7 @@ class DeleteShipments extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runt
     }
     public function getUri(): string
     {
-        return str_replace(['{ids}'], [rawurlencode((string) $this->ids)], '/shipments/{ids}');
+        return str_replace(['{ids}'], [$this->encodePathStyledValue('ids', $this->ids)], '/shipments/{ids}');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

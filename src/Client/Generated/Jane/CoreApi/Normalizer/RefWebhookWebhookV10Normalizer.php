@@ -67,7 +67,7 @@ class RefWebhookWebhookV10Normalizer implements DenormalizerInterface, Normalize
             $dataArray['url'] = $data->url;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefWebhookWebhookV10Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefWebhookWebhookV10Constraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefWebhookWebhookV10Constraint()));
         }
         return $dataArray;
     }

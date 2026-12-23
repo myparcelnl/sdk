@@ -407,6 +407,22 @@ foreach ($response->data->shipments as $shipment) {
 }
 ```
 
+The same client reads the account and the shop of the API key:
+
+```php
+use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\BillingDefsBillingMethod;
+use MyParcelNL\Sdk\Services\CoreApi\CoreApiFactory;
+
+$account   = CoreApiFactory::make('your-api-key')->getAccounts()->data->accounts[0];
+$shop      = $account->shops[0];
+$isPrepaid = in_array($shop->billing->billingMethod, [
+    BillingDefsBillingMethod::Prepayment,
+    BillingDefsBillingMethod::PrepaymentDirectDebitRequest,
+], true);
+```
+
+An API key belongs to one shop, so `shops` holds only that shop. `getShops()` gives a 401 when the account has more than one shop. `getAccountsByIds()` and `getShopsByIds()` take IDs.
+
 `IamApiFactory::make()` builds the IAM client. The client of `CoreApiFactory::make()` also has the methods for the
 webhook endpoints, such as `getWebhookSubscriptions()`. `EcommerceApiFactory::make()` builds the e-commerce client for a connected shop. The SDK has no factory for the private Core API client and the Order API client. [UPGRADE.md](UPGRADE.md) lists the
 differences with the openapi-generator clients of v11.
@@ -415,7 +431,7 @@ differences with the openapi-generator clients of v11.
 
 The following are still available but will be replaced in a future release:
 
-- **Web services (@internal):** `AccountWebService`, `CarrierOptionsWebService`, `PrinterGroupWebService`
+- **Web services (@internal):** `CarrierOptionsWebService`, `PrinterGroupWebService`
 - **Order v1 fulfilment:** `OrderCollection` (@internal), `OrderNotesCollection` (@internal), `Order`, `OrderLine`, `OrderNote`, `Product`
 - **Carrier models, shared models, helpers (@internal)** — see [UPGRADE.md](UPGRADE.md) for the full list
 

@@ -84,7 +84,7 @@ class ShipmentPostShipmentsRequestV11DataShipmentsItemGeneralSettingsNormalizer 
             $dataArray['printer_identifier'] = $data->printerIdentifier;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostShipmentsRequestV11DataShipmentsItemGeneralSettingsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostShipmentsRequestV11DataShipmentsItemGeneralSettingsConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostShipmentsRequestV11DataShipmentsItemGeneralSettingsConstraint()));
         }
         return $dataArray;
     }

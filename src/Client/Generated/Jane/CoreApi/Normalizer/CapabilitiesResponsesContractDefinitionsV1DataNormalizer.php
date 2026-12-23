@@ -58,7 +58,7 @@ class CapabilitiesResponsesContractDefinitionsV1DataNormalizer implements Denorm
             $dataArray['contract_definitions'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CapabilitiesResponsesContractDefinitionsV1DataConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CapabilitiesResponsesContractDefinitionsV1DataConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CapabilitiesResponsesContractDefinitionsV1DataConstraint()));
         }
         return $dataArray;
     }

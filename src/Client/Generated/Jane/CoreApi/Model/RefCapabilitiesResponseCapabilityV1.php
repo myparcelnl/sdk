@@ -40,4 +40,12 @@ class RefCapabilitiesResponseCapabilityV1
      * @var RefCapabilitiesResponseCollo
      */
     public RefCapabilitiesResponseCollo $collo;
+    /**
+     * Choices for the Incoterms® of the Shipment.
+     * Only present when incoterms are available.
+     * 
+     *
+     * @var RefCapabilitiesResponseIncotermsIncoterms
+     */
+    public RefCapabilitiesResponseIncotermsIncoterms $incoterms;
 }

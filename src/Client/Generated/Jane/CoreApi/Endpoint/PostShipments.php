@@ -19,6 +19,10 @@ class PostShipments extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtim
      *                         //when requesting multiple pages worth of labels. Subsequent pages use the default positioning `1;2;3;4`.
      *    "collect_date"?: string,
      *    "delivery_options_identifier"?: string,
+     *    "sort"?: string, //The sequence of the labels. A6 labels always come before A4 labels. Within each label size,
+     *                     //`shipment_id` (default) groups the labels per carrier, sorted by Shipment ID, and
+     *                     //`request_order` keeps the sequence of the requested Shipment IDs, or of the Shipments in the
+     *                     //request body, across carriers. Multi collo Shipments stay together, main Shipment first.
      *    "send_return_mail"?: int, //Whether to send the return email to the consumer when creating return shipments. Defaults to `1`.
      * } $queryParameters
      * @param array{
@@ -68,11 +72,12 @@ class PostShipments extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtim
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
         $optionsResolver = parent::getQueryOptionsResolver();
-        $optionsResolver->setDefined(['format', 'positions', 'collect_date', 'delivery_options_identifier', 'send_return_mail']);
+        $optionsResolver->setDefined(['format', 'positions', 'collect_date', 'delivery_options_identifier', 'sort', 'send_return_mail']);
         $optionsResolver->setRequired([]);
         $optionsResolver->setDefaults([]);
         $optionsResolver->addAllowedTypes('collect_date', ['string', 'null']);
         $optionsResolver->addAllowedTypes('delivery_options_identifier', ['string', 'null']);
+        $optionsResolver->addAllowedTypes('sort', ['string']);
         $optionsResolver->addAllowedTypes('send_return_mail', ['int']);
         return $optionsResolver;
     }
@@ -84,6 +89,10 @@ class PostShipments extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtim
         $optionsResolver->setDefaults([]);
         $optionsResolver->addAllowedTypes('User-Agent', ['string']);
         return $optionsResolver;
+    }
+    protected function getQueryStyles(): array
+    {
+        return ['positions' => ['style' => 'form', 'explode' => false]];
     }
     /**
      * {@inheritdoc}

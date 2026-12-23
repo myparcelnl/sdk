@@ -58,7 +58,7 @@ class ShipmentResponsesDeliveryOptionsV2DataNormalizer implements DenormalizerIn
             $dataArray['deliveries'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDeliveryOptionsV2DataConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDeliveryOptionsV2DataConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDeliveryOptionsV2DataConstraint()));
         }
         return $dataArray;
     }

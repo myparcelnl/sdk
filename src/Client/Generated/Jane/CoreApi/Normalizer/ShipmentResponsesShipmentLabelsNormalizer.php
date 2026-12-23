@@ -49,7 +49,7 @@ class ShipmentResponsesShipmentLabelsNormalizer implements DenormalizerInterface
             $dataArray['data'] = $data->data;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesShipmentLabelsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesShipmentLabelsConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesShipmentLabelsConstraint()));
         }
         return $dataArray;
     }

@@ -60,7 +60,7 @@ class ShipmentPostUnrelatedReturnShipmentsRequestDataReturnShipmentsItemGeneralS
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostUnrelatedReturnShipmentsRequestDataReturnShipmentsItemGeneralSettingsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostUnrelatedReturnShipmentsRequestDataReturnShipmentsItemGeneralSettingsConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostUnrelatedReturnShipmentsRequestDataReturnShipmentsItemGeneralSettingsConstraint()));
         }
         return $dataArray;
     }

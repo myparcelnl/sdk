@@ -50,7 +50,7 @@ class CommonResponsesDownloadUrlDataNormalizer implements DenormalizerInterface,
             $dataArray['download_url'] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonResponsesDownloadUrlDataConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonResponsesDownloadUrlDataConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonResponsesDownloadUrlDataConstraint()));
         }
         return $dataArray;
     }

@@ -50,7 +50,7 @@ class WebhooksResponsesPostWebhookSubscriptionsNormalizer implements Denormalize
             $dataArray['data'] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\WebhooksResponsesPostWebhookSubscriptionsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\WebhooksResponsesPostWebhookSubscriptionsConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\WebhooksResponsesPostWebhookSubscriptionsConstraint()));
         }
         return $dataArray;
     }

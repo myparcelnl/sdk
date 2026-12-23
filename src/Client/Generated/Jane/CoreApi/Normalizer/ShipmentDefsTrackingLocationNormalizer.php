@@ -225,7 +225,7 @@ class ShipmentDefsTrackingLocationNormalizer implements DenormalizerInterface, N
             $dataArray['latitude'] = $value_8;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsTrackingLocationConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsTrackingLocationConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsTrackingLocationConstraint()));
         }
         return $dataArray;
     }

@@ -45,6 +45,15 @@ class RatesPostRatesRequestV1DataRatesItem
      */
     public RefShipmentPackageType|int $packageType;
     /**
+     * The Incoterms® that apply to the Shipment.
+     * 
+     * When omitted, the default rule of the carrier applies.
+     * 
+     *
+     * @var RefShipmentIncoterms
+     */
+    public RefShipmentIncoterms $incoterms;
+    /**
      * Physical properties of the package.
      *
      * @var RatesPostRatesRequestV1DataRatesItemPhysicalProperties

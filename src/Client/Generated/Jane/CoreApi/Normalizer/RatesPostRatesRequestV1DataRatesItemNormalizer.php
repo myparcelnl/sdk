@@ -61,6 +61,9 @@ class RatesPostRatesRequestV1DataRatesItemNormalizer implements DenormalizerInte
         if (\array_key_exists('package_type', $data)) {
             $object->packageType = is_int($data['package_type']) ? \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentPackageType::tryFrom($data['package_type']) ?? $data['package_type'] : $data['package_type'];
         }
+        if (\array_key_exists('incoterms', $data)) {
+            $object->incoterms = $this->denormalizer->denormalize($data['incoterms'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentIncoterms::class, 'json', $context);
+        }
         if (\array_key_exists('physical_properties', $data)) {
             $object->physicalProperties = $this->denormalizer->denormalize($data['physical_properties'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RatesPostRatesRequestV1DataRatesItemPhysicalProperties::class, 'json', $context);
         }
@@ -108,13 +111,17 @@ class RatesPostRatesRequestV1DataRatesItemNormalizer implements DenormalizerInte
         if (null !== ($data->packageType ?? null)) {
             $dataArray['package_type'] = $data->packageType instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentPackageType ? $data->packageType->value : $data->packageType;
         }
+        if (array_key_exists('incoterms', get_object_vars($data))) {
+            $normalized_3 = $data->incoterms === null ? null : $this->normalizer->normalize($data->incoterms, 'json', $context);
+            $dataArray['incoterms'] = \is_iterable($normalized_3) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_3) : $normalized_3;
+        }
         if (array_key_exists('physicalProperties', get_object_vars($data))) {
-            $normalized_3 = $data->physicalProperties === null ? null : $this->normalizer->normalize($data->physicalProperties, 'json', $context);
-            $dataArray['physical_properties'] = \is_iterable($normalized_3) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_3) : $normalized_3;
+            $normalized_4 = $data->physicalProperties === null ? null : $this->normalizer->normalize($data->physicalProperties, 'json', $context);
+            $dataArray['physical_properties'] = \is_iterable($normalized_4) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
         if (array_key_exists('options', get_object_vars($data))) {
-            $normalized_4 = $data->options === null ? null : $this->normalizer->normalize($data->options, 'json', $context);
-            $dataArray['options'] = \is_iterable($normalized_4) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_4) : $normalized_4;
+            $normalized_5 = $data->options === null ? null : $this->normalizer->normalize($data->options, 'json', $context);
+            $dataArray['options'] = \is_iterable($normalized_5) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_5) : $normalized_5;
         }
         if (array_key_exists('deliveryType', get_object_vars($data))) {
             $dataArray['delivery_type'] = $data->deliveryType instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RatesPostRatesRequestV1DataRatesItemDeliveryType ? $data->deliveryType->value : $data->deliveryType;
@@ -129,7 +136,7 @@ class RatesPostRatesRequestV1DataRatesItemNormalizer implements DenormalizerInte
             $dataArray['collo'] = $data->collo;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RatesPostRatesRequestV1DataRatesItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RatesPostRatesRequestV1DataRatesItemConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RatesPostRatesRequestV1DataRatesItemConstraint()));
         }
         return $dataArray;
     }

@@ -58,7 +58,7 @@ class WebhooksResponsesPostWebhookSubscriptionsDataNormalizer implements Denorma
             $dataArray['ids'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\WebhooksResponsesPostWebhookSubscriptionsDataConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\WebhooksResponsesPostWebhookSubscriptionsDataConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\WebhooksResponsesPostWebhookSubscriptionsDataConstraint()));
         }
         return $dataArray;
     }

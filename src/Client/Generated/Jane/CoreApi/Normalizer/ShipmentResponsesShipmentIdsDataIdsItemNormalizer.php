@@ -74,7 +74,7 @@ class ShipmentResponsesShipmentIdsDataIdsItemNormalizer implements DenormalizerI
             $dataArray['reference_identifier'] = $value;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesShipmentIdsDataIdsItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesShipmentIdsDataIdsItemConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesShipmentIdsDataIdsItemConstraint()));
         }
         return $dataArray;
     }

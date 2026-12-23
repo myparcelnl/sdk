@@ -70,6 +70,9 @@ class CapabilitiesPostCapabilitiesRequestV2Normalizer implements DenormalizerInt
         if (\array_key_exists('pickup', $data)) {
             $object->pickup = $this->denormalizer->denormalize($data['pickup'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CapabilitiesPostCapabilitiesRequestV2Pickup::class, 'json', $context);
         }
+        if (\array_key_exists('incoterms', $data)) {
+            $object->incoterms = $this->denormalizer->denormalize($data['incoterms'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentIncoterms::class, 'json', $context);
+        }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
@@ -113,8 +116,12 @@ class CapabilitiesPostCapabilitiesRequestV2Normalizer implements DenormalizerInt
             $normalized_4 = $data->pickup === null ? null : $this->normalizer->normalize($data->pickup, 'json', $context);
             $dataArray['pickup'] = \is_iterable($normalized_4) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
+        if (array_key_exists('incoterms', get_object_vars($data))) {
+            $normalized_5 = $data->incoterms === null ? null : $this->normalizer->normalize($data->incoterms, 'json', $context);
+            $dataArray['incoterms'] = \is_iterable($normalized_5) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_5) : $normalized_5;
+        }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CapabilitiesPostCapabilitiesRequestV2Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CapabilitiesPostCapabilitiesRequestV2Constraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CapabilitiesPostCapabilitiesRequestV2Constraint()));
         }
         return $dataArray;
     }

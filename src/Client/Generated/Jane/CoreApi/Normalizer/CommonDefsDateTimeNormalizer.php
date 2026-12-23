@@ -74,7 +74,7 @@ class CommonDefsDateTimeNormalizer implements DenormalizerInterface, NormalizerI
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonDefsDateTimeConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonDefsDateTimeConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonDefsDateTimeConstraint()));
         }
         return $dataArray;
     }

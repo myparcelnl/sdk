@@ -58,6 +58,9 @@ class RatesPostRatesRequestV2Normalizer implements DenormalizerInterface, Normal
         if (\array_key_exists('packageType', $data)) {
             $object->packageType = is_string($data['packageType']) ? \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentPackageTypeV2::tryFrom($data['packageType']) ?? $data['packageType'] : $data['packageType'];
         }
+        if (\array_key_exists('incoterms', $data)) {
+            $object->incoterms = $this->denormalizer->denormalize($data['incoterms'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentIncoterms::class, 'json', $context);
+        }
         if (\array_key_exists('physicalProperties', $data)) {
             $object->physicalProperties = $this->denormalizer->denormalize($data['physicalProperties'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RatesPostRatesRequestV2PhysicalProperties::class, 'json', $context);
         }
@@ -102,13 +105,17 @@ class RatesPostRatesRequestV2Normalizer implements DenormalizerInterface, Normal
         if (null !== ($data->packageType ?? null)) {
             $dataArray['packageType'] = $data->packageType instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentPackageTypeV2 ? $data->packageType->value : $data->packageType;
         }
+        if (array_key_exists('incoterms', get_object_vars($data))) {
+            $normalized_3 = $data->incoterms === null ? null : $this->normalizer->normalize($data->incoterms, 'json', $context);
+            $dataArray['incoterms'] = \is_iterable($normalized_3) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_3) : $normalized_3;
+        }
         if (array_key_exists('physicalProperties', get_object_vars($data))) {
-            $normalized_3 = $data->physicalProperties === null ? null : $this->normalizer->normalize($data->physicalProperties, 'json', $context);
-            $dataArray['physicalProperties'] = \is_iterable($normalized_3) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_3) : $normalized_3;
+            $normalized_4 = $data->physicalProperties === null ? null : $this->normalizer->normalize($data->physicalProperties, 'json', $context);
+            $dataArray['physicalProperties'] = \is_iterable($normalized_4) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
         if (array_key_exists('options', get_object_vars($data))) {
-            $normalized_4 = $data->options === null ? null : $this->normalizer->normalize($data->options, 'json', $context);
-            $dataArray['options'] = \is_iterable($normalized_4) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_4) : $normalized_4;
+            $normalized_5 = $data->options === null ? null : $this->normalizer->normalize($data->options, 'json', $context);
+            $dataArray['options'] = \is_iterable($normalized_5) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_5) : $normalized_5;
         }
         if (array_key_exists('deliveryType', get_object_vars($data))) {
             $dataArray['deliveryType'] = $data->deliveryType instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RatesPostRatesRequestV2DeliveryType ? $data->deliveryType->value : $data->deliveryType;
@@ -120,7 +127,7 @@ class RatesPostRatesRequestV2Normalizer implements DenormalizerInterface, Normal
             $dataArray['collo'] = $data->collo;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RatesPostRatesRequestV2Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RatesPostRatesRequestV2Constraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RatesPostRatesRequestV2Constraint()));
         }
         return $dataArray;
     }

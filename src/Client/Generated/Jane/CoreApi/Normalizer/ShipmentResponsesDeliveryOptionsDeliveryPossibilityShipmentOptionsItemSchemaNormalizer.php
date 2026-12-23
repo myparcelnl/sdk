@@ -63,7 +63,7 @@ class ShipmentResponsesDeliveryOptionsDeliveryPossibilityShipmentOptionsItemSche
             $dataArray['enum'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDeliveryOptionsDeliveryPossibilityShipmentOptionsItemSchemaConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDeliveryOptionsDeliveryPossibilityShipmentOptionsItemSchemaConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDeliveryOptionsDeliveryPossibilityShipmentOptionsItemSchemaConstraint()));
         }
         return $dataArray;
     }

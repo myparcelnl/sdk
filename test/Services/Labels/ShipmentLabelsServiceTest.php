@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace MyParcelNL\Sdk\Test\Services\Labels;
 
+use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\ApiException as GeneratedApiException;
 use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\BadResponseException;
-use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsLabelsClientErrorException;
+use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsLabelsBadRequestException;
+use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsLabelsNotAcceptableException;
 use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsLabelsNotFoundException;
 use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsLabelsPaymentRequiredException;
+use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsLabelsUnauthorizedException;
 use MyParcelNL\Sdk\Client\Jane\JaneClientFactory;
 use MyParcelNL\Sdk\Exception\ApiException;
 use MyParcelNL\Sdk\Exception\MissingFieldException;
@@ -98,16 +101,33 @@ final class ShipmentLabelsServiceTest extends TestCase
         ];
     }
 
-    public function testAnErrorResponseThrowsTheGeneratedException(): void
+    /**
+     * @dataProvider provideErrorResponses
+     */
+    public function testAnErrorResponseThrowsTheGeneratedException(int $status, string $exceptionClass): void
     {
-        $service = $this->createService('{"message":"Not found","request_id":"1","status_code":404,"errors":[]}', 404);
+        $service = $this->createService(json_encode(['message' => 'Error', 'request_id' => '1', 'status_code' => $status, 'errors' => []]), $status);
 
         try {
             $service->setLinkOfLabels([101]);
-            self::fail('A 404 response must throw.');
-        } catch (GetShipmentsLabelsNotFoundException $exception) {
-            self::assertSame(404, $exception->getResponse()->getStatusCode());
+            self::fail(sprintf('A %d response must throw.', $status));
+        } catch (GeneratedApiException $exception) {
+            self::assertInstanceOf($exceptionClass, $exception);
+            self::assertSame($status, $exception->getResponse()->getStatusCode());
         }
+    }
+
+    /**
+     * @return array<string, array{int, class-string}>
+     */
+    public static function provideErrorResponses(): array
+    {
+        return [
+            'bad request'    => [400, GetShipmentsLabelsBadRequestException::class],
+            'unauthorized'   => [401, GetShipmentsLabelsUnauthorizedException::class],
+            'not found'      => [404, GetShipmentsLabelsNotFoundException::class],
+            'not acceptable' => [406, GetShipmentsLabelsNotAcceptableException::class],
+        ];
     }
 
     public function testSetPdfOfLabelsSendsThePdfAcceptHeaderAndStoresThePdf(): void
@@ -122,37 +142,52 @@ final class ShipmentLabelsServiceTest extends TestCase
         self::assertSame($result, $service->getLabelPdf());
     }
 
-    /**
-     * The generated endpoint reads a 402 as payment instructions only with the content type
-     * `application/vnd.shipment_label_link+json`.
-     */
-    public function testAPaymentRequiredResponseThrowsTheGeneratedException(): void
+    public function testAPaymentRequiredResponseForThePdfGivesThePaymentUrl(): void
     {
-        $service = $this->createService(
-            json_encode(['data' => ['payment_instructions' => ['payment_url' => 'https://pay.test/1'], 'shipments' => []]]),
-            402,
-            'application/vnd.shipment_label_link+json'
-        );
+        $payment = [
+            'id'                         => '1',
+            'hash'                       => 'test-hash',
+            'type'                       => 1,
+            'notification_hash'          => 'test-hash',
+            'original_notification_hash' => 'test-hash',
+            'paid'                       => 0,
+            'price'                      => ['amount' => 695, 'currency' => 'EUR'],
+            'payment_url'                => 'https://pay.test/1',
+            'invoices'                   => ['id' => 1, 'number' => 'TEST-1', 'status' => 1],
+        ];
+        $service = $this->createService(json_encode(['data' => ['payment_instructions' => [$payment]]]), 402);
 
-        $this->expectException(GetShipmentsLabelsPaymentRequiredException::class);
+        try {
+            $service->setPdfOfLabels([101]);
+            self::fail('A 402 response must throw.');
+        } catch (GetShipmentsLabelsPaymentRequiredException $exception) {
+            $instructions = $exception->getShipmentResponsesBulkShipmentLabelsPaymentRequired()->data->paymentInstructions;
 
-        $service->setLinkOfLabels([101]);
+            self::assertSame('https://pay.test/1', $instructions[0]->paymentUrl);
+        }
     }
 
     /**
-     * A 402 with another content type than the label link, such as `application/json`, throws the
-     * client error exception. The generated endpoint reads payment instructions only for the label link.
+     * The API sends the unpaid shipments as `application/json`, not with the content type that the request accepts.
      */
-    public function testAPaymentRequiredResponseWithAJsonBodyThrowsTheClientErrorException(): void
+    public function testAPaymentRequiredResponseForTheLinkGivesTheUnpaidShipments(): void
     {
-        $service = $this->createService(
-            json_encode(['data' => ['payment_instructions' => ['payment_url' => 'https://pay.test/1'], 'shipments' => []]]),
-            402
-        );
+        $unpaid  = [
+            'shipment_id'     => 101,
+            'price'           => ['amount' => 574, 'currency' => 'EUR'],
+            'price_after_vat' => ['amount' => 695, 'currency' => 'EUR'],
+        ];
+        $body    = json_encode(['data' => ['shipments' => ['unpaid_shipments' => [$unpaid], 'blocked_shipments' => []]]]);
+        $service = $this->createService($body, 402);
 
-        $this->expectException(GetShipmentsLabelsClientErrorException::class);
+        try {
+            $service->setLinkOfLabels([101]);
+            self::fail('A 402 response must throw.');
+        } catch (GetShipmentsLabelsPaymentRequiredException $exception) {
+            $shipments = $exception->getShipmentResponsesBulkShipmentLabelsPaymentRequired()->data->shipments;
 
-        $service->setPdfOfLabels([101]);
+            self::assertSame(101, $shipments->unpaidShipments[0]->shipmentId);
+        }
     }
 
     public function testAnErrorResponseThatIsNotJsonThrowsTheBadResponseException(): void

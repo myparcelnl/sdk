@@ -49,7 +49,7 @@ class CapabilitiesPostContractDefinitionsRequestV1DataNormalizer implements Deno
             $dataArray['carrier_id'] = $data->carrierId instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CapabilitiesPostContractDefinitionsRequestV1DataCarrierId ? $data->carrierId->value : $data->carrierId;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CapabilitiesPostContractDefinitionsRequestV1DataConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CapabilitiesPostContractDefinitionsRequestV1DataConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CapabilitiesPostContractDefinitionsRequestV1DataConstraint()));
         }
         return $dataArray;
     }

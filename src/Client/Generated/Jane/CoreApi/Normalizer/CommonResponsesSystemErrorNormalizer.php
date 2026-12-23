@@ -93,7 +93,7 @@ class CommonResponsesSystemErrorNormalizer implements DenormalizerInterface, Nor
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonResponsesSystemErrorConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonResponsesSystemErrorConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonResponsesSystemErrorConstraint()));
         }
         return $dataArray;
     }

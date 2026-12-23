@@ -56,7 +56,7 @@ class ShipmentPostShipmentsRequestDataShipmentsItemNormalizer implements Denorma
             $object->recipient = $this->denormalizer->denormalize($data['recipient'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentPostShipmentsRequestDataShipmentsItemRecipient::class, 'json', $context);
         }
         if (\array_key_exists('sender', $data)) {
-            $object->sender = $this->denormalizer->denormalize($data['sender'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentSender::class, 'json', $context);
+            $object->sender = $this->denormalizer->denormalize($data['sender'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentPostShipmentsRequestDataShipmentsItemSender::class, 'json', $context);
         }
         if (\array_key_exists('recipients', $data)) {
             $values = [];
@@ -182,7 +182,7 @@ class ShipmentPostShipmentsRequestDataShipmentsItemNormalizer implements Denorma
             $dataArray['hidden'] = $data->hidden instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentPostShipmentsRequestDataShipmentsItemHidden ? $data->hidden->value : $data->hidden;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostShipmentsRequestDataShipmentsItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostShipmentsRequestDataShipmentsItemConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostShipmentsRequestDataShipmentsItemConstraint()));
         }
         return $dataArray;
     }

@@ -55,7 +55,7 @@ class ShipmentDefsExternalTrackTraceLinkNormalizer implements DenormalizerInterf
             $dataArray['barcode'] = $data->barcode;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsExternalTrackTraceLinkConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsExternalTrackTraceLinkConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsExternalTrackTraceLinkConstraint()));
         }
         return $dataArray;
     }

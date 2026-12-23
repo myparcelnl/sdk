@@ -87,7 +87,7 @@ class ShipmentDefsDeliveryMomentPropertiesTimeFrameNormalizer implements Denorma
             $dataArray['end'] = $value_1;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsDeliveryMomentPropertiesTimeFrameConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsDeliveryMomentPropertiesTimeFrameConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsDeliveryMomentPropertiesTimeFrameConstraint()));
         }
         return $dataArray;
     }

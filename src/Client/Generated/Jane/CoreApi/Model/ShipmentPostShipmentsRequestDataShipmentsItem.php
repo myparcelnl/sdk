@@ -21,9 +21,11 @@ class ShipmentPostShipmentsRequestDataShipmentsItem
      */
     public ShipmentPostShipmentsRequestDataShipmentsItemRecipient $recipient;
     /**
-     * @var RefShipmentSender
+     * Sender address that differs from the shop's return address. Requires a Premium subscription bundle or higher. When omitted, the shop's return address is used. Ignored for return shipments.
+     *
+     * @var ShipmentPostShipmentsRequestDataShipmentsItemSender
      */
-    public RefShipmentSender $sender;
+    public ShipmentPostShipmentsRequestDataShipmentsItemSender $sender;
     /**
      * @var list<int>
      */

@@ -64,7 +64,7 @@ class CapabilitiesPostCapabilitiesRequestV2RecipientNormalizer implements Denorm
             $dataArray['isBusiness'] = $data->isBusiness;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CapabilitiesPostCapabilitiesRequestV2RecipientConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CapabilitiesPostCapabilitiesRequestV2RecipientConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CapabilitiesPostCapabilitiesRequestV2RecipientConstraint()));
         }
         return $dataArray;
     }

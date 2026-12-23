@@ -49,7 +49,7 @@ class RefShipmentIncotermsNormalizer implements DenormalizerInterface, Normalize
             $dataArray['rule'] = $data->rule instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsIncotermsRule ? $data->rule->value : $data->rule;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefShipmentIncotermsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefShipmentIncotermsConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefShipmentIncotermsConstraint()));
         }
         return $dataArray;
     }

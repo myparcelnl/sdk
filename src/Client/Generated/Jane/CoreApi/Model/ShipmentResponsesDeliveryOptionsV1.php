@@ -9,7 +9,7 @@ class ShipmentResponsesDeliveryOptionsV1
      */
     public ShipmentResponsesDeliveryOptionsV1Data $data;
     /**
-     * @var list<Error>|list<ShipmentResponsesDeliveryOptionsV1ErrorsItemAnyOf>
+     * @var list<Error>|list<ShipmentResponsesDeliveryOptionsV1ErrorsItemAnyOf1>
      */
     public array $errors;
 }

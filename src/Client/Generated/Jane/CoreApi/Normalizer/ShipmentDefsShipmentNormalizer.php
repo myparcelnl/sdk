@@ -666,7 +666,7 @@ class ShipmentDefsShipmentNormalizer implements DenormalizerInterface, Normalize
             $dataArray['modified_by'] = $data->modifiedBy;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsShipmentConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsShipmentConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsShipmentConstraint()));
         }
         return $dataArray;
     }

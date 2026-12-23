@@ -6,12 +6,19 @@ class GetTrackTraces extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runti
 {
     protected $accept;
     /**
-     * Get detailed Track & Trace information for one or more shipments.
+     * Get detailed Track and Trace information for one or more shipments.
+     *
+     * This operation can be called without authorization. In that case the `sender` and `recipient` only contain
+     * their address, the `recipient` also contains the `person`, and the `signature` is never included, even when it
+     * is requested in `extra_info`.
+     *
      * @param array{
      *    "barcode"?: string,
      *    "country_code"?: string,
      *    "external_identifier"?: string,
-     *    "extra_info"?: string, //Enables extra info in the response that is not included by default for performance reasons.
+     *    "extra_info"?: string|array, //Enables extra info in the response that is not included by default for performance reasons. Give one value, a
+     *                                 //`;`-separated list such as `delivery_moment;signature`, or a `,`-separated list such as
+     *                                 //`delivery_moment,signature`. The `signature` is only included for authorized requests.
      *    "postal_code"?: string, //The postal code for which to fetch the resources.
      *    "sort"?: string, //Sort order. Defaults to `desc`.
      * } $queryParameters
@@ -55,7 +62,7 @@ class GetTrackTraces extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runti
         $optionsResolver->addAllowedTypes('barcode', ['string']);
         $optionsResolver->addAllowedTypes('country_code', ['string']);
         $optionsResolver->addAllowedTypes('external_identifier', ['string']);
-        $optionsResolver->addAllowedTypes('extra_info', ['string']);
+        $optionsResolver->addAllowedTypes('extra_info', ['string', 'array']);
         $optionsResolver->addAllowedTypes('postal_code', ['string', 'null']);
         return $optionsResolver;
     }
@@ -67,6 +74,10 @@ class GetTrackTraces extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runti
         $optionsResolver->setDefaults([]);
         $optionsResolver->addAllowedTypes('User-Agent', ['string']);
         return $optionsResolver;
+    }
+    protected function getQueryStyles(): array
+    {
+        return ['extra_info' => ['style' => 'form', 'explode' => false]];
     }
     /**
      * {@inheritdoc}

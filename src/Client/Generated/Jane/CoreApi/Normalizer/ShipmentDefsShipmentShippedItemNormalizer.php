@@ -148,7 +148,7 @@ class ShipmentDefsShipmentShippedItemNormalizer implements DenormalizerInterface
             $dataArray['order_identifier'] = $value_4;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsShipmentShippedItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsShipmentShippedItemConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsShipmentShippedItemConstraint()));
         }
         return $dataArray;
     }

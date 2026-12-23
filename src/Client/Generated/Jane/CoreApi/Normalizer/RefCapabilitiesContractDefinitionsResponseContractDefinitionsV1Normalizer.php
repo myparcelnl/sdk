@@ -40,6 +40,9 @@ class RefCapabilitiesContractDefinitionsResponseContractDefinitionsV1Normalizer 
         if (\array_key_exists('carrier_id', $data)) {
             $object->carrierId = is_int($data['carrier_id']) ? \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefCapabilitiesSharedCarrier::tryFrom($data['carrier_id']) ?? $data['carrier_id'] : $data['carrier_id'];
         }
+        if (\array_key_exists('contract', $data)) {
+            $object->contract = $this->denormalizer->denormalize($data['contract'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefCapabilitiesSharedContractV1::class, 'json', $context);
+        }
         if (\array_key_exists('package_types', $data)) {
             $values = [];
             foreach ($data['package_types'] as $value) {
@@ -75,6 +78,10 @@ class RefCapabilitiesContractDefinitionsResponseContractDefinitionsV1Normalizer 
         if (null !== ($data->carrierId ?? null)) {
             $dataArray['carrier_id'] = $data->carrierId instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefCapabilitiesSharedCarrier ? $data->carrierId->value : $data->carrierId;
         }
+        if (array_key_exists('contract', get_object_vars($data))) {
+            $normalized = $data->contract === null ? null : $this->normalizer->normalize($data->contract, 'json', $context);
+            $dataArray['contract'] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized) : $normalized;
+        }
         if (null !== ($data->packageTypes ?? null)) {
             $values = [];
             foreach ($data->packageTypes as $value) {
@@ -83,8 +90,8 @@ class RefCapabilitiesContractDefinitionsResponseContractDefinitionsV1Normalizer 
             $dataArray['package_types'] = $values;
         }
         if (null !== ($data->options ?? null)) {
-            $normalized = $this->normalizer->normalize($data->options, 'json', $context);
-            $dataArray['options'] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized) : $normalized;
+            $normalized_1 = $this->normalizer->normalize($data->options, 'json', $context);
+            $dataArray['options'] = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (null !== ($data->deliveryTypes ?? null)) {
             $values_1 = [];
@@ -101,11 +108,11 @@ class RefCapabilitiesContractDefinitionsResponseContractDefinitionsV1Normalizer 
             $dataArray['transaction_types'] = $values_2;
         }
         if (null !== ($data->collo ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->collo, 'json', $context);
-            $dataArray['collo'] = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_1) : $normalized_1;
+            $normalized_2 = $this->normalizer->normalize($data->collo, 'json', $context);
+            $dataArray['collo'] = \is_iterable($normalized_2) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesContractDefinitionsResponseContractDefinitionsV1Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesContractDefinitionsResponseContractDefinitionsV1Constraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesContractDefinitionsResponseContractDefinitionsV1Constraint()));
         }
         return $dataArray;
     }

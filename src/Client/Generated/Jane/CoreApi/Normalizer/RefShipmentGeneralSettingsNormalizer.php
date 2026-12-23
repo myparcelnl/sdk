@@ -56,6 +56,9 @@ class RefShipmentGeneralSettingsNormalizer implements DenormalizerInterface, Nor
         if (\array_key_exists('printer_identifier', $data)) {
             $object->printerIdentifier = $data['printer_identifier'];
         }
+        if (\array_key_exists('cancellable_until', $data)) {
+            $object->cancellableUntil = $data['cancellable_until'];
+        }
         if (\array_key_exists('tracktrace', $data)) {
             $object->tracktrace = $this->denormalizer->denormalize($data['tracktrace'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentGeneralSettingsTracktrace::class, 'json', $context);
         }
@@ -86,12 +89,15 @@ class RefShipmentGeneralSettingsNormalizer implements DenormalizerInterface, Nor
         if (array_key_exists('printerIdentifier', get_object_vars($data))) {
             $dataArray['printer_identifier'] = $data->printerIdentifier;
         }
+        if (array_key_exists('cancellableUntil', get_object_vars($data))) {
+            $dataArray['cancellable_until'] = $data->cancellableUntil;
+        }
         if (array_key_exists('tracktrace', get_object_vars($data))) {
             $normalized = $data->tracktrace === null ? null : $this->normalizer->normalize($data->tracktrace, 'json', $context);
             $dataArray['tracktrace'] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefShipmentGeneralSettingsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefShipmentGeneralSettingsConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefShipmentGeneralSettingsConstraint()));
         }
         return $dataArray;
     }

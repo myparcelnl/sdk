@@ -192,7 +192,7 @@ class ShipmentPostShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemReci
             $dataArray['vat_number'] = $value_2;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemRecipientConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemRecipientConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemRecipientConstraint()));
         }
         return $dataArray;
     }

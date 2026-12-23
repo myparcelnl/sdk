@@ -141,7 +141,7 @@ class ShipmentDefsDeliveryOptionsOpeningHoursNormalizer implements DenormalizerI
             $dataArray['sunday'] = $values_6;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsDeliveryOptionsOpeningHoursConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsDeliveryOptionsOpeningHoursConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsDeliveryOptionsOpeningHoursConstraint()));
         }
         return $dataArray;
     }

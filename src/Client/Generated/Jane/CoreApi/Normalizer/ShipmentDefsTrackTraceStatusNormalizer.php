@@ -79,7 +79,7 @@ class ShipmentDefsTrackTraceStatusNormalizer implements DenormalizerInterface, N
             $dataArray['final'] = $data->final;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsTrackTraceStatusConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsTrackTraceStatusConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsTrackTraceStatusConstraint()));
         }
         return $dataArray;
     }

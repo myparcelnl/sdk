@@ -49,7 +49,7 @@ class ShipmentResponsesPostShipmentsV12DataZplNormalizer implements Denormalizer
             $dataArray['url'] = $data->url;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesPostShipmentsV12DataZplConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesPostShipmentsV12DataZplConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesPostShipmentsV12DataZplConstraint()));
         }
         return $dataArray;
     }

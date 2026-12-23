@@ -58,7 +58,7 @@ class ShipmentResponsesPutShipmentsV12DataNormalizer implements DenormalizerInte
             $dataArray['shipments'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesPutShipmentsV12DataConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesPutShipmentsV12DataConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesPutShipmentsV12DataConstraint()));
         }
         return $dataArray;
     }

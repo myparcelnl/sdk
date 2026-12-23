@@ -89,7 +89,13 @@ class RatesPostRatesRequestV1DataRatesItemOptionsNormalizer implements Denormali
             $object->tracked = $data['tracked'];
         }
         if (\array_key_exists('insurance', $data)) {
-            $object->insurance = $data['insurance'];
+            $value = $data['insurance'];
+            if ((is_array($data['insurance']) and \array_key_exists('insured_amount', $data['insurance'])) && ([] !== \array_intersect_key($data['insurance'], ['insured_amount' => true]) && [] === \array_intersect_key($data['insurance'], ['currency' => true, 'amount' => true]))) {
+                $value = $this->denormalizer->denormalize($data['insurance'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RatesPostRatesRequestV1DataRatesItemOptionsInsuranceOneOf0::class, 'json', $context);
+            } elseif ((is_array($data['insurance']) and (\array_key_exists('currency', $data['insurance']) and ($data['insurance']['currency'] == '' or $data['insurance']['currency'] == 'EUR')) and \array_key_exists('amount', $data['insurance'])) && ([] !== \array_intersect_key($data['insurance'], ['currency' => true, 'amount' => true]) && [] === \array_intersect_key($data['insurance'], ['insured_amount' => true]))) {
+                $value = $this->denormalizer->denormalize($data['insurance'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefTypesMoney::class, 'json', $context);
+            }
+            $object->insurance = $value;
         }
         return $object;
     }
@@ -149,10 +155,18 @@ class RatesPostRatesRequestV1DataRatesItemOptionsNormalizer implements Denormali
             $dataArray['tracked'] = $data->tracked;
         }
         if (array_key_exists('insurance', get_object_vars($data)) && null !== ($data->insurance ?? null)) {
-            $dataArray['insurance'] = $data->insurance;
+            $value = $data->insurance;
+            if (is_object($data->insurance)) {
+                $normalized_1 = $this->normalizer->normalize($data->insurance, 'json', $context);
+                $value = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_1) : $normalized_1;
+            } elseif (is_object($data->insurance)) {
+                $normalized_2 = $this->normalizer->normalize($data->insurance, 'json', $context);
+                $value = \is_iterable($normalized_2) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_2) : $normalized_2;
+            }
+            $dataArray['insurance'] = $value;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RatesPostRatesRequestV1DataRatesItemOptionsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RatesPostRatesRequestV1DataRatesItemOptionsConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RatesPostRatesRequestV1DataRatesItemOptionsConstraint()));
         }
         return $dataArray;
     }

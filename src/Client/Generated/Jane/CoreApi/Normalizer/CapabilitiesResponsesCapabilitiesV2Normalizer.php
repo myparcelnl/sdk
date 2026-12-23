@@ -58,7 +58,7 @@ class CapabilitiesResponsesCapabilitiesV2Normalizer implements DenormalizerInter
             $dataArray['results'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CapabilitiesResponsesCapabilitiesV2Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CapabilitiesResponsesCapabilitiesV2Constraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CapabilitiesResponsesCapabilitiesV2Constraint()));
         }
         return $dataArray;
     }

@@ -109,7 +109,7 @@ class RatesPostRatesRequestV1DataRatesItemOptions
     /**
      * Insurance option. Provide the insured amount as flat {amount, currency} (recommended) or via the deprecated nested {insured_amount: Money} form.
      *
-     * @var mixed
+     * @var RatesPostRatesRequestV1DataRatesItemOptionsInsuranceOneOf0|RefTypesMoney
      */
     public $insurance;
 }

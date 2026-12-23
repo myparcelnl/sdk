@@ -19,7 +19,7 @@ class GetShipmentsLabels extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\R
      * will be generated. Each shipment within a multi collo shipment MUST be labeled with a specific label containing
      * a unique barcode.
      *
-     * @param mixed $ids One or more shipment IDs. Separate multiple shipment IDs using `;`.
+     * @param mixed $ids One or more shipment IDs. Separate multiple IDs with `;` or `,`, such as `1;2` or `1,2`.
      * @param array{
      *    "format"?: mixed, //The paper size of the PDF as specified in ISO216. Currently, A4 and A6 are supported. When A4 is chosen you
      *                      //can specify the label positions. When requesting the label for a shipment that contains a custom form, you can
@@ -31,11 +31,15 @@ class GetShipmentsLabels extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\R
      *                         //when requesting multiple pages worth of labels. Subsequent pages use the default positioning `1;2;3;4`.
      *    "collect_date"?: string,
      *    "delivery_options_identifier"?: string,
+     *    "sort"?: string, //The sequence of the labels. A6 labels always come before A4 labels. Within each label size,
+     *                     //`shipment_id` (default) groups the labels per carrier, sorted by Shipment ID, and
+     *                     //`request_order` keeps the sequence of the requested Shipment IDs, or of the Shipments in the
+     *                     //request body, across carriers. Multi collo Shipments stay together, main Shipment first.
      * } $queryParameters
      * @param array{
      *    "User-Agent"?: string, //To give us insight into where requests come from and API documentation usage, you should send a `User-Agent` header with all your requests. This header should include information about your integration, the CMS/platform and the backend you are using.
      * } $headerParameters
-     * @param array $accept Accept content header application/*|application/json|application/vnd.shipment_label_link+json|application/vnd.shipment_label_link+json+print|application/json+print|application/pdf+print|application/vnd.shipment_label+json+print|application/vnd.shipment_label+pdf+print|application/vnd.shipment_label+zpl+print|application/vnd.zpl+print|*\/*|application/problem+json
+     * @param array $accept Accept content header application/*|application/json|application/vnd.shipment_label_link+json|application/vnd.shipment_label_link+json+print|application/json+print|application/pdf+print|application/vnd.shipment_label+json+print|application/vnd.shipment_label+pdf+print|application/vnd.shipment_label+zpl+print|application/vnd.zpl+print|application/problem+json
      */
     public function __construct($ids, array $queryParameters = [], array $headerParameters = [], array $accept = [])
     {
@@ -51,7 +55,7 @@ class GetShipmentsLabels extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\R
     }
     public function getUri(): string
     {
-        return str_replace(['{ids}'], [rawurlencode((string) $this->ids)], '/shipment_labels/{ids}');
+        return str_replace(['{ids}'], [$this->encodePathStyledValue('ids', $this->ids)], '/shipment_labels/{ids}');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -60,18 +64,19 @@ class GetShipmentsLabels extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\R
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/*', 'application/json', 'application/vnd.shipment_label_link+json', 'application/vnd.shipment_label_link+json+print', 'application/json+print', 'application/pdf+print', 'application/vnd.shipment_label+json+print', 'application/vnd.shipment_label+pdf+print', 'application/vnd.shipment_label+zpl+print', 'application/vnd.zpl+print', '*/*', 'application/problem+json']];
+            return ['Accept' => ['application/*', 'application/json', 'application/vnd.shipment_label_link+json', 'application/vnd.shipment_label_link+json+print', 'application/json+print', 'application/pdf+print', 'application/vnd.shipment_label+json+print', 'application/vnd.shipment_label+pdf+print', 'application/vnd.shipment_label+zpl+print', 'application/vnd.zpl+print', 'application/problem+json']];
         }
         return $this->accept;
     }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
         $optionsResolver = parent::getQueryOptionsResolver();
-        $optionsResolver->setDefined(['format', 'positions', 'collect_date', 'delivery_options_identifier']);
+        $optionsResolver->setDefined(['format', 'positions', 'collect_date', 'delivery_options_identifier', 'sort']);
         $optionsResolver->setRequired([]);
         $optionsResolver->setDefaults([]);
         $optionsResolver->addAllowedTypes('collect_date', ['string', 'null']);
         $optionsResolver->addAllowedTypes('delivery_options_identifier', ['string', 'null']);
+        $optionsResolver->addAllowedTypes('sort', ['string']);
         return $optionsResolver;
     }
     protected function getHeadersOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
@@ -83,9 +88,15 @@ class GetShipmentsLabels extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\R
         $optionsResolver->addAllowedTypes('User-Agent', ['string']);
         return $optionsResolver;
     }
+    protected function getQueryStyles(): array
+    {
+        return ['positions' => ['style' => 'form', 'explode' => false]];
+    }
     /**
      * {@inheritdoc}
      *
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsLabelsBadRequestException
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsLabelsUnauthorizedException
      * @throws \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsLabelsPaymentRequiredException
      * @throws \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsLabelsNotFoundException
      * @throws \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsLabelsClientErrorException
@@ -102,11 +113,28 @@ class GetShipmentsLabels extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\R
             return null;
         }
         if (400 === $status) {
+            if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsLabelsBadRequestException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesUserErrorBadRequest', 'json'), $response);
+            }
+            if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
+                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsLabelsBadRequestException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesProblem', 'json'), $response);
+            }
         }
         if (401 === $status) {
+            if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsLabelsUnauthorizedException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesUserErrorPermissionDenied', 'json'), $response);
+            }
+            if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
+                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsLabelsUnauthorizedException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesProblem', 'json'), $response);
+            }
         }
-        if ($contentType !== null && (402 === $status && stripos(strtolower($contentType), 'application/vnd.shipment_label_link+json') !== false)) {
-            throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsLabelsPaymentRequiredException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesBulkShipmentLabelsPaymentRequired', 'json'), $response);
+        if (402 === $status) {
+            if (stripos(strtolower((string) $contentType), 'application/vnd.shipment_label_link+json') !== false) {
+                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsLabelsPaymentRequiredException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesBulkShipmentLabelsPaymentRequired', 'json'), $response);
+            }
+            if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsLabelsPaymentRequiredException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesPaymentInstructions', 'json'), $response);
+            }
         }
         if (404 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {

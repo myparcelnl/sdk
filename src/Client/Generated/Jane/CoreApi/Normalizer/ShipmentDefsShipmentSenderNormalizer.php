@@ -345,7 +345,7 @@ class ShipmentDefsShipmentSenderNormalizer implements DenormalizerInterface, Nor
             $dataArray['invalid'] = $data->invalid;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsShipmentSenderConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsShipmentSenderConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsShipmentSenderConstraint()));
         }
         return $dataArray;
     }

@@ -88,7 +88,7 @@ class WebhooksResponsesWebhookV10Normalizer implements DenormalizerInterface, No
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\WebhooksResponsesWebhookV10Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\WebhooksResponsesWebhookV10Constraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\WebhooksResponsesWebhookV10Constraint()));
         }
         return $dataArray;
     }

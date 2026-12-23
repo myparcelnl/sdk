@@ -73,7 +73,7 @@ class ShipmentResponsesBulkShipmentLabelsPaymentRequiredDataShipmentsNormalizer 
             $dataArray['blocked_shipments'] = $values_1;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesBulkShipmentLabelsPaymentRequiredDataShipmentsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesBulkShipmentLabelsPaymentRequiredDataShipmentsConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesBulkShipmentLabelsPaymentRequiredDataShipmentsConstraint()));
         }
         return $dataArray;
     }

@@ -44,10 +44,10 @@ class ShipmentResponsesDeliveryOptionsV1Normalizer implements DenormalizerInterf
             $values = [];
             foreach ($data['errors'] as $value) {
                 $value_1 = $value;
-                if (is_array($value) and \array_key_exists('code', $value) and \array_key_exists('message', $value)) {
+                if ((is_array($value) and \array_key_exists('code', $value) and \array_key_exists('message', $value)) && ([] !== \array_intersect_key($value, ['status' => true, 'title' => true]) && [] === \array_intersect_key($value, ['human' => true]))) {
                     $value_1 = $this->denormalizer->denormalize($value, \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\Error::class, 'json', $context);
-                } elseif (is_array($value) and \array_key_exists('code', $value) and \array_key_exists('message', $value)) {
-                    $value_1 = $this->denormalizer->denormalize($value, \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesDeliveryOptionsV1ErrorsItemAnyOf::class, 'json', $context);
+                } elseif ((is_array($value) and \array_key_exists('code', $value) and \array_key_exists('message', $value)) && ([] !== \array_intersect_key($value, ['human' => true]) && [] === \array_intersect_key($value, ['status' => true, 'title' => true]))) {
+                    $value_1 = $this->denormalizer->denormalize($value, \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesDeliveryOptionsV1ErrorsItemAnyOf1::class, 'json', $context);
                 }
                 $values[] = $value_1;
             }
@@ -81,7 +81,7 @@ class ShipmentResponsesDeliveryOptionsV1Normalizer implements DenormalizerInterf
             $dataArray['errors'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDeliveryOptionsV1Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDeliveryOptionsV1Constraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDeliveryOptionsV1Constraint()));
         }
         return $dataArray;
     }

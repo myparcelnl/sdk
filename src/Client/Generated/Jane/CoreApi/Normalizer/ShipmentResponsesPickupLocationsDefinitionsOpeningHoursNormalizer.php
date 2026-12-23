@@ -148,7 +148,7 @@ class ShipmentResponsesPickupLocationsDefinitionsOpeningHoursNormalizer implemen
             $dataArray['sunday'] = $values_6;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesPickupLocationsDefinitionsOpeningHoursConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesPickupLocationsDefinitionsOpeningHoursConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesPickupLocationsDefinitionsOpeningHoursConstraint()));
         }
         return $dataArray;
     }
