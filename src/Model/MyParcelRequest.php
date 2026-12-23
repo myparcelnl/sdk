@@ -58,11 +58,6 @@ class MyParcelRequest
      * API URL.
      */
     public const REQUEST_URL = 'https://api.myparcel.nl';
-    
-    /**
-     * Printing API URL (for printer groups and direct printing endpoints)
-     */
-    public const PRINTING_API_URL = 'https://printing.api.myparcel.nl';
 
     /**
      * Error codes.
@@ -139,36 +134,13 @@ class MyParcelRequest
     }
 
     /**
-     * Base URL for requests (can be overridden for printing API)
-     * 
-     * @var string|null
-     */
-    private $baseUrl = null;
-
-    /**
      * Get request url.
      *
      * @return string
      */
     public function getRequestUrl(): string
     {
-        if (null !== $this->baseUrl) {
-            return $this->baseUrl;
-        }
         return getenv('MYPARCEL_API_BASE_URL') ?: self::REQUEST_URL;
-    }
-    
-    /**
-     * Set a custom base URL for this request (e.g., for printing API)
-     *
-     * @param string $baseUrl
-     * @return self
-     */
-    public function setBaseUrl(string $baseUrl): self
-    {
-        $this->baseUrl = $baseUrl;
-
-        return $this;
     }
 
     /**

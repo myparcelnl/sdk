@@ -389,8 +389,8 @@ the API sent.
 ## Generated API clients
 
 [Jane](https://github.com/janephp/janephp) generates the clients of the Core API, the private Core API, the IAM API,
-the address API, the Order API and the e-commerce API from their OpenAPI specs into `src/Client/Generated/Jane/`. The
-configuration is in `.jane-openapi`. `composer generate:api` generates all of them again.
+the address API, the Direct Printing API, the Order API and the e-commerce API from their OpenAPI specs into
+`src/Client/Generated/Jane/`. The configuration is in `.jane-openapi`. `composer generate:api` generates all of them again.
 
 The services wrap these clients. To call the API yourself, build a client with a factory and call the generated
 method. A Jane model has public properties, and an enum of the spec is a PHP enum:
@@ -409,15 +409,37 @@ foreach ($response->data->shipments as $shipment) {
 
 `IamApiFactory::make()` builds the IAM client. `WebhookApiFactory::make()` returns the same Core API client as
 `ShipmentApiFactory::make()`. `EcommerceApiFactory::make()` builds the e-commerce client for a connected shop.
-`AddressApiFactory::make()` builds the address API client: see [Search and validate addresses]. The SDK has no factory
-for the private Core API client and the Order API client. [UPGRADE.md](UPGRADE.md) lists the
+`AddressApiFactory::make()` builds the address API client: see [Search and validate addresses].
+`PrintingApiFactory::make()` builds the Direct Printing API client: see [Printer groups](#printer-groups). The SDK has no
+factory for the private Core API client and the Order API client. [UPGRADE.md](UPGRADE.md) lists the
 differences with the openapi-generator clients of v11.
+
+### Printer groups
+
+`PrintingApiFactory::make()` takes the API key, the host, the user agent, extra headers and an HTTP client, as
+`IamApiFactory::make()` does. `getPrinterGroups()` returns all printer groups that the API key has access to. With an API
+key, the Direct Printing API accepts only this call, not the other methods of the client. The account needs a
+subscription with direct printing. Pass the ID of a group to `ShipmentPrintService` to print labels on it:
+
+```php
+use MyParcelNL\Sdk\Services\PrintingApi\PrintingApiFactory;
+use MyParcelNL\Sdk\Services\Shipment\ShipmentPrintService;
+
+$printerGroups = PrintingApiFactory::make('your-api-key')->getPrinterGroups()->results;
+
+foreach ($printerGroups as $printerGroup) {
+    echo $printerGroup->id . ' ' . $printerGroup->name;
+}
+
+// $shipment is a generated shipment model, as for ShipmentCreateService.
+(new ShipmentPrintService('your-api-key'))->print([$shipment], $printerGroups[0]->id);
+```
 
 ## Legacy services
 
 The following are still available but will be replaced in a future release:
 
-- **Web services (@internal):** `AccountWebService`, `CarrierOptionsWebService`, `PrinterGroupWebService`
+- **Web services (@internal):** `AccountWebService`, `CarrierOptionsWebService`
 - **Order v1 fulfilment:** `OrderCollection` (@internal), `OrderNotesCollection` (@internal), `Order`, `OrderLine`, `OrderNote`, `Product`
 - **Carrier models, shared models, helpers (@internal)** — see [UPGRADE.md](UPGRADE.md) for the full list
 
