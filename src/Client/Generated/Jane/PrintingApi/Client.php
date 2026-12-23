@@ -7,15 +7,15 @@ class Client extends \MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Runtime\C
     /**
      * Get the list accessible printer groups.
      * @param array $accept Accept content header application/json|application/problem+json
-     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Exception\GetPrinterGroupUnauthorizedException
-     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Exception\GetPrinterGroupInternalServerErrorException
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Exception\GetPrinterGroupsUnauthorizedException
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Exception\GetPrinterGroupsInternalServerErrorException
      * @throws \MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Exception\BadResponseException
      *
      * @return \MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Model\PrinterGroupsGetResponse200
      */
-    public function getPrinterGroup(array $accept = [])
+    public function getPrinterGroups(array $accept = [])
     {
-        return $this->executeEndpoint(new \MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Endpoint\GetPrinterGroup($accept));
+        return $this->executeEndpoint(new \MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Endpoint\GetPrinterGroups($accept));
     }
     /**
      * Get the list of available printers.

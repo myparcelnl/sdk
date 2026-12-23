@@ -1,5 +1,10 @@
 <?php
 
+use Jane\Component\OpenApiCommon\Guesser\Guess\OperationGuess;
+use Jane\Component\OpenApiCommon\Naming\OperationIdNaming;
+use Jane\Component\OpenApiCommon\Naming\OperationNamingInterface;
+use Jane\Component\OpenApiCommon\Naming\OperationUrlNaming;
+
 // Jane config for all generated clients: the Core API, the private Core API, the IAM API, the address
 // API, the Direct Printing API, the Order API and the e-commerce API.
 // Jane applies the top-level options to every spec in 'mapping'. In a 'mapping' entry, Jane reads only
@@ -61,6 +66,30 @@ return [
             'namespace' => 'MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi',
             'directory' => __DIR__ . '/src/Client/Generated/Jane/EcommerceApi',
         ],
+    ],
+    // The Direct Printing API spec has no `operationId`, so Jane makes the method name from the path, in the
+    // singular: `getPrinterGroup()` for a list. Set the name here and not in the spec, because other clients
+    // take their method names from the same spec. Jane reads this option only at the top level.
+    'operation-namings' => [
+        new class implements OperationNamingInterface {
+            public function getFunctionName(OperationGuess $operation): string
+            {
+                return $this->isPrinterGroups($operation) ? 'getPrinterGroups' : '';
+            }
+
+            public function getEndpointName(OperationGuess $operation): string
+            {
+                return $this->isPrinterGroups($operation) ? 'GetPrinterGroups' : '';
+            }
+
+            private function isPrinterGroups(OperationGuess $operation): bool
+            {
+                return 'GET' === strtoupper($operation->getMethod()) && '/printer-groups' === $operation->getPath();
+            }
+        },
+        // The Jane defaults, for every other operation.
+        new OperationIdNaming(),
+        new OperationUrlNaming(),
     ],
     // Generate validators, so the client checks a request against the spec before it sends it.
     // NormalizeOnly validates a model only when it goes out. A response is read without validation,

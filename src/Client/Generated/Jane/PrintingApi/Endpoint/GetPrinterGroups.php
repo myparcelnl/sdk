@@ -2,7 +2,7 @@
 
 namespace MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Endpoint;
 
-class GetPrinterGroup extends \MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Runtime\Client\BaseEndpoint implements \MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Runtime\Client\Endpoint
+class GetPrinterGroups extends \MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Runtime\Client\BaseEndpoint implements \MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Runtime\Client\Endpoint
 {
     protected $accept;
     /**
@@ -36,8 +36,8 @@ class GetPrinterGroup extends \MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\
     /**
      * {@inheritdoc}
      *
-     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Exception\GetPrinterGroupUnauthorizedException
-     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Exception\GetPrinterGroupInternalServerErrorException
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Exception\GetPrinterGroupsUnauthorizedException
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Exception\GetPrinterGroupsInternalServerErrorException
      * @throws \MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Exception\BadResponseException
      *
      * @return \MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Model\PrinterGroupsGetResponse200
@@ -50,10 +50,10 @@ class GetPrinterGroup extends \MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\
             return $serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Model\PrinterGroupsGetResponse200', 'json');
         }
         if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Exception\GetPrinterGroupUnauthorizedException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Model\UnauthorizedResponse', 'json'), $response);
+            throw new \MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Exception\GetPrinterGroupsUnauthorizedException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Model\UnauthorizedResponse', 'json'), $response);
         }
         if ($contentType !== null && (500 === $status && stripos(strtolower($contentType), 'application/problem+json') !== false)) {
-            throw new \MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Exception\GetPrinterGroupInternalServerErrorException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Model\ProblemDetailsInternalServerError', 'json'), $response);
+            throw new \MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Exception\GetPrinterGroupsInternalServerErrorException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Model\ProblemDetailsInternalServerError', 'json'), $response);
         }
         throw new \MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Exception\BadResponseException($status, $body, $response);
     }

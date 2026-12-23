@@ -34,7 +34,7 @@ final class PrintingApiFactoryTest extends TestCase
             ],
         ])));
 
-        [$warehouse, $office] = $client->getPrinterGroup()->results;
+        [$warehouse, $office] = $client->getPrinterGroups()->results;
 
         self::assertCount(1, $this->requests);
         self::assertSame('GET', $this->requests[0]['method']);
@@ -58,7 +58,7 @@ final class PrintingApiFactoryTest extends TestCase
     {
         $client = $this->makeClient($this->mockHttpClient('{"results":[]}'));
 
-        self::assertSame([], $client->getPrinterGroup()->results);
+        self::assertSame([], $client->getPrinterGroups()->results);
     }
 
     public function testThrowsForAnApiKeyThatTheApiDoesNotAccept(): void
@@ -68,7 +68,7 @@ final class PrintingApiFactoryTest extends TestCase
         $this->expectException(UnauthorizedException::class);
         $this->expectExceptionCode(401);
 
-        $client->getPrinterGroup();
+        $client->getPrinterGroups();
     }
 
     public function testReadsTheProblemOfAServerError(): void
@@ -82,7 +82,7 @@ final class PrintingApiFactoryTest extends TestCase
         ]), 500, 'application/problem+json'));
 
         try {
-            $client->getPrinterGroup();
+            $client->getPrinterGroups();
             self::fail('The client must throw for a 500.');
         } catch (InternalServerErrorException $exception) {
             self::assertSame(500, $exception->getCode());
@@ -96,7 +96,7 @@ final class PrintingApiFactoryTest extends TestCase
         putenv('API_KEY=env-key');
 
         try {
-            PrintingApiFactory::make(httpClient: $this->mockHttpClient('{"results":[]}'))->getPrinterGroup();
+            PrintingApiFactory::make(httpClient: $this->mockHttpClient('{"results":[]}'))->getPrinterGroups();
         } finally {
             putenv(false === $previous ? 'API_KEY' : 'API_KEY=' . $previous);
         }

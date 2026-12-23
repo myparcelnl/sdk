@@ -2,7 +2,7 @@
 
 namespace MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Exception;
 
-class GetPrinterGroupUnauthorizedException extends UnauthorizedException
+class GetPrinterGroupsUnauthorizedException extends UnauthorizedException
 {
     public function __construct(
         /**

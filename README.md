@@ -417,7 +417,7 @@ differences with the openapi-generator clients of v11.
 ### Printer groups
 
 `PrintingApiFactory::make()` takes the API key, the host, the user agent, extra headers and an HTTP client, as
-`IamApiFactory::make()` does. `getPrinterGroup()` returns all printer groups that the API key has access to. With an API
+`IamApiFactory::make()` does. `getPrinterGroups()` returns all printer groups that the API key has access to. With an API
 key, the Direct Printing API accepts only this call, not the other methods of the client. The account needs a
 subscription with direct printing. Pass the ID of a group to `ShipmentPrintService` to print labels on it:
 
@@ -425,7 +425,7 @@ subscription with direct printing. Pass the ID of a group to `ShipmentPrintServi
 use MyParcelNL\Sdk\Services\PrintingApi\PrintingApiFactory;
 use MyParcelNL\Sdk\Services\Shipment\ShipmentPrintService;
 
-$printerGroups = PrintingApiFactory::make('your-api-key')->getPrinterGroup()->results;
+$printerGroups = PrintingApiFactory::make('your-api-key')->getPrinterGroups()->results;
 
 foreach ($printerGroups as $printerGroup) {
     echo $printerGroup->id . ' ' . $printerGroup->name;

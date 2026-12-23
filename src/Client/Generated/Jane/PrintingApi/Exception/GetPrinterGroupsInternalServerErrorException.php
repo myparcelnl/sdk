@@ -2,7 +2,7 @@
 
 namespace MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Exception;
 
-class GetPrinterGroupInternalServerErrorException extends InternalServerErrorException
+class GetPrinterGroupsInternalServerErrorException extends InternalServerErrorException
 {
     public function __construct(
         /**

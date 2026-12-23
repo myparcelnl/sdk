@@ -192,7 +192,7 @@ $groups = (new PrinterGroupWebService())->setApiKey('your-api-key')->getPrinterG
 $id     = $groups->first()->getId();
 
 // v12
-$groups = PrintingApiFactory::make('your-api-key')->getPrinterGroup()->results;
+$groups = PrintingApiFactory::make('your-api-key')->getPrinterGroups()->results;
 $id     = $groups[0]->id;
 ```
 
