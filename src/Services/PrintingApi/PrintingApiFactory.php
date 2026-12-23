@@ -10,8 +10,8 @@ use MyParcelNL\Sdk\Concerns\ResolvesApiKey;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 /**
- * Creates the generated Direct Printing API client. Use its `getPrinterGroup()` to list the printer
- * groups, for the printer group ID that `ShipmentPrintService` needs.
+ * Creates the generated Direct Printing API client. With an API key, only its `getPrinterGroup()`
+ * works: it lists the printer groups, for the printer group ID that `ShipmentPrintService` needs.
  */
 final class PrintingApiFactory
 {

@@ -38,9 +38,11 @@ return [
             'namespace' => 'MyParcelNL\Sdk\Client\Generated\Jane\AddressApi',
             'directory' => __DIR__ . '/src/Client/Generated/Jane/AddressApi',
         ],
-        // The SDK documents only `GET /printer-groups`. Do not limit the paths with 'whitelisted-paths':
-        // Jane then leaves out the enums of the error models, and a 401 or a 500 gives a PHP Error for a
-        // missing class instead of an ApiException.
+        // The SDK documents only `GET /printer-groups`, the only endpoint that accepts an API key. Do not
+        // limit the paths with 'whitelisted-paths' yet: the pinned Jane then leaves out the enums of the
+        // error models, and a 401 or a 500 gives a PHP Error for a missing class instead of an ApiException.
+        // @todo INT-2509: Jane 8.2.0 generates these enums. Limit the paths to `/printer-groups` when the
+        // pin is gone. This removes public methods, so after the v12 release it is a breaking change.
         'https://printing.api.myparcel.nl/openapi.json' => [
             'namespace' => 'MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi',
             'directory' => __DIR__ . '/src/Client/Generated/Jane/PrintingApi',
