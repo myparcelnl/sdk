@@ -64,7 +64,9 @@ class RefShipmentCustomsDeclarationItem implements ModelInterface, ArrayAccess, 
         'item_value' => '\MyParcelNL\Sdk\Client\Generated\CoreApi\Model\RefTypesMoney',
         'classification' => 'string',
         'country' => 'string',
-        'external_product_reference' => 'string'
+        'external_product_reference' => 'string',
+        'taric_document_code' => 'string',
+        'dds_reference_numbers' => 'string[]'
     ];
 
     /**
@@ -81,7 +83,9 @@ class RefShipmentCustomsDeclarationItem implements ModelInterface, ArrayAccess, 
         'item_value' => null,
         'classification' => null,
         'country' => null,
-        'external_product_reference' => null
+        'external_product_reference' => null,
+        'taric_document_code' => null,
+        'dds_reference_numbers' => null
     ];
 
     /**
@@ -96,7 +100,9 @@ class RefShipmentCustomsDeclarationItem implements ModelInterface, ArrayAccess, 
         'item_value' => false,
         'classification' => false,
         'country' => true,
-        'external_product_reference' => true
+        'external_product_reference' => true,
+        'taric_document_code' => true,
+        'dds_reference_numbers' => false
     ];
 
     /**
@@ -191,7 +197,9 @@ class RefShipmentCustomsDeclarationItem implements ModelInterface, ArrayAccess, 
         'item_value' => 'item_value',
         'classification' => 'classification',
         'country' => 'country',
-        'external_product_reference' => 'external_product_reference'
+        'external_product_reference' => 'external_product_reference',
+        'taric_document_code' => 'taric_document_code',
+        'dds_reference_numbers' => 'dds_reference_numbers'
     ];
 
     /**
@@ -206,7 +214,9 @@ class RefShipmentCustomsDeclarationItem implements ModelInterface, ArrayAccess, 
         'item_value' => 'setItemValue',
         'classification' => 'setClassification',
         'country' => 'setCountry',
-        'external_product_reference' => 'setExternalProductReference'
+        'external_product_reference' => 'setExternalProductReference',
+        'taric_document_code' => 'setTaricDocumentCode',
+        'dds_reference_numbers' => 'setDdsReferenceNumbers'
     ];
 
     /**
@@ -221,7 +231,9 @@ class RefShipmentCustomsDeclarationItem implements ModelInterface, ArrayAccess, 
         'item_value' => 'getItemValue',
         'classification' => 'getClassification',
         'country' => 'getCountry',
-        'external_product_reference' => 'getExternalProductReference'
+        'external_product_reference' => 'getExternalProductReference',
+        'taric_document_code' => 'getTaricDocumentCode',
+        'dds_reference_numbers' => 'getDdsReferenceNumbers'
     ];
 
     /**
@@ -301,6 +313,8 @@ class RefShipmentCustomsDeclarationItem implements ModelInterface, ArrayAccess, 
         $this->setIfExists('classification', $data ?? [], null);
         $this->setIfExists('country', $data ?? [], null);
         $this->setIfExists('external_product_reference', $data ?? [], null);
+        $this->setIfExists('taric_document_code', $data ?? [], null);
+        $this->setIfExists('dds_reference_numbers', $data ?? [], null);
     }
 
     /**
@@ -378,6 +392,26 @@ class RefShipmentCustomsDeclarationItem implements ModelInterface, ArrayAccess, 
 
         if (!is_null($this->container['external_product_reference']) && (mb_strlen($this->container['external_product_reference']) > 64)) {
             $invalidProperties[] = "invalid value for 'external_product_reference', the character length must be smaller than or equal to 64.";
+        }
+
+        if (!is_null($this->container['taric_document_code']) && (mb_strlen($this->container['taric_document_code']) > 4)) {
+            $invalidProperties[] = "invalid value for 'taric_document_code', the character length must be smaller than or equal to 4.";
+        }
+
+        if (!is_null($this->container['taric_document_code']) && (mb_strlen($this->container['taric_document_code']) < 4)) {
+            $invalidProperties[] = "invalid value for 'taric_document_code', the character length must be bigger than or equal to 4.";
+        }
+
+        if (!is_null($this->container['taric_document_code']) && !preg_match("/^[CYcy]\\d{3}$/", $this->container['taric_document_code'])) {
+            $invalidProperties[] = "invalid value for 'taric_document_code', must be conform to the pattern /^[CYcy]\\d{3}$/.";
+        }
+
+        if (!is_null($this->container['dds_reference_numbers']) && (count($this->container['dds_reference_numbers']) > 5)) {
+            $invalidProperties[] = "invalid value for 'dds_reference_numbers', number of items must be less than or equal to 5.";
+        }
+
+        if (!is_null($this->container['dds_reference_numbers']) && (count($this->container['dds_reference_numbers']) < 0)) {
+            $invalidProperties[] = "invalid value for 'dds_reference_numbers', number of items must be greater than or equal to 0.";
         }
 
         return $invalidProperties;
@@ -618,6 +652,84 @@ class RefShipmentCustomsDeclarationItem implements ModelInterface, ArrayAccess, 
         }
 
         $this->container['external_product_reference'] = $external_product_reference;
+
+        return $this;
+    }
+
+    /**
+     * Gets taric_document_code
+     *
+     * @return string|null
+     */
+    public function getTaricDocumentCode()
+    {
+        return $this->container['taric_document_code'];
+    }
+
+    /**
+     * Sets taric_document_code
+     *
+     * @param string|null $taric_document_code TARIC document code that identifies a document, certificate, exemption or condition linked to a product that is subject to the EU Deforestation Regulation (EUDR), e.g. `C716` or `Y129`.
+     *
+     * @return self
+     */
+    public function setTaricDocumentCode($taric_document_code)
+    {
+        if (is_null($taric_document_code)) {
+            array_push($this->openAPINullablesSetToNull, 'taric_document_code');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('taric_document_code', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($taric_document_code) && (mb_strlen($taric_document_code) > 4)) {
+            throw new \InvalidArgumentException('invalid length for $taric_document_code when calling RefShipmentCustomsDeclarationItem., must be smaller than or equal to 4.');
+        }
+        if (!is_null($taric_document_code) && (mb_strlen($taric_document_code) < 4)) {
+            throw new \InvalidArgumentException('invalid length for $taric_document_code when calling RefShipmentCustomsDeclarationItem., must be bigger than or equal to 4.');
+        }
+        if (!is_null($taric_document_code) && (!preg_match("/^[CYcy]\\d{3}$/", ObjectSerializer::toString($taric_document_code)))) {
+            throw new \InvalidArgumentException("invalid value for \$taric_document_code when calling RefShipmentCustomsDeclarationItem., must conform to the pattern /^[CYcy]\\d{3}$/.");
+        }
+
+        $this->container['taric_document_code'] = $taric_document_code;
+
+        return $this;
+    }
+
+    /**
+     * Gets dds_reference_numbers
+     *
+     * @return string[]|null
+     */
+    public function getDdsReferenceNumbers()
+    {
+        return $this->container['dds_reference_numbers'];
+    }
+
+    /**
+     * Sets dds_reference_numbers
+     *
+     * @param string[]|null $dds_reference_numbers A list of EUDR Due Diligence Statement (DDS) reference numbers, each consisting of two digits for the year, two uppercase letters for the country code and ten digits, e.g. `25NL0000000001`. DHL accepts at most one DDS reference number per item, UPS at most five.
+     *
+     * @return self
+     */
+    public function setDdsReferenceNumbers($dds_reference_numbers)
+    {
+        if (is_null($dds_reference_numbers)) {
+            throw new \InvalidArgumentException('non-nullable dds_reference_numbers cannot be null');
+        }
+
+        if ((count($dds_reference_numbers) > 5)) {
+            throw new \InvalidArgumentException('invalid value for $dds_reference_numbers when calling RefShipmentCustomsDeclarationItem., number of items must be less than or equal to 5.');
+        }
+        if ((count($dds_reference_numbers) < 0)) {
+            throw new \InvalidArgumentException('invalid length for $dds_reference_numbers when calling RefShipmentCustomsDeclarationItem., number of items must be greater than or equal to 0.');
+        }
+        $this->container['dds_reference_numbers'] = $dds_reference_numbers;
 
         return $this;
     }

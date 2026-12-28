@@ -57,7 +57,7 @@ class PackageRequest implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'lines' => '\MyParcelNL\Sdk\Client\Generated\OrderApi\Model\PackageRequestLinesInner[]',
+        'lines' => '\MyParcelNL\Sdk\Client\Generated\OrderApi\Model\ShipmentIntentResponsePackagesInnerLinesInner[]',
         'physical_properties' => '\MyParcelNL\Sdk\Client\Generated\OrderApi\Model\PhysicalPropertiesWeightRequired'
     ];
 
@@ -307,7 +307,7 @@ class PackageRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets lines
      *
-     * @return \MyParcelNL\Sdk\Client\Generated\OrderApi\Model\PackageRequestLinesInner[]|null
+     * @return \MyParcelNL\Sdk\Client\Generated\OrderApi\Model\ShipmentIntentResponsePackagesInnerLinesInner[]|null
      */
     public function getLines()
     {
@@ -317,7 +317,7 @@ class PackageRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets lines
      *
-     * @param \MyParcelNL\Sdk\Client\Generated\OrderApi\Model\PackageRequestLinesInner[]|null $lines lines
+     * @param \MyParcelNL\Sdk\Client\Generated\OrderApi\Model\ShipmentIntentResponsePackagesInnerLinesInner[]|null $lines lines
      *
      * @return self
      */
