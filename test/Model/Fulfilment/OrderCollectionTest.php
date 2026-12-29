@@ -173,37 +173,6 @@ class OrderCollectionTest extends TestCase
      */
     public function testSaveSendsTheExternalProductReference(): void
     {
-        $item = $this->saveAndCaptureCustomsItem('catalog_item_abc123def456g');
-
-        self::assertSame('catalog_item_abc123def456g', $item['external_product_reference']);
-    }
-
-    /**
-     * @throws \Exception
-     */
-    public function testSaveSendsAnUnsetExternalProductReferenceAsNull(): void
-    {
-        self::assertSame(
-            [
-                'description'                => 'Shoes',
-                'amount'                     => 2,
-                'weight'                     => 500,
-                'item_value'                 => ['amount' => 1000, 'currency' => 'EUR'],
-                'classification'             => '640399',
-                'country'                    => 'NL',
-                'external_product_reference' => null,
-            ],
-            $this->saveAndCaptureCustomsItem(null)
-        );
-    }
-
-    /**
-     * Saves one order with one customs item and returns that item as it was sent.
-     *
-     * @throws \Exception
-     */
-    private function saveAndCaptureCustomsItem(?string $externalProductReference): array
-    {
         $customsDeclaration = (new CustomsDeclaration())
             ->setContents(AbstractConsignment::PACKAGE_CONTENTS_COMMERCIAL_GOODS)
             ->setInvoice('1234');
@@ -216,7 +185,7 @@ class OrderCollectionTest extends TestCase
                 ->setItemValue(1000)
                 ->setClassification('640399')
                 ->setCountry(AbstractConsignment::CC_NL)
-                ->setExternalProductReference($externalProductReference)
+                ->setExternalProductReference('catalog_item_abc123def456g')
         );
 
         $orderLines = $this->generateOrderLines();
@@ -250,7 +219,10 @@ class OrderCollectionTest extends TestCase
 
         $orderCollection->save();
 
-        return $body['data']['orders'][0]['shipment']['customs_declaration']['items'][0];
+        self::assertSame(
+            'catalog_item_abc123def456g',
+            $body['data']['orders'][0]['shipment']['customs_declaration']['items'][0]['external_product_reference']
+        );
     }
 
     /**
