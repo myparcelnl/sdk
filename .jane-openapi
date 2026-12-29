@@ -33,6 +33,10 @@ return [
         // A local copy of docs/api/openapi.yaml in mypadev/oauth-connect-library, at commit 532e63c0 of
         // 2026-12-03, because that spec is not hosted yet.
         // @todo INT-2076: use the hosted spec, and remove openapi/specs/oauth-connect.yaml.
+        // Known issue: Jane reads a general pickup as the bpost model, `OrderShippingPickupAnyOf0`. The SDK
+        // does not read orders, so this only matters for code that reads an order into the `Order` model.
+        // @todo janephp#1218: when a Jane release has the fix, generate the client again and remove the
+        // sentence about the class of a pickup from UPGRADE.md.
         __DIR__ . '/openapi/specs/oauth-connect.yaml' => [
             'namespace' => 'MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi',
             'directory' => __DIR__ . '/src/Client/Generated/Jane/EcommerceApi',
