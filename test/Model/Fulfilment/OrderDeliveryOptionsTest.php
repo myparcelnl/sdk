@@ -22,7 +22,7 @@ final class OrderDeliveryOptionsTest extends TestCase
         ]]]))->getDeliveryOptions();
 
         self::assertSame('2026-11-10', $options->deliveryDate);
-        self::assertSame(2, $options->deliveryType);
+        self::assertSame(2, $options->deliveryType->value);
         self::assertSame(1, $options->packageType->value);
         self::assertSame(RefTypesIntBoolean::True, $options->signature);
         self::assertSame(RefTypesIntBoolean::False, $options->onlyRecipient);
@@ -37,7 +37,7 @@ final class OrderDeliveryOptionsTest extends TestCase
         $options = (new Order(['shipment' => ['shipment_options' => ['package_type' => 'PACKAGE', 'delivery_type' => 'STANDARD_DELIVERY']]]))->getDeliveryOptions();
 
         self::assertSame(1, $options->packageType->value);
-        self::assertSame(2, $options->deliveryType);
+        self::assertSame(2, $options->deliveryType->value);
     }
 
     public function testReadsANumericStringAsTheId(): void
@@ -45,7 +45,7 @@ final class OrderDeliveryOptionsTest extends TestCase
         $options = (new Order(['shipment' => ['shipment_options' => ['package_type' => '2', 'delivery_type' => '4']]]))->getDeliveryOptions();
 
         self::assertSame(2, $options->packageType->value);
-        self::assertSame(4, $options->deliveryType);
+        self::assertSame(4, $options->deliveryType->value);
     }
 
     /**

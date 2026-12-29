@@ -60,7 +60,7 @@ class ShipmentResponsesDropOffPoint implements AdditionalPropertiesInterface
      */
     public $latitude;
     /**
-     * @var list<CommonDefsDayOfWeek|int>|list<CommonDefsIsoDayOfWeek|int>|null
+     * @var list<CommonDefsDayOfWeek|CommonDefsIsoDayOfWeek|int>|null
      */
     public ?array $availableDays;
     /**

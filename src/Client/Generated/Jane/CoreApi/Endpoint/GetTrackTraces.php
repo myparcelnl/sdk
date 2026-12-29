@@ -6,12 +6,21 @@ class GetTrackTraces extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runti
 {
     protected $accept;
     /**
-     * Get detailed Track & Trace information for one or more shipments.
+     * Track Shipment
+     *
+     * Get detailed Track and Trace information for one or more shipments.
+     *
+     * This operation can be called without authorization. In that case the `sender` and `recipient` only contain
+     * their address, the `recipient` also contains the `person`, and the `signature` is never included, even when it
+     * is requested in `extra_info`.
+     *
      * @param array{
      *    "barcode"?: string,
      *    "country_code"?: string,
      *    "external_identifier"?: string,
-     *    "extra_info"?: string, //Enables extra info in the response that is not included by default for performance reasons.
+     *    "extra_info"?: string|array, //Enables extra info in the response that is not included by default for performance reasons. Give one value, a
+     *                                 //`;`-separated list such as `delivery_moment;signature`, or a `,`-separated list such as
+     *                                 //`delivery_moment,signature`. The `signature` is only included for authorized requests.
      *    "postal_code"?: string, //The postal code for which to fetch the resources.
      *    "sort"?: string, //Sort order. Defaults to `desc`.
      * } $queryParameters
@@ -42,7 +51,7 @@ class GetTrackTraces extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runti
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/json', 'application/problem+json']];
+            return ['Accept' => 'application/json, application/problem+json'];
         }
         return $this->accept;
     }
@@ -55,7 +64,7 @@ class GetTrackTraces extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runti
         $optionsResolver->addAllowedTypes('barcode', ['string']);
         $optionsResolver->addAllowedTypes('country_code', ['string']);
         $optionsResolver->addAllowedTypes('external_identifier', ['string']);
-        $optionsResolver->addAllowedTypes('extra_info', ['string']);
+        $optionsResolver->addAllowedTypes('extra_info', ['string', 'array']);
         $optionsResolver->addAllowedTypes('postal_code', ['string', 'null']);
         return $optionsResolver;
     }
@@ -67,6 +76,10 @@ class GetTrackTraces extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runti
         $optionsResolver->setDefaults([]);
         $optionsResolver->addAllowedTypes('User-Agent', ['string']);
         return $optionsResolver;
+    }
+    protected function getQueryStyles(): array
+    {
+        return ['extra_info' => ['style' => 'form', 'explode' => false]];
     }
     /**
      * {@inheritdoc}
@@ -83,37 +96,37 @@ class GetTrackTraces extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runti
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesTracktraces', 'json');
+            return $this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesTracktraces', 'json');
         }
         if (404 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetTrackTracesNotFoundException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesUserErrorNotFound', 'json'), $response);
+                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetTrackTracesNotFoundException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesUserErrorNotFound', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetTrackTracesNotFoundException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesProblem', 'json'), $response);
+                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetTrackTracesNotFoundException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesProblem', 'json'), $response);
             }
         }
         if ($status >= 400 && $status <= 499) {
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetTrackTracesClientErrorException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesUserError', 'json'), $response);
+                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetTrackTracesClientErrorException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesUserError', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetTrackTracesClientErrorException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesProblem', 'json'), $response);
+                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetTrackTracesClientErrorException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesProblem', 'json'), $response);
             }
         }
         if ($status >= 500 && $status <= 599) {
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetTrackTracesServerErrorException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesSystemError', 'json'), $response);
+                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetTrackTracesServerErrorException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesSystemError', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetTrackTracesServerErrorException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesProblem', 'json'), $response);
+                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetTrackTracesServerErrorException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesProblem', 'json'), $response);
             }
         }
         throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearer', 'apiKey'];
+        return [['bearer'], ['apiKey'], []];
     }
     public function getFetchMode(): string
     {

@@ -7,8 +7,10 @@ class GetWebhookSubscriptionsById extends \MyParcelNL\Sdk\Client\Generated\Jane\
     protected $ids;
     protected $accept;
     /**
+     * Get webhook subscriptions by id.
+     *
      * Retrieve specific webhook subscriptions by id. You can specify multiple subscription ids by semicolon separating them on the URI. Returns an array of webhook subscriptions.
-     * @param mixed $ids One or more webhook subscription IDs. Separate multiple IDs using `;`.
+     * @param mixed $ids One or more webhook subscription IDs. Separate multiple IDs with `;` or `,`, such as `1;2` or `1,2`.
      * @param array{
      *    "hook"?: string, //Filter by webhook event type.
      * } $queryParameters
@@ -31,7 +33,7 @@ class GetWebhookSubscriptionsById extends \MyParcelNL\Sdk\Client\Generated\Jane\
     }
     public function getUri(): string
     {
-        return str_replace(['{ids}'], [rawurlencode((string) $this->ids)], '/webhook_subscriptions/{ids}');
+        return str_replace(['{ids}'], [$this->encodePathStyledValue('ids', $this->ids)], '/webhook_subscriptions/{ids}');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -40,7 +42,7 @@ class GetWebhookSubscriptionsById extends \MyParcelNL\Sdk\Client\Generated\Jane\
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/json;charset=utf-8;version=1.1', 'application/json;charset=utf-8', 'application/json', 'application/problem+json']];
+            return ['Accept' => 'application/json;charset=utf-8;version=1.1, application/json;charset=utf-8, application/json, application/problem+json'];
         }
         return $this->accept;
     }
@@ -77,33 +79,33 @@ class GetWebhookSubscriptionsById extends \MyParcelNL\Sdk\Client\Generated\Jane\
         $body = $response->getContent(false);
         if (200 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                return $serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\WebhooksResponsesWebhookSubscriptionsV11', 'json');
+                return $this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\WebhooksResponsesWebhookSubscriptionsV11', 'json');
             }
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                return $serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\WebhooksResponsesWebhookSubscriptionsV10', 'json');
+                return $this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\WebhooksResponsesWebhookSubscriptionsV10', 'json');
             }
         }
         if ($status >= 400 && $status <= 499) {
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetWebhookSubscriptionsByIdClientErrorException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesUserError', 'json'), $response);
+                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetWebhookSubscriptionsByIdClientErrorException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesUserError', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetWebhookSubscriptionsByIdClientErrorException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesProblem', 'json'), $response);
+                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetWebhookSubscriptionsByIdClientErrorException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesProblem', 'json'), $response);
             }
         }
         if ($status >= 500 && $status <= 599) {
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetWebhookSubscriptionsByIdServerErrorException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesSystemError', 'json'), $response);
+                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetWebhookSubscriptionsByIdServerErrorException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesSystemError', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetWebhookSubscriptionsByIdServerErrorException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesProblem', 'json'), $response);
+                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetWebhookSubscriptionsByIdServerErrorException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesProblem', 'json'), $response);
             }
         }
         throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearer', 'apiKey'];
+        return [['bearer'], ['apiKey']];
     }
     public function getFetchMode(): string
     {

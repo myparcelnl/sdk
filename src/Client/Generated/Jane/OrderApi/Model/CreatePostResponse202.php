@@ -8,9 +8,7 @@ class CreatePostResponse202 implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**
-     * The result per item, with the ID of each accepted order.
-     *
-     * @var list<mixed>
+     * @var list<CreatePostResponse202ResultsItemAnyOf0|CreatePostResponse202ResultsItemAnyOf1|ProblemDetailsInternalServerError>
      */
     public array $results;
     public function definedProperties(): array

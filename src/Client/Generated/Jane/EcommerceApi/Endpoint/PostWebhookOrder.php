@@ -6,6 +6,8 @@ class PostWebhookOrder extends \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceAp
 {
     protected $accept;
     /**
+     * Push orders from a sales channel plugin
+     *
      * Receives orders from a connected sales channel plugin. The plugin calls this endpoint whenever new orders are available in the shop.
      * @param \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\Order[] $requestBody
      * @param array $accept Accept content header application/json|application/problem+json
@@ -26,7 +28,7 @@ class PostWebhookOrder extends \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceAp
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        if (is_array($this->body) and (array_values($this->body)[0] ?? null) instanceof \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\Order) {
+        if (is_array($this->body) && ([] === $this->body || (array_values($this->body)[0] ?? null) instanceof \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\Order)) {
             return [['Content-Type' => ['application/json']], $serializer->serialize(array_values($this->body), 'json')];
         }
         return [[], null];
@@ -34,7 +36,7 @@ class PostWebhookOrder extends \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceAp
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/json', 'application/problem+json']];
+            return ['Accept' => 'application/json, application/problem+json'];
         }
         return $this->accept;
     }
@@ -63,25 +65,25 @@ class PostWebhookOrder extends \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceAp
             }
         }
         if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/problem+json') !== false)) {
-            throw new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostWebhookOrderBadRequestException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ProblemDetailsInvalidRequestSyntax', 'json'), $response);
+            throw new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostWebhookOrderBadRequestException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ProblemDetailsInvalidRequestSyntax', 'json'), $response);
         }
         if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostWebhookOrderUnauthorizedException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\UnauthorizedResponse', 'json'), $response);
+            throw new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostWebhookOrderUnauthorizedException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\UnauthorizedResponse', 'json'), $response);
         }
         if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/problem+json') !== false)) {
-            throw new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostWebhookOrderNotFoundException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ProblemDetailsNotFound', 'json'), $response);
+            throw new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostWebhookOrderNotFoundException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ProblemDetailsNotFound', 'json'), $response);
         }
         if ($contentType !== null && (415 === $status && stripos(strtolower($contentType), 'application/problem+json') !== false)) {
-            throw new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostWebhookOrderUnsupportedMediaTypeException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ProblemDetailsUnsupportedMediaType', 'json'), $response);
+            throw new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostWebhookOrderUnsupportedMediaTypeException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ProblemDetailsUnsupportedMediaType', 'json'), $response);
         }
         if ($contentType !== null && (500 === $status && stripos(strtolower($contentType), 'application/problem+json') !== false)) {
-            throw new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostWebhookOrderInternalServerErrorException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ProblemDetailsInternalServerError', 'json'), $response);
+            throw new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\PostWebhookOrderInternalServerErrorException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\ProblemDetailsInternalServerError', 'json'), $response);
         }
         throw new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['dpop'];
+        return [['dpop']];
     }
     public function getFetchMode(): string
     {

@@ -8,7 +8,7 @@ class CustomsDeclarationResponseGroupsItemTotalWeight implements AdditionalPrope
 {
     use AdditionalAndPatternProperties;
     /**
-     * The total weight of all items within this specific group.
+     * The unit of weight.
      *
      * @var CustomsDeclarationResponseGroupsItemTotalWeightUnit|string
      */

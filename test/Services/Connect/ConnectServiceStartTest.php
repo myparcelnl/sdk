@@ -63,7 +63,6 @@ class ConnectServiceStartTest extends ConnectServiceTestCase
                 'platform' => 'SHOPIFY',
                 'shopName' => 'My Shop',
                 'shopUrl'  => 'https://shop.example.test',
-                'version'  => '0.0.1',
             ],
             json_decode(Str::base64UrlDecode($query['config']), true)
         );
@@ -86,11 +85,14 @@ class ConnectServiceStartTest extends ConnectServiceTestCase
         self::assertSame('1.2.3', $this->configPayload($query)['version']);
     }
 
-    public function testStartSendsTheDefaultVersionOfTheSpecWhenThereIsNone(): void
+    /**
+     * MyParcel then uses the default of the spec.
+     */
+    public function testStartSendsNoVersionWhenThereIsNone(): void
     {
         $query = $this->query($this->service()->start('My Shop', 'https://shop.example.test'));
 
-        self::assertSame('0.0.1', $this->configPayload($query)['version']);
+        self::assertArrayNotHasKey('version', $this->configPayload($query));
     }
 
     public function testStartSendsTheCommandEndpointWhenItIsGiven(): void

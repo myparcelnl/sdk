@@ -29,16 +29,25 @@ class MultiEmailContactOneOf0Normalizer implements DenormalizerInterface, Normal
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\MultiEmailContactOneOf0();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\MultiEmailContactOneOf0::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('locale', $data)) {
-            $object->locale = $data['locale'];
+            $value = $data['locale'];
+            if (is_string($data['locale'])) {
+                $value = $data['locale'];
+            } elseif (is_string($data['locale'])) {
+                $value = $data['locale'];
+            }
+            $object->locale = $value;
             unset($data['locale']);
         }
         if (\array_key_exists('phoneNumber', $data)) {
@@ -59,15 +68,15 @@ class MultiEmailContactOneOf0Normalizer implements DenormalizerInterface, Normal
         }
         if (\array_key_exists('emailAddresses', $data)) {
             $values = [];
-            foreach ($data['emailAddresses'] as $value) {
-                $values[] = $value;
+            foreach ($data['emailAddresses'] as $value_1) {
+                $values[] = $value_1;
             }
             $object->emailAddresses = $values;
             unset($data['emailAddresses']);
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_1;
+                $object[$key] = $value_2;
             }
         }
         return $object;
@@ -76,7 +85,13 @@ class MultiEmailContactOneOf0Normalizer implements DenormalizerInterface, Normal
     {
         $dataArray = [];
         if (array_key_exists('locale', get_object_vars($data)) && null !== ($data->locale ?? null)) {
-            $dataArray['locale'] = $data->locale;
+            $value = $data->locale;
+            if (is_string($data->locale)) {
+                $value = $data->locale;
+            } elseif (is_string($data->locale)) {
+                $value = $data->locale;
+            }
+            $dataArray['locale'] = $value;
         }
         if (array_key_exists('phoneNumber', get_object_vars($data))) {
             $dataArray['phoneNumber'] = $data->phoneNumber;
@@ -94,15 +109,15 @@ class MultiEmailContactOneOf0Normalizer implements DenormalizerInterface, Normal
             $values = null;
             if (null !== $data->emailAddresses) {
                 $values = [];
-                foreach ($data->emailAddresses as $value) {
-                    $values[] = $value;
+                foreach ($data->emailAddresses as $value_1) {
+                    $values[] = $value_1;
                 }
             }
             $dataArray['emailAddresses'] = $values;
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_1;
+                $dataArray[$key] = $value_2;
             }
         }
         if (!($context['skip_validation'] ?? false)) {

@@ -8,13 +8,13 @@ class OrderToCreateShippingRecipient implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**
-     * The address of the recipient.
+     * A physical address.
      *
-     * @var OrderToCreateShippingRecipientAddress
+     * @var Address
      */
-    public OrderToCreateShippingRecipientAddress $address;
+    public Address $address;
     /**
-     * The contact details of the recipient.
+     * A contact entity capable of holding multiple email addresses.
      *
      * @var ContactMultiEmailBusiness|ContactMultiEmailPrivate
      */

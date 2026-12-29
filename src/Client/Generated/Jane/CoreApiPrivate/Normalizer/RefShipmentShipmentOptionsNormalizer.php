@@ -29,12 +29,15 @@ class RefShipmentShipmentOptionsNormalizer implements DenormalizerInterface, Nor
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\RefShipmentShipmentOptions();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\RefShipmentShipmentOptions::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('age_check', $data) && \is_int($data['age_check'])) {
@@ -169,13 +172,7 @@ class RefShipmentShipmentOptionsNormalizer implements DenormalizerInterface, Nor
             unset($data['package_type']);
         }
         if (\array_key_exists('delivery_type', $data) && $data['delivery_type'] !== null) {
-            $value = $data['delivery_type'];
-            if (is_int($data['delivery_type'])) {
-                $value = $data['delivery_type'];
-            } elseif (is_null($data['delivery_type'])) {
-                $value = $data['delivery_type'];
-            }
-            $object->deliveryType = $value;
+            $object->deliveryType = is_int($data['delivery_type']) ? \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\RefShipmentOptionsDeliveryTypeAllDeliveryType::tryFrom($data['delivery_type']) ?? $data['delivery_type'] : $data['delivery_type'];
             unset($data['delivery_type']);
         }
         elseif (\array_key_exists('delivery_type', $data)) {
@@ -183,13 +180,13 @@ class RefShipmentShipmentOptionsNormalizer implements DenormalizerInterface, Nor
             unset($data['delivery_type']);
         }
         if (\array_key_exists('delivery_date', $data) && $data['delivery_date'] !== null) {
-            $value_1 = $data['delivery_date'];
+            $value = $data['delivery_date'];
             if (is_string($data['delivery_date'])) {
-                $value_1 = $data['delivery_date'];
+                $value = $data['delivery_date'];
             } elseif (is_null($data['delivery_date'])) {
-                $value_1 = $data['delivery_date'];
+                $value = $data['delivery_date'];
             }
-            $object->deliveryDate = $value_1;
+            $object->deliveryDate = $value;
             unset($data['delivery_date']);
         }
         elseif (\array_key_exists('delivery_date', $data)) {
@@ -200,9 +197,9 @@ class RefShipmentShipmentOptionsNormalizer implements DenormalizerInterface, Nor
             $object->labelDescription = $data['label_description'];
             unset($data['label_description']);
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_2;
+                $object[$key] = $value_1;
             }
         }
         return $object;
@@ -210,15 +207,16 @@ class RefShipmentShipmentOptionsNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('insurance', get_object_vars($data))) {
-            $normalized = $data->insurance === null ? null : $this->normalizer->normalize($data->insurance, 'json', $context);
+            $normalized = $data->insurance === null ? null : $this->normalizer->normalize($data->insurance, 'json', $ownValidationContext);
             $dataArray['insurance'] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('ageCheck', get_object_vars($data))) {
             $dataArray['age_check'] = $data->ageCheck;
         }
         if (array_key_exists('cashOnDelivery', get_object_vars($data))) {
-            $normalized_1 = $data->cashOnDelivery === null ? null : $this->normalizer->normalize($data->cashOnDelivery, 'json', $context);
+            $normalized_1 = $data->cashOnDelivery === null ? null : $this->normalizer->normalize($data->cashOnDelivery, 'json', $ownValidationContext);
             $dataArray['cash_on_delivery'] = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('collect', get_object_vars($data))) {
@@ -273,29 +271,23 @@ class RefShipmentShipmentOptionsNormalizer implements DenormalizerInterface, Nor
             $dataArray['package_type'] = $data->packageType instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\RefShipmentPackageType ? $data->packageType->value : $data->packageType;
         }
         if (array_key_exists('deliveryType', get_object_vars($data))) {
-            $value = $data->deliveryType;
-            if (is_int($data->deliveryType)) {
-                $value = $data->deliveryType;
-            } elseif (is_null($data->deliveryType)) {
-                $value = $data->deliveryType;
-            }
-            $dataArray['delivery_type'] = $value;
+            $dataArray['delivery_type'] = $data->deliveryType instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\RefShipmentOptionsDeliveryTypeAllDeliveryType ? $data->deliveryType->value : $data->deliveryType;
         }
         if (array_key_exists('deliveryDate', get_object_vars($data))) {
-            $value_1 = $data->deliveryDate;
+            $value = $data->deliveryDate;
             if (is_string($data->deliveryDate)) {
-                $value_1 = $data->deliveryDate;
+                $value = $data->deliveryDate;
             } elseif (is_null($data->deliveryDate)) {
-                $value_1 = $data->deliveryDate;
+                $value = $data->deliveryDate;
             }
-            $dataArray['delivery_date'] = $value_1;
+            $dataArray['delivery_date'] = $value;
         }
         if (array_key_exists('labelDescription', get_object_vars($data))) {
             $dataArray['label_description'] = $data->labelDescription;
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_2;
+                $dataArray[$key] = $value_1;
             }
         }
         if (!($context['skip_validation'] ?? false)) {

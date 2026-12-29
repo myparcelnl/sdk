@@ -16,7 +16,7 @@ class ContactBusiness implements AdditionalPropertiesInterface
     /**
      * A value that is either a full locale or just a language code.
      *
-     * @var mixed
+     * @var string
      */
     public $locale;
     /**

@@ -36,4 +36,16 @@ class RefShipmentCustomsDeclarationItem
      * @var string|null
      */
     public ?string $externalProductReference;
+    /**
+     * TARIC document code that identifies a document, certificate, exemption or condition linked to a product that is subject to the EU Deforestation Regulation (EUDR), e.g. `C716` or `Y129`.
+     *
+     * @var string|null
+     */
+    public ?string $taricDocumentCode;
+    /**
+     * A list of EUDR Due Diligence Statement (DDS) reference numbers, each consisting of two digits for the year, two uppercase letters for the country code and ten digits, e.g. `25NL0000000001`. DHL accepts at most one DDS reference number per item, UPS at most five.
+     *
+     * @var list<string>
+     */
+    public array $ddsReferenceNumbers;
 }

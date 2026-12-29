@@ -8,11 +8,11 @@ class ShipmentRequest implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**
-     * The carrier of the package.
+     * The carrier to select to ship a package with.
      *
-     * @var Carrier|string
+     * @var CarrierToCreate|string
      */
-    public Carrier|string $carrier;
+    public CarrierToCreate|string $carrier;
     /**
      * The direction of the shipment. OUTBOUND is from sender to recipient, INBOUND is from recipient to sender.
      *
@@ -32,8 +32,6 @@ class ShipmentRequest implements AdditionalPropertiesInterface
      */
     public PackageType|string $packageType;
     /**
-     * The recipient of the shipment.
-     *
      * @var ShipmentRequestRecipient
      */
     public ShipmentRequestRecipient $recipient;
@@ -46,17 +44,19 @@ class ShipmentRequest implements AdditionalPropertiesInterface
     /**
      * The delivery details of the shipment.
      *
-     * @var Delivery
+     * @var DeliveryInput
      */
-    public Delivery $delivery;
+    public DeliveryInput $delivery;
     /**
      * Options applicable to shipments.
      *
-     * @var ShipmentOptionsCommon
+     * @var ShipmentOptionsCommonInput
      */
-    public ShipmentOptionsCommon $options;
+    public ShipmentOptionsCommonInput $options;
     /**
-     * @var mixed
+     * The pickup details.
+     *
+     * @var PickupAnyOf0|PickupAnyOf1|PickupAnyOf2
      */
     public $pickup;
     /**

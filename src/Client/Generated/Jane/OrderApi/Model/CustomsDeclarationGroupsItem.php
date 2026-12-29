@@ -26,11 +26,11 @@ class CustomsDeclarationGroupsItem implements AdditionalPropertiesInterface
      */
     public int $numberOfItems;
     /**
-     * The total declared value of all items within this group.
+     * A monetary value represented by split integral and fractional parts to avoid floating point errors.
      *
-     * @var CustomsDeclarationGroupsItemTotalValue
+     * @var Money
      */
-    public CustomsDeclarationGroupsItemTotalValue $totalValue;
+    public Money $totalValue;
     /**
      * The total weight of all items within this specific group.
      *
@@ -38,6 +38,8 @@ class CustomsDeclarationGroupsItem implements AdditionalPropertiesInterface
      */
     public CustomsDeclarationGroupsItemTotalWeight $totalWeight;
     /**
+     * ISO 3166-1 alpha-2 country code.
+     *
      * @var string
      */
     public string $countryCodeOfOrigin;
@@ -47,8 +49,20 @@ class CustomsDeclarationGroupsItem implements AdditionalPropertiesInterface
      * @var string
      */
     public string $externalProductReference;
+    /**
+     * The TARIC document code that identifies a document, certificate, exemption or condition for goods that are subject to the EU Deforestation Regulation (EUDR), e.g. C716 or Y129.
+     *
+     * @var string
+     */
+    public string $taricDocumentCode;
+    /**
+     * The EUDR Due Diligence Statement (DDS) reference numbers for the goods in this group, e.g. 25NL0000000001.
+     *
+     * @var list<string>
+     */
+    public array $ddsReferenceNumbers;
     public function definedProperties(): array
     {
-        return ['description' => 'description', 'hsCode' => 'hsCode', 'numberOfItems' => 'numberOfItems', 'totalValue' => 'totalValue', 'totalWeight' => 'totalWeight', 'countryCodeOfOrigin' => 'countryCodeOfOrigin', 'externalProductReference' => 'externalProductReference'];
+        return ['description' => 'description', 'hsCode' => 'hsCode', 'numberOfItems' => 'numberOfItems', 'totalValue' => 'totalValue', 'totalWeight' => 'totalWeight', 'countryCodeOfOrigin' => 'countryCodeOfOrigin', 'externalProductReference' => 'externalProductReference', 'taricDocumentCode' => 'taricDocumentCode', 'ddsReferenceNumbers' => 'ddsReferenceNumbers'];
     }
 }

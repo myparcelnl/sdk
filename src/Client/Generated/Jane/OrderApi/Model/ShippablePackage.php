@@ -20,8 +20,6 @@ class ShippablePackage implements AdditionalPropertiesInterface
      */
     public ShipmentOptionsPackage $options;
     /**
-     * The physical dimensions.
-     *
      * @var PhysicalPropertiesWeightRequired
      */
     public PhysicalPropertiesWeightRequired $physicalProperties;

@@ -29,12 +29,15 @@ class RefShippingRulesCurrencyAmountOneOf1Normalizer implements DenormalizerInte
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\RefShippingRulesCurrencyAmountOneOf1();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\RefShippingRulesCurrencyAmountOneOf1::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('amount', $data) && $data['amount'] !== null) {
@@ -66,23 +69,31 @@ class RefShippingRulesCurrencyAmountOneOf1Normalizer implements DenormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->amount ?? null)) {
-            $value = $data->amount;
-            if (is_null($data->amount)) {
+        if (array_key_exists('amount', get_object_vars($data))) {
+            if (null !== $data->amount) {
                 $value = $data->amount;
-            } elseif (is_int($data->amount)) {
-                $value = $data->amount;
+                if (is_null($data->amount)) {
+                    $value = $data->amount;
+                } elseif (is_int($data->amount)) {
+                    $value = $data->amount;
+                }
+                $dataArray['amount'] = $value;
+            } else {
+                $dataArray['amount'] = null;
             }
-            $dataArray['amount'] = $value;
         }
-        if (null !== ($data->currency ?? null)) {
-            $value_1 = $data->currency;
-            if (is_null($data->currency)) {
+        if (array_key_exists('currency', get_object_vars($data))) {
+            if (null !== $data->currency) {
                 $value_1 = $data->currency;
-            } elseif (is_string($data->currency)) {
-                $value_1 = $data->currency;
+                if (is_null($data->currency)) {
+                    $value_1 = $data->currency;
+                } elseif (is_string($data->currency)) {
+                    $value_1 = $data->currency;
+                }
+                $dataArray['currency'] = $value_1;
+            } else {
+                $dataArray['currency'] = null;
             }
-            $dataArray['currency'] = $value_1;
         }
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\RefShippingRulesCurrencyAmountOneOf1Constraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Validator\RefShippingRulesCurrencyAmountOneOf1Constraint()));

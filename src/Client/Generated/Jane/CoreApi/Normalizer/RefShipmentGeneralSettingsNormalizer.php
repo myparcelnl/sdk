@@ -29,12 +29,15 @@ class RefShipmentGeneralSettingsNormalizer implements DenormalizerInterface, Nor
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentGeneralSettings();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return null;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentGeneralSettings::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('save_recipient_address', $data)) {
@@ -56,6 +59,29 @@ class RefShipmentGeneralSettingsNormalizer implements DenormalizerInterface, Nor
         if (\array_key_exists('printer_identifier', $data)) {
             $object->printerIdentifier = $data['printer_identifier'];
         }
+        if (\array_key_exists('cancellable_until', $data)) {
+            $value_1 = $data['cancellable_until'];
+            if (is_string($data['cancellable_until']) and false !== \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['cancellable_until']) or is_string($data['cancellable_until']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['cancellable_until'])) {
+                $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['cancellable_until']);
+                if (false === $date) {
+                    if (is_string($data['cancellable_until']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['cancellable_until'])) {
+                        try {
+                            $date = new \DateTime($data['cancellable_until']);
+                        } catch (\Exception) {
+                            throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\Normalizer\InvalidDateException($data['cancellable_until'], 'Y-m-d\TH:i:sP');
+                        }
+                    } else {
+                        throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\Normalizer\InvalidDateException($data['cancellable_until'], 'Y-m-d\TH:i:sP');
+                    }
+                }
+                $value_1 = $date;
+            } elseif (is_string($data['cancellable_until'])) {
+                $value_1 = $data['cancellable_until'];
+            } elseif (is_string($data['cancellable_until'])) {
+                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\Normalizer\InvalidDateException($data['cancellable_until'], 'Y-m-d\TH:i:sP');
+            }
+            $object->cancellableUntil = $value_1;
+        }
         if (\array_key_exists('tracktrace', $data)) {
             $object->tracktrace = $this->denormalizer->denormalize($data['tracktrace'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentGeneralSettingsTracktrace::class, 'json', $context);
         }
@@ -64,6 +90,7 @@ class RefShipmentGeneralSettingsNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('saveRecipientAddress', get_object_vars($data))) {
             $dataArray['save_recipient_address'] = $data->saveRecipientAddress instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefTypesIntBoolean ? $data->saveRecipientAddress->value : $data->saveRecipientAddress;
         }
@@ -86,12 +113,21 @@ class RefShipmentGeneralSettingsNormalizer implements DenormalizerInterface, Nor
         if (array_key_exists('printerIdentifier', get_object_vars($data))) {
             $dataArray['printer_identifier'] = $data->printerIdentifier;
         }
+        if (array_key_exists('cancellableUntil', get_object_vars($data)) && null !== ($data->cancellableUntil ?? null)) {
+            $value_1 = $data->cancellableUntil;
+            if (is_object($data->cancellableUntil)) {
+                $value_1 = $data->cancellableUntil->format('000000' === $data->cancellableUntil->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
+            } elseif (is_string($data->cancellableUntil)) {
+                $value_1 = $data->cancellableUntil;
+            }
+            $dataArray['cancellable_until'] = $value_1;
+        }
         if (array_key_exists('tracktrace', get_object_vars($data))) {
-            $normalized = $data->tracktrace === null ? null : $this->normalizer->normalize($data->tracktrace, 'json', $context);
+            $normalized = $data->tracktrace === null ? null : $this->normalizer->normalize($data->tracktrace, 'json', $ownValidationContext);
             $dataArray['tracktrace'] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefShipmentGeneralSettingsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefShipmentGeneralSettingsConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefShipmentGeneralSettingsConstraint()));
         }
         return $dataArray;
     }

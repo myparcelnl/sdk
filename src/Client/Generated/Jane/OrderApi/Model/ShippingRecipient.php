@@ -14,6 +14,8 @@ class ShippingRecipient implements AdditionalPropertiesInterface
      */
     public Address $address;
     /**
+     * A contact entity capable of holding multiple email addresses.
+     *
      * @var ContactMultiEmailBusiness|ContactMultiEmailPrivate
      */
     public $contact;

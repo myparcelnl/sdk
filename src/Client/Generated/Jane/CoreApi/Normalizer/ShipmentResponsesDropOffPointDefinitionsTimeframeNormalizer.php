@@ -29,12 +29,15 @@ class ShipmentResponsesDropOffPointDefinitionsTimeframeNormalizer implements Den
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesDropOffPointDefinitionsTimeframe();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesDropOffPointDefinitionsTimeframe::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('start', $data) && $data['start'] !== null) {
@@ -66,28 +69,37 @@ class ShipmentResponsesDropOffPointDefinitionsTimeframeNormalizer implements Den
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->start ?? null)) {
-            $value = $data->start;
-            if (is_object($data->start)) {
-                $normalized = $this->normalizer->normalize($data->start, 'json', $context);
-                $value = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized) : $normalized;
-            } elseif (is_null($data->start)) {
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
+        if (array_key_exists('start', get_object_vars($data))) {
+            if (null !== $data->start) {
                 $value = $data->start;
+                if (is_object($data->start)) {
+                    $normalized = $this->normalizer->normalize($data->start, 'json', $ownValidationContext);
+                    $value = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized) : $normalized;
+                } elseif (is_null($data->start)) {
+                    $value = $data->start;
+                }
+                $dataArray['start'] = $value;
+            } else {
+                $dataArray['start'] = null;
             }
-            $dataArray['start'] = $value;
         }
-        if (null !== ($data->end ?? null)) {
-            $value_1 = $data->end;
-            if (is_object($data->end)) {
-                $normalized_1 = $this->normalizer->normalize($data->end, 'json', $context);
-                $value_1 = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_1) : $normalized_1;
-            } elseif (is_null($data->end)) {
+        if (array_key_exists('end', get_object_vars($data))) {
+            if (null !== $data->end) {
                 $value_1 = $data->end;
+                if (is_object($data->end)) {
+                    $normalized_1 = $this->normalizer->normalize($data->end, 'json', $ownValidationContext);
+                    $value_1 = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_1) : $normalized_1;
+                } elseif (is_null($data->end)) {
+                    $value_1 = $data->end;
+                }
+                $dataArray['end'] = $value_1;
+            } else {
+                $dataArray['end'] = null;
             }
-            $dataArray['end'] = $value_1;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDropOffPointDefinitionsTimeframeConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDropOffPointDefinitionsTimeframeConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDropOffPointDefinitionsTimeframeConstraint()));
         }
         return $dataArray;
     }

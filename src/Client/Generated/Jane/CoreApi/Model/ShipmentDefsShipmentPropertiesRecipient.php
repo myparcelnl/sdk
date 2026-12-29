@@ -80,7 +80,7 @@ class ShipmentDefsShipmentPropertiesRecipient implements AdditionalPropertiesInt
      */
     public ?string $billingEmail;
     /**
-     * @var list<null>|list<string>|null
+     * @var list<null|string|null>|null
      */
     public ?array $secondaryEmails;
     /**

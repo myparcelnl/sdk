@@ -70,4 +70,13 @@ class CapabilitiesPostCapabilitiesRequestV1DataCapabilitiesItem
      * @var CapabilitiesPostCapabilitiesRequestV1DataCapabilitiesItemPickup
      */
     public CapabilitiesPostCapabilitiesRequestV1DataCapabilitiesItemPickup $pickup;
+    /**
+     * The Incoterms® that apply to the Shipment.
+     * 
+     * When omitted, the default rule of the carrier applies.
+     * 
+     *
+     * @var RefShipmentIncoterms
+     */
+    public RefShipmentIncoterms $incoterms;
 }

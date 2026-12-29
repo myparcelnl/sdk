@@ -10,15 +10,15 @@ class OrderRulesSetShippingPreferences implements AdditionalPropertiesInterface
     /**
      * The path of the rule.
      *
-     * @var list<mixed>
+     * @var list<OrderRulesSetShippingPreferencesPathItemAnyOf0|OrderRulesSetShippingPreferencesPathItemAnyOf1>
      */
     public array $path;
     /**
      * The date and time the rule was applied.
      *
-     * @var mixed
+     * @var \DateTimeInterface
      */
-    public $appliedAt;
+    public \DateTimeInterface $appliedAt;
     /**
      * How the rule was applied.
      *

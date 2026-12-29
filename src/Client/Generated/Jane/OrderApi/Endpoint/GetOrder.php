@@ -4,11 +4,22 @@ namespace MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Endpoint;
 
 class GetOrder extends \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\Client\BaseEndpoint implements \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\Client\Endpoint
 {
+    protected $accept;
     /**
+     * Query and/or filter orders.
+     *
      * Get orders.
      * @param array{
      *    "aggregations"?: array, //The statuses to retrieve counts for.
-     *    "filter"?: array,
+     *    "filter"?: array, //Filters on the orders. Examples:
+     *                      //- `filter[assignedUserId]=me`
+     *                      //- `filter[carrier]=POST_NL`
+     *                      //- `filter[hasAssignedUser]=true`
+     *                      //- `filter[hasNotes]=true`
+     *                      //- `filter[orderedAt]=gte 2024-02-04T00:00:00Z`
+     *                      //- `filter[price]=lte 10`
+     *                      //- `filter[shopId]=555`
+     *                      //- `filter[status]=OPEN&filter[status]=CANCELED`
      *    "limit"?: int, //The maximum number of orders to retrieve.
      *    "pageToken"?: string, //The page token to retrieve the next page of orders.
      *    "query"?: string, //The following operators are supported:
@@ -20,13 +31,17 @@ class GetOrder extends \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\Cl
      *                      //'( and ) signify precedence'
      *                      //'~N after a word signifies edit distance (fuzziness)'
      *                      //'~N after a phrase signifies slop amount'
-     *                      //To use one of these characters literally, escape it with a preceding backslash (\).
-     *    "sort"?: array, //When no `query` is provided the default sort is by `orderedAt` descending. When a `query` is provided the default sort is by relevance.
+     *                      //To use one of these characters literally, escape it with a preceding backslash (\\).
+     *    "sort"?: array, //When no `query` is provided the default sort is by `orderedAt` descending. When a `query` is provided the default sort is by relevance. Examples:
+     *                    //- `sort[orderedAt]=ASC`
+     *                    //- `sort[customerReference]=ASC&sort[orderedAt]=DESC&sort[price]=ASC&sort[sourceId]=DESC`
      * } $queryParameters
+     * @param array $accept Accept content header application/json|application/problem+json
      */
-    public function __construct(array $queryParameters = [])
+    public function __construct(array $queryParameters = [], array $accept = [])
     {
         $this->queryParameters = $queryParameters;
+        $this->accept = $accept;
     }
     use \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\Client\EndpointTrait;
     public function getMethod(): string
@@ -43,7 +58,10 @@ class GetOrder extends \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\Cl
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        if (empty($this->accept)) {
+            return ['Accept' => 'application/json, application/problem+json'];
+        }
+        return $this->accept;
     }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
@@ -53,7 +71,7 @@ class GetOrder extends \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\Cl
         $optionsResolver->setDefaults(['limit' => 50]);
         $optionsResolver->addAllowedTypes('aggregations', ['array']);
         $optionsResolver->addAllowedTypes('filter', ['array']);
-        $optionsResolver->addAllowedTypes('limit', ['int', 'null']);
+        $optionsResolver->addAllowedTypes('limit', ['int']);
         $optionsResolver->addAllowedTypes('pageToken', ['string']);
         $optionsResolver->addAllowedTypes('query', ['string']);
         $optionsResolver->addAllowedTypes('sort', ['array']);
@@ -67,6 +85,8 @@ class GetOrder extends \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\Cl
      * {@inheritdoc}
      *
      * @throws \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\GetOrderBadRequestException
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\GetOrderUnauthorizedException
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\GetOrderInternalServerErrorException
      * @throws \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\BadResponseException
      *
      * @return \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\OrdersGetResponse200
@@ -76,16 +96,22 @@ class GetOrder extends \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\Cl
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\OrdersGetResponse200', 'json');
+            return $this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\OrdersGetResponse200', 'json');
         }
-        if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\GetOrderBadRequestException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ProblemDetailsInvalidRequestSyntax', 'json'), $response);
+        if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/problem+json') !== false)) {
+            throw new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\GetOrderBadRequestException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ProblemDetailsInvalidRequestSyntax', 'json'), $response);
+        }
+        if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\GetOrderUnauthorizedException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\UnauthorizedResponse', 'json'), $response);
+        }
+        if ($contentType !== null && (500 === $status && stripos(strtolower($contentType), 'application/problem+json') !== false)) {
+            throw new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\GetOrderInternalServerErrorException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ProblemDetailsInternalServerError', 'json'), $response);
         }
         throw new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['apiKey', 'jwt'];
+        return [['apiKey'], ['jwt']];
     }
     public function getFetchMode(): string
     {

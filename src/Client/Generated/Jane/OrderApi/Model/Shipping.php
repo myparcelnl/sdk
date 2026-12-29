@@ -34,9 +34,9 @@ class Shipping implements AdditionalPropertiesInterface
     /**
      * The delivery details of the shipment.
      *
-     * @var Delivery
+     * @var DeliveryOutput
      */
-    public Delivery $delivery;
+    public DeliveryOutput $delivery;
     /**
      * The direction of the shipment. OUTBOUND is from sender to recipient, INBOUND is from recipient to sender.
      *
@@ -54,11 +54,11 @@ class Shipping implements AdditionalPropertiesInterface
      */
     public int $numberOfLabels;
     /**
-     * Options applicable to shipments.
+     * The complete set of shipment options.
      *
-     * @var ShipmentOptions
+     * @var ShipmentOptionsOutput
      */
-    public ShipmentOptions $options;
+    public ShipmentOptionsOutput $options;
     /**
      * The type of the package.
      *
@@ -66,7 +66,9 @@ class Shipping implements AdditionalPropertiesInterface
      */
     public PackageType|string $packageType;
     /**
-     * @var mixed
+     * The pickup details.
+     *
+     * @var PickupAnyOf0|PickupAnyOf1|PickupAnyOf2
      */
     public $pickup;
     /**
@@ -75,8 +77,14 @@ class Shipping implements AdditionalPropertiesInterface
      * @var ShippingRecipient
      */
     public ShippingRecipient $recipient;
+    /**
+     * The carriers that can ship this order. When present, only these carriers can be chosen. When empty, no carrier can be chosen.
+     *
+     * @var list<Carrier|string>
+     */
+    public array $allowedCarriers;
     public function definedProperties(): array
     {
-        return ['additionalContext' => 'additionalContext', 'carrier' => 'carrier', 'customContractId' => 'customContractId', 'customsDeclaration' => 'customsDeclaration', 'delivery' => 'delivery', 'direction' => 'direction', 'disableAutoDetectPickup' => 'disableAutoDetectPickup', 'numberOfLabels' => 'numberOfLabels', 'options' => 'options', 'packageType' => 'packageType', 'pickup' => 'pickup', 'recipient' => 'recipient'];
+        return ['additionalContext' => 'additionalContext', 'carrier' => 'carrier', 'customContractId' => 'customContractId', 'customsDeclaration' => 'customsDeclaration', 'delivery' => 'delivery', 'direction' => 'direction', 'disableAutoDetectPickup' => 'disableAutoDetectPickup', 'numberOfLabels' => 'numberOfLabels', 'options' => 'options', 'packageType' => 'packageType', 'pickup' => 'pickup', 'recipient' => 'recipient', 'allowedCarriers' => 'allowedCarriers'];
     }
 }

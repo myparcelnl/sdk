@@ -115,9 +115,9 @@ class ShipmentDefsShipment
      */
     public bool $carrierActive;
     /**
-     * @var int
+     * @var AccountDefsPlatformId|int
      */
-    public int $platformId;
+    public AccountDefsPlatformId|int $platformId;
     /**
      * @var null|string
      */
@@ -183,7 +183,7 @@ class ShipmentDefsShipment
      */
     public ?string $orderShipmentIdentifier;
     /**
-     * @var list<ShipmentDefsShipmentShippedItem>|null
+     * @var list<ShipmentDefsShipmentShippedItem|null>|null
      */
     public ?array $shippedItems;
     /**
@@ -233,11 +233,11 @@ class ShipmentDefsShipment
      */
     public string $modified;
     /**
-     * @var mixed|null
+     * @var null|int
      */
-    public $createdBy;
+    public ?int $createdBy;
     /**
-     * @var mixed|null
+     * @var null|int
      */
-    public $modifiedBy;
+    public ?int $modifiedBy;
 }

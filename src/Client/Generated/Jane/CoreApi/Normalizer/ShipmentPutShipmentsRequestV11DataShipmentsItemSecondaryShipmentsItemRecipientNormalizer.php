@@ -29,12 +29,15 @@ class ShipmentPutShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemRecip
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentPutShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemRecipient();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentPutShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemRecipient::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('cc', $data)) {
@@ -95,12 +98,24 @@ class ShipmentPutShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemRecip
             $object->company = $data['company'];
         }
         if (\array_key_exists('email', $data)) {
-            $object->email = $data['email'];
+            $value_2 = $data['email'];
+            if (is_string($data['email'])) {
+                $value_2 = $data['email'];
+            } elseif (is_string($data['email'])) {
+                $value_2 = $data['email'];
+            }
+            $object->email = $value_2;
         }
         if (\array_key_exists('secondary_emails', $data)) {
             $values = [];
-            foreach ($data['secondary_emails'] as $value_2) {
-                $values[] = $value_2;
+            foreach ($data['secondary_emails'] as $value_3) {
+                $value_4 = $value_3;
+                if (is_string($value_3)) {
+                    $value_4 = $value_3;
+                } elseif (is_string($value_3)) {
+                    $value_4 = $value_3;
+                }
+                $values[] = $value_4;
             }
             $object->secondaryEmails = $values;
         }
@@ -108,25 +123,25 @@ class ShipmentPutShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemRecip
             $object->phone = $data['phone'];
         }
         if (\array_key_exists('eori_number', $data) && $data['eori_number'] !== null) {
-            $value_3 = $data['eori_number'];
+            $value_5 = $data['eori_number'];
             if (is_string($data['eori_number'])) {
-                $value_3 = $data['eori_number'];
+                $value_5 = $data['eori_number'];
             } elseif (is_null($data['eori_number'])) {
-                $value_3 = $data['eori_number'];
+                $value_5 = $data['eori_number'];
             }
-            $object->eoriNumber = $value_3;
+            $object->eoriNumber = $value_5;
         }
         elseif (\array_key_exists('eori_number', $data)) {
             $object->eoriNumber = null;
         }
         if (\array_key_exists('vat_number', $data) && $data['vat_number'] !== null) {
-            $value_4 = $data['vat_number'];
+            $value_6 = $data['vat_number'];
             if (is_string($data['vat_number'])) {
-                $value_4 = $data['vat_number'];
+                $value_6 = $data['vat_number'];
             } elseif (is_null($data['vat_number'])) {
-                $value_4 = $data['vat_number'];
+                $value_6 = $data['vat_number'];
             }
-            $object->vatNumber = $value_4;
+            $object->vatNumber = $value_6;
         }
         elseif (\array_key_exists('vat_number', $data)) {
             $object->vatNumber = null;
@@ -188,14 +203,26 @@ class ShipmentPutShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemRecip
             $dataArray['company'] = $data->company;
         }
         if (array_key_exists('email', get_object_vars($data)) && null !== ($data->email ?? null)) {
-            $dataArray['email'] = $data->email;
+            $value_2 = $data->email;
+            if (is_string($data->email)) {
+                $value_2 = $data->email;
+            } elseif (is_string($data->email)) {
+                $value_2 = $data->email;
+            }
+            $dataArray['email'] = $value_2;
         }
         if (array_key_exists('secondaryEmails', get_object_vars($data))) {
             $values = null;
             if (null !== $data->secondaryEmails) {
                 $values = [];
-                foreach ($data->secondaryEmails as $value_2) {
-                    $values[] = $value_2;
+                foreach ($data->secondaryEmails as $value_3) {
+                    $value_4 = $value_3;
+                    if (is_string($value_3)) {
+                        $value_4 = $value_3;
+                    } elseif (is_string($value_3)) {
+                        $value_4 = $value_3;
+                    }
+                    $values[] = $value_4;
                 }
             }
             $dataArray['secondary_emails'] = $values;
@@ -204,25 +231,25 @@ class ShipmentPutShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemRecip
             $dataArray['phone'] = $data->phone;
         }
         if (array_key_exists('eoriNumber', get_object_vars($data))) {
-            $value_3 = $data->eoriNumber;
+            $value_5 = $data->eoriNumber;
             if (is_string($data->eoriNumber)) {
-                $value_3 = $data->eoriNumber;
+                $value_5 = $data->eoriNumber;
             } elseif (is_null($data->eoriNumber)) {
-                $value_3 = $data->eoriNumber;
+                $value_5 = $data->eoriNumber;
             }
-            $dataArray['eori_number'] = $value_3;
+            $dataArray['eori_number'] = $value_5;
         }
         if (array_key_exists('vatNumber', get_object_vars($data))) {
-            $value_4 = $data->vatNumber;
+            $value_6 = $data->vatNumber;
             if (is_string($data->vatNumber)) {
-                $value_4 = $data->vatNumber;
+                $value_6 = $data->vatNumber;
             } elseif (is_null($data->vatNumber)) {
-                $value_4 = $data->vatNumber;
+                $value_6 = $data->vatNumber;
             }
-            $dataArray['vat_number'] = $value_4;
+            $dataArray['vat_number'] = $value_6;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPutShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemRecipientConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPutShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemRecipientConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPutShipmentsRequestV11DataShipmentsItemSecondaryShipmentsItemRecipientConstraint()));
         }
         return $dataArray;
     }

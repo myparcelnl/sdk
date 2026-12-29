@@ -34,8 +34,8 @@ final class DpopAuthenticationTest extends ConnectServiceTestCase
     {
         // The generated endpoints hold the security scheme of the spec. Jane calls the plugin only
         // when its scope is the same text, so a new name in the spec must fail here.
-        self::assertSame([DpopAuthentication::SCOPE], (new PostWebhookOrder([]))->getAuthenticationScopes());
-        self::assertSame([DpopAuthentication::SCOPE], (new PostWebhookProduct([]))->getAuthenticationScopes());
+        self::assertSame([[DpopAuthentication::SCOPE]], (new PostWebhookOrder([]))->getAuthenticationScopes());
+        self::assertSame([[DpopAuthentication::SCOPE]], (new PostWebhookProduct([]))->getAuthenticationScopes());
         self::assertSame(DpopAuthentication::SCOPE, $this->plugin()->getScope());
     }
 
@@ -133,7 +133,7 @@ final class DpopAuthenticationTest extends ConnectServiceTestCase
 
         // The generated client marks a secured operation in this way.
         $client->request('POST', self::URI, [
-            'extra' => [AuthenticationRegistry::SCOPES_OPTION => ['dpop']],
+            'extra' => [AuthenticationRegistry::SCOPES_OPTION => [['dpop']]],
         ]);
 
         self::assertSame(self::RESOURCE, $sent['url']);

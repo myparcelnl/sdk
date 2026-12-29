@@ -29,12 +29,15 @@ class LabelWithBarcodeNormalizer implements DenormalizerInterface, NormalizerInt
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\LabelWithBarcode();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\LabelWithBarcode::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('credited', $data) && \is_int($data['credited'])) {
@@ -48,7 +51,13 @@ class LabelWithBarcodeNormalizer implements DenormalizerInterface, NormalizerInt
             unset($data['credited']);
         }
         if (\array_key_exists('createdBy', $data)) {
-            $object->createdBy = $data['createdBy'];
+            $value = $data['createdBy'];
+            if (is_string($data['createdBy'])) {
+                $value = $data['createdBy'];
+            } elseif (is_string($data['createdBy'])) {
+                $value = $data['createdBy'];
+            }
+            $object->createdBy = $value;
             unset($data['createdBy']);
         }
         if (\array_key_exists('paymentStatus', $data)) {
@@ -65,23 +74,23 @@ class LabelWithBarcodeNormalizer implements DenormalizerInterface, NormalizerInt
         }
         if (\array_key_exists('additionalIdentifiers', $data)) {
             $values = [];
-            foreach ($data['additionalIdentifiers'] as $value) {
-                $values[] = $value;
+            foreach ($data['additionalIdentifiers'] as $value_1) {
+                $values[] = $value_1;
             }
             $object->additionalIdentifiers = $values;
             unset($data['additionalIdentifiers']);
         }
         if (\array_key_exists('partnerBarcodes', $data)) {
             $values_1 = [];
-            foreach ($data['partnerBarcodes'] as $value_1) {
-                $values_1[] = $value_1;
+            foreach ($data['partnerBarcodes'] as $value_2) {
+                $values_1[] = $value_2;
             }
             $object->partnerBarcodes = $values_1;
             unset($data['partnerBarcodes']);
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_2;
+                $object[$key] = $value_3;
             }
         }
         return $object;
@@ -93,7 +102,13 @@ class LabelWithBarcodeNormalizer implements DenormalizerInterface, NormalizerInt
             $dataArray['credited'] = $data->credited;
         }
         if (array_key_exists('createdBy', get_object_vars($data)) && null !== ($data->createdBy ?? null)) {
-            $dataArray['createdBy'] = $data->createdBy;
+            $value = $data->createdBy;
+            if (is_string($data->createdBy)) {
+                $value = $data->createdBy;
+            } elseif (is_string($data->createdBy)) {
+                $value = $data->createdBy;
+            }
+            $dataArray['createdBy'] = $value;
         }
         if (array_key_exists('paymentStatus', get_object_vars($data))) {
             $dataArray['paymentStatus'] = $data->paymentStatus instanceof \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\PaymentStatus ? $data->paymentStatus->value : $data->paymentStatus;
@@ -108,8 +123,8 @@ class LabelWithBarcodeNormalizer implements DenormalizerInterface, NormalizerInt
             $values = null;
             if (null !== $data->additionalIdentifiers) {
                 $values = [];
-                foreach ($data->additionalIdentifiers as $value) {
-                    $values[] = $value;
+                foreach ($data->additionalIdentifiers as $value_1) {
+                    $values[] = $value_1;
                 }
             }
             $dataArray['additionalIdentifiers'] = $values;
@@ -118,19 +133,19 @@ class LabelWithBarcodeNormalizer implements DenormalizerInterface, NormalizerInt
             $values_1 = null;
             if (null !== $data->partnerBarcodes) {
                 $values_1 = [];
-                foreach ($data->partnerBarcodes as $value_1) {
-                    $values_1[] = $value_1;
+                foreach ($data->partnerBarcodes as $value_2) {
+                    $values_1[] = $value_2;
                 }
             }
             $dataArray['partnerBarcodes'] = $values_1;
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_2;
+                $dataArray[$key] = $value_3;
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Validator\LabelWithBarcodeConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Validator\LabelWithBarcodeConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Validator\LabelWithBarcodeConstraint()));
         }
         return $dataArray;
     }

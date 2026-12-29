@@ -29,12 +29,15 @@ class ShipmentRecipientNormalizer implements DenormalizerInterface, NormalizerIn
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ShipmentRecipient();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ShipmentRecipient::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('address', $data)) {
@@ -43,9 +46,9 @@ class ShipmentRecipientNormalizer implements DenormalizerInterface, NormalizerIn
         }
         if (\array_key_exists('contact', $data)) {
             $value = $data['contact'];
-            if (is_array($data['contact']) and (\array_key_exists('type', $data['contact']) and $data['contact']['type'] == 'BUSINESS') and \array_key_exists('company', $data['contact']) and (isset($data['contact']['type']) and $data['contact']['type'] == 'BUSINESS')) {
+            if (is_array($data['contact']) and \array_key_exists('type', $data['contact']) and \array_key_exists('company', $data['contact']) and (isset($data['contact']['type']) and $data['contact']['type'] == 'BUSINESS')) {
                 $value = $this->denormalizer->denormalize($data['contact'], \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ContactMultiEmailBusiness::class, 'json', $context);
-            } elseif (is_array($data['contact']) and (\array_key_exists('type', $data['contact']) and $data['contact']['type'] == 'PRIVATE') and \array_key_exists('name', $data['contact']) and (isset($data['contact']['type']) and $data['contact']['type'] == 'PRIVATE')) {
+            } elseif (is_array($data['contact']) and \array_key_exists('type', $data['contact']) and \array_key_exists('name', $data['contact']) and (isset($data['contact']['type']) and $data['contact']['type'] == 'PRIVATE')) {
                 $value = $this->denormalizer->denormalize($data['contact'], \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ContactMultiEmailPrivate::class, 'json', $context);
             }
             $object->contact = $value;
@@ -61,17 +64,18 @@ class ShipmentRecipientNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('address', get_object_vars($data))) {
-            $normalized = $data->address === null ? null : $this->normalizer->normalize($data->address, 'json', $context);
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
+        if (null !== ($data->address ?? null)) {
+            $normalized = $this->normalizer->normalize($data->address, 'json', $ownValidationContext);
             $dataArray['address'] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\JsonObject($normalized) : $normalized;
         }
-        if (array_key_exists('contact', get_object_vars($data)) && null !== ($data->contact ?? null)) {
+        if (null !== ($data->contact ?? null)) {
             $value = $data->contact;
             if (is_object($data->contact)) {
-                $normalized_1 = $this->normalizer->normalize($data->contact, 'json', $context);
+                $normalized_1 = $this->normalizer->normalize($data->contact, 'json', $ownValidationContext);
                 $value = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\JsonObject($normalized_1) : $normalized_1;
             } elseif (is_object($data->contact)) {
-                $normalized_2 = $this->normalizer->normalize($data->contact, 'json', $context);
+                $normalized_2 = $this->normalizer->normalize($data->contact, 'json', $ownValidationContext);
                 $value = \is_iterable($normalized_2) ? new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\JsonObject($normalized_2) : $normalized_2;
             }
             $dataArray['contact'] = $value;
@@ -82,7 +86,7 @@ class ShipmentRecipientNormalizer implements DenormalizerInterface, NormalizerIn
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Validator\ShipmentRecipientConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Validator\ShipmentRecipientConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Validator\ShipmentRecipientConstraint()));
         }
         return $dataArray;
     }

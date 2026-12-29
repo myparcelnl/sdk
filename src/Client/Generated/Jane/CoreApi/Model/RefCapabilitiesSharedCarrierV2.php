@@ -13,6 +13,7 @@ enum RefCapabilitiesSharedCarrierV2 : string
     case DhlParcelConnect = 'DHL_PARCEL_CONNECT';
     case Dpd = 'DPD';
     case Gls = 'GLS';
+    case Gofo = 'GOFO';
     case Inpost = 'INPOST';
     case PosteItaliane = 'POSTE_ITALIANE';
     case Postnl = 'POSTNL';
@@ -21,4 +22,5 @@ enum RefCapabilitiesSharedCarrierV2 : string
     case UpsExpressSaver = 'UPS_EXPRESS_SAVER';
     case UpsStandard = 'UPS_STANDARD';
     case ViaTim = 'VIA_TIM';
+    case Instabee = 'INSTABEE';
 }

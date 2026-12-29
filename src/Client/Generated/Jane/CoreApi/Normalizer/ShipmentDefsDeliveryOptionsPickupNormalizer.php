@@ -29,12 +29,15 @@ class ShipmentDefsDeliveryOptionsPickupNormalizer implements DenormalizerInterfa
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsDeliveryOptionsPickup();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsDeliveryOptionsPickup::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('date', $data) && $data['date'] !== null) {
@@ -158,13 +161,25 @@ class ShipmentDefsDeliveryOptionsPickupNormalizer implements DenormalizerInterfa
             $object->retailNetworkId = null;
         }
         if (\array_key_exists('holiday', $data)) {
-            $object->holiday = $data['holiday'];
+            $value_7 = $data['holiday'];
+            if (is_array($data['holiday']) && $this->isOnlyNumericKeys($data['holiday'])) {
+                $values_1 = [];
+                foreach ($data['holiday'] as $value_8) {
+                    $values_1[] = $value_8;
+                }
+                $value_7 = $values_1;
+            } elseif (is_array($data['holiday'])) {
+                $value_7 = $this->denormalizer->denormalize($data['holiday'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsDeliveryOptionsPickupHolidayAnyOf0::class, 'json', $context);
+            }
+            $object->holiday = $value_7;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('date', get_object_vars($data))) {
             $value = $data->date;
             if (is_object($data->date)) {
@@ -179,7 +194,7 @@ class ShipmentDefsDeliveryOptionsPickupNormalizer implements DenormalizerInterfa
             if (null !== $data->time) {
                 $values = [];
                 foreach ($data->time as $value_1) {
-                    $normalized = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                    $normalized = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $nestedContext);
                     $values[] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized) : $normalized;
                 }
             }
@@ -234,7 +249,7 @@ class ShipmentDefsDeliveryOptionsPickupNormalizer implements DenormalizerInterfa
             $dataArray['phone_number'] = $data->phoneNumber;
         }
         if (array_key_exists('openingHours', get_object_vars($data))) {
-            $normalized_1 = $data->openingHours === null ? null : $this->normalizer->normalize($data->openingHours, 'json', $context);
+            $normalized_1 = $data->openingHours === null ? null : $this->normalizer->normalize($data->openingHours, 'json', $nestedContext);
             $dataArray['opening_hours'] = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('distance', get_object_vars($data))) {
@@ -271,10 +286,21 @@ class ShipmentDefsDeliveryOptionsPickupNormalizer implements DenormalizerInterfa
             $dataArray['retail_network_id'] = $value_6;
         }
         if (array_key_exists('holiday', get_object_vars($data)) && null !== ($data->holiday ?? null)) {
-            $dataArray['holiday'] = $data->holiday;
+            $value_7 = $data->holiday;
+            if (is_array($data->holiday)) {
+                $values_1 = [];
+                foreach ($data->holiday as $value_8) {
+                    $values_1[] = $value_8;
+                }
+                $value_7 = $values_1;
+            } elseif (is_object($data->holiday)) {
+                $normalized_2 = $this->normalizer->normalize($data->holiday, 'json', $ownValidationContext);
+                $value_7 = \is_iterable($normalized_2) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_2) : $normalized_2;
+            }
+            $dataArray['holiday'] = $value_7;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsDeliveryOptionsPickupConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsDeliveryOptionsPickupConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsDeliveryOptionsPickupConstraint()));
         }
         return $dataArray;
     }

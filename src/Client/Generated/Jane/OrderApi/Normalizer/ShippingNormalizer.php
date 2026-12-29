@@ -29,12 +29,15 @@ class ShippingNormalizer implements DenormalizerInterface, NormalizerInterface, 
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\Shipping();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\Shipping::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('disableAutoDetectPickup', $data) && \is_int($data['disableAutoDetectPickup'])) {
@@ -57,7 +60,7 @@ class ShippingNormalizer implements DenormalizerInterface, NormalizerInterface, 
             unset($data['customsDeclaration']);
         }
         if (\array_key_exists('delivery', $data)) {
-            $object->delivery = $this->denormalizer->denormalize($data['delivery'], \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\Delivery::class, 'json', $context);
+            $object->delivery = $this->denormalizer->denormalize($data['delivery'], \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\DeliveryOutput::class, 'json', $context);
             unset($data['delivery']);
         }
         if (\array_key_exists('direction', $data)) {
@@ -73,7 +76,7 @@ class ShippingNormalizer implements DenormalizerInterface, NormalizerInterface, 
             unset($data['numberOfLabels']);
         }
         if (\array_key_exists('options', $data)) {
-            $object->options = $this->denormalizer->denormalize($data['options'], \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ShipmentOptions::class, 'json', $context);
+            $object->options = $this->denormalizer->denormalize($data['options'], \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ShipmentOptionsOutput::class, 'json', $context);
             unset($data['options']);
         }
         if (\array_key_exists('packageType', $data)) {
@@ -81,16 +84,32 @@ class ShippingNormalizer implements DenormalizerInterface, NormalizerInterface, 
             unset($data['packageType']);
         }
         if (\array_key_exists('pickup', $data)) {
-            $object->pickup = $data['pickup'];
+            $value = $data['pickup'];
+            if ((is_array($data['pickup']) and \array_key_exists('address', $data['pickup']) and \array_key_exists('location', $data['pickup']) and (\array_key_exists('retailNetworkId', $data['pickup']) and ($data['pickup']['retailNetworkId'] == 'PNPNL-01' or $data['pickup']['retailNetworkId'] == 'PNPBE-01'))) && [] !== \array_intersect_key($data['pickup'], ['retailNetworkId' => true])) {
+                $value = $this->denormalizer->denormalize($data['pickup'], \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\PickupAnyOf1::class, 'json', $context);
+            } elseif ((is_array($data['pickup']) and \array_key_exists('address', $data['pickup']) and \array_key_exists('location', $data['pickup'])) && [] === \array_intersect_key($data['pickup'], ['retailNetworkId' => true])) {
+                $value = $this->denormalizer->denormalize($data['pickup'], \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\PickupAnyOf0::class, 'json', $context);
+            } elseif ((is_array($data['pickup']) and \array_key_exists('address', $data['pickup']) and \array_key_exists('location', $data['pickup'])) && [] === \array_intersect_key($data['pickup'], ['retailNetworkId' => true])) {
+                $value = $this->denormalizer->denormalize($data['pickup'], \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\PickupAnyOf2::class, 'json', $context);
+            }
+            $object->pickup = $value;
             unset($data['pickup']);
         }
         if (\array_key_exists('recipient', $data)) {
             $object->recipient = $this->denormalizer->denormalize($data['recipient'], \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ShippingRecipient::class, 'json', $context);
             unset($data['recipient']);
         }
-        foreach ($data as $key => $value) {
+        if (\array_key_exists('allowedCarriers', $data)) {
+            $values = [];
+            foreach ($data['allowedCarriers'] as $value_1) {
+                $values[] = is_string($value_1) ? \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\Carrier::tryFrom($value_1) ?? $value_1 : $value_1;
+            }
+            $object->allowedCarriers = $values;
+            unset($data['allowedCarriers']);
+        }
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_2;
             }
         }
         return $object;
@@ -98,6 +117,8 @@ class ShippingNormalizer implements DenormalizerInterface, NormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('additionalContext', get_object_vars($data))) {
             $dataArray['additionalContext'] = $data->additionalContext;
         }
@@ -108,11 +129,11 @@ class ShippingNormalizer implements DenormalizerInterface, NormalizerInterface, 
             $dataArray['customContractId'] = $data->customContractId;
         }
         if (array_key_exists('customsDeclaration', get_object_vars($data))) {
-            $normalized = $data->customsDeclaration === null ? null : $this->normalizer->normalize($data->customsDeclaration, 'json', $context);
+            $normalized = $data->customsDeclaration === null ? null : $this->normalizer->normalize($data->customsDeclaration, 'json', $nestedContext);
             $dataArray['customsDeclaration'] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('delivery', get_object_vars($data))) {
-            $normalized_1 = $data->delivery === null ? null : $this->normalizer->normalize($data->delivery, 'json', $context);
+            $normalized_1 = $data->delivery === null ? null : $this->normalizer->normalize($data->delivery, 'json', $nestedContext);
             $dataArray['delivery'] = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('direction', get_object_vars($data))) {
@@ -125,26 +146,47 @@ class ShippingNormalizer implements DenormalizerInterface, NormalizerInterface, 
             $dataArray['numberOfLabels'] = $data->numberOfLabels;
         }
         if (array_key_exists('options', get_object_vars($data))) {
-            $normalized_2 = $data->options === null ? null : $this->normalizer->normalize($data->options, 'json', $context);
+            $normalized_2 = $data->options === null ? null : $this->normalizer->normalize($data->options, 'json', $nestedContext);
             $dataArray['options'] = \is_iterable($normalized_2) ? new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         if (array_key_exists('packageType', get_object_vars($data))) {
             $dataArray['packageType'] = $data->packageType instanceof \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\PackageType ? $data->packageType->value : $data->packageType;
         }
         if (array_key_exists('pickup', get_object_vars($data)) && null !== ($data->pickup ?? null)) {
-            $dataArray['pickup'] = $data->pickup;
+            $value = $data->pickup;
+            if (is_object($data->pickup)) {
+                $normalized_3 = $this->normalizer->normalize($data->pickup, 'json', $ownValidationContext);
+                $value = \is_iterable($normalized_3) ? new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\JsonObject($normalized_3) : $normalized_3;
+            } elseif (is_object($data->pickup)) {
+                $normalized_4 = $this->normalizer->normalize($data->pickup, 'json', $ownValidationContext);
+                $value = \is_iterable($normalized_4) ? new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\JsonObject($normalized_4) : $normalized_4;
+            } elseif (is_object($data->pickup)) {
+                $normalized_5 = $this->normalizer->normalize($data->pickup, 'json', $ownValidationContext);
+                $value = \is_iterable($normalized_5) ? new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\JsonObject($normalized_5) : $normalized_5;
+            }
+            $dataArray['pickup'] = $value;
         }
         if (array_key_exists('recipient', get_object_vars($data))) {
-            $normalized_3 = $data->recipient === null ? null : $this->normalizer->normalize($data->recipient, 'json', $context);
-            $dataArray['recipient'] = \is_iterable($normalized_3) ? new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\JsonObject($normalized_3) : $normalized_3;
+            $normalized_6 = $data->recipient === null ? null : $this->normalizer->normalize($data->recipient, 'json', $ownValidationContext);
+            $dataArray['recipient'] = \is_iterable($normalized_6) ? new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\JsonObject($normalized_6) : $normalized_6;
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value) {
+        if (array_key_exists('allowedCarriers', get_object_vars($data))) {
+            $values = null;
+            if (null !== $data->allowedCarriers) {
+                $values = [];
+                foreach ($data->allowedCarriers as $value_1) {
+                    $values[] = $value_1 instanceof \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\Carrier ? $value_1->value : $value_1;
+                }
+            }
+            $dataArray['allowedCarriers'] = $values;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_2;
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Validator\ShippingConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Validator\ShippingConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Validator\ShippingConstraint()));
         }
         return $dataArray;
     }

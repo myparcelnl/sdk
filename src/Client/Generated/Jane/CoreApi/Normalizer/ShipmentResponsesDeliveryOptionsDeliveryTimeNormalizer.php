@@ -29,12 +29,15 @@ class ShipmentResponsesDeliveryOptionsDeliveryTimeNormalizer implements Denormal
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesDeliveryOptionsDeliveryTime();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesDeliveryOptionsDeliveryTime::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('start', $data)) {
@@ -72,6 +75,7 @@ class ShipmentResponsesDeliveryOptionsDeliveryTimeNormalizer implements Denormal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (null !== ($data->start ?? null)) {
             $dataArray['start'] = $data->start;
         }
@@ -79,7 +83,7 @@ class ShipmentResponsesDeliveryOptionsDeliveryTimeNormalizer implements Denormal
             $dataArray['end'] = $data->end;
         }
         if (null !== ($data->price ?? null)) {
-            $normalized = $this->normalizer->normalize($data->price, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->price, 'json', $nestedContext);
             $dataArray['price'] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized) : $normalized;
         }
         if (null !== ($data->priceComment ?? null)) {
@@ -92,7 +96,7 @@ class ShipmentResponsesDeliveryOptionsDeliveryTimeNormalizer implements Denormal
             $dataArray['type'] = $data->type;
         }
         if (array_key_exists('collectDate', get_object_vars($data))) {
-            $normalized_1 = $data->collectDate === null ? null : $this->normalizer->normalize($data->collectDate, 'json', $context);
+            $normalized_1 = $data->collectDate === null ? null : $this->normalizer->normalize($data->collectDate, 'json', $nestedContext);
             $dataArray['collect_date'] = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('identifier', get_object_vars($data))) {
@@ -105,7 +109,7 @@ class ShipmentResponsesDeliveryOptionsDeliveryTimeNormalizer implements Denormal
             $dataArray['label_type'] = $data->labelType;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDeliveryOptionsDeliveryTimeConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDeliveryOptionsDeliveryTimeConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDeliveryOptionsDeliveryTimeConstraint()));
         }
         return $dataArray;
     }

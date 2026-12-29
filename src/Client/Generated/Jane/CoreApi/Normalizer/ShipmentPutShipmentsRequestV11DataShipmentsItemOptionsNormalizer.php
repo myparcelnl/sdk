@@ -31,10 +31,10 @@ class ShipmentPutShipmentsRequestV11DataShipmentsItemOptionsNormalizer implement
         if (null === $data || false === \is_array($data)) {
             return $object;
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('insurance', $data)) {
@@ -122,13 +122,7 @@ class ShipmentPutShipmentsRequestV11DataShipmentsItemOptionsNormalizer implement
             unset($data['package_type']);
         }
         if (\array_key_exists('delivery_type', $data) && $data['delivery_type'] !== null) {
-            $value = $data['delivery_type'];
-            if (is_int($data['delivery_type'])) {
-                $value = $data['delivery_type'];
-            } elseif (is_null($data['delivery_type'])) {
-                $value = $data['delivery_type'];
-            }
-            $object->deliveryType = $value;
+            $object->deliveryType = is_int($data['delivery_type']) ? \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentOptionsDeliveryTypeAllDeliveryType::tryFrom($data['delivery_type']) ?? $data['delivery_type'] : $data['delivery_type'];
             unset($data['delivery_type']);
         }
         elseif (\array_key_exists('delivery_type', $data)) {
@@ -136,13 +130,13 @@ class ShipmentPutShipmentsRequestV11DataShipmentsItemOptionsNormalizer implement
             unset($data['delivery_type']);
         }
         if (\array_key_exists('delivery_date', $data) && $data['delivery_date'] !== null) {
-            $value_1 = $data['delivery_date'];
+            $value = $data['delivery_date'];
             if (is_string($data['delivery_date'])) {
-                $value_1 = $data['delivery_date'];
+                $value = $data['delivery_date'];
             } elseif (is_null($data['delivery_date'])) {
-                $value_1 = $data['delivery_date'];
+                $value = $data['delivery_date'];
             }
-            $object->deliveryDate = $value_1;
+            $object->deliveryDate = $value;
             unset($data['delivery_date']);
         }
         elseif (\array_key_exists('delivery_date', $data)) {
@@ -150,13 +144,13 @@ class ShipmentPutShipmentsRequestV11DataShipmentsItemOptionsNormalizer implement
             unset($data['delivery_date']);
         }
         if (\array_key_exists('label_description', $data) && $data['label_description'] !== null) {
-            $value_2 = $data['label_description'];
+            $value_1 = $data['label_description'];
             if (is_null($data['label_description'])) {
-                $value_2 = $data['label_description'];
+                $value_1 = $data['label_description'];
             } elseif (is_string($data['label_description'])) {
-                $value_2 = $data['label_description'];
+                $value_1 = $data['label_description'];
             }
-            $object->labelDescription = $value_2;
+            $object->labelDescription = $value_1;
             unset($data['label_description']);
         }
         elseif (\array_key_exists('label_description', $data)) {
@@ -167,9 +161,9 @@ class ShipmentPutShipmentsRequestV11DataShipmentsItemOptionsNormalizer implement
             $object->incoterms = $this->denormalizer->denormalize($data['incoterms'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentIncoterms::class, 'json', $context);
             unset($data['incoterms']);
         }
-        foreach ($data as $key => $value_3) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_3;
+                $object[$key] = $value_2;
             }
         }
         return $object;
@@ -177,15 +171,16 @@ class ShipmentPutShipmentsRequestV11DataShipmentsItemOptionsNormalizer implement
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('insurance', get_object_vars($data))) {
-            $normalized = $data->insurance === null ? null : $this->normalizer->normalize($data->insurance, 'json', $context);
+            $normalized = $data->insurance === null ? null : $this->normalizer->normalize($data->insurance, 'json', $ownValidationContext);
             $dataArray['insurance'] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('ageCheck', get_object_vars($data))) {
             $dataArray['age_check'] = $data->ageCheck instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefTypesIntBoolean ? $data->ageCheck->value : $data->ageCheck;
         }
         if (array_key_exists('cashOnDelivery', get_object_vars($data))) {
-            $normalized_1 = $data->cashOnDelivery === null ? null : $this->normalizer->normalize($data->cashOnDelivery, 'json', $context);
+            $normalized_1 = $data->cashOnDelivery === null ? null : $this->normalizer->normalize($data->cashOnDelivery, 'json', $ownValidationContext);
             $dataArray['cash_on_delivery'] = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('collect', get_object_vars($data))) {
@@ -239,47 +234,41 @@ class ShipmentPutShipmentsRequestV11DataShipmentsItemOptionsNormalizer implement
         if (array_key_exists('tracked', get_object_vars($data))) {
             $dataArray['tracked'] = $data->tracked instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefTypesIntBoolean ? $data->tracked->value : $data->tracked;
         }
-        if (array_key_exists('packageType', get_object_vars($data))) {
+        if (null !== ($data->packageType ?? null)) {
             $dataArray['package_type'] = $data->packageType instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentPackageType ? $data->packageType->value : $data->packageType;
         }
         if (array_key_exists('deliveryType', get_object_vars($data))) {
-            $value = $data->deliveryType;
-            if (is_int($data->deliveryType)) {
-                $value = $data->deliveryType;
-            } elseif (is_null($data->deliveryType)) {
-                $value = $data->deliveryType;
-            }
-            $dataArray['delivery_type'] = $value;
+            $dataArray['delivery_type'] = $data->deliveryType instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentOptionsDeliveryTypeAllDeliveryType ? $data->deliveryType->value : $data->deliveryType;
         }
         if (array_key_exists('deliveryDate', get_object_vars($data))) {
-            $value_1 = $data->deliveryDate;
+            $value = $data->deliveryDate;
             if (is_string($data->deliveryDate)) {
-                $value_1 = $data->deliveryDate;
+                $value = $data->deliveryDate;
             } elseif (is_null($data->deliveryDate)) {
-                $value_1 = $data->deliveryDate;
+                $value = $data->deliveryDate;
             }
-            $dataArray['delivery_date'] = $value_1;
+            $dataArray['delivery_date'] = $value;
         }
         if (array_key_exists('labelDescription', get_object_vars($data))) {
-            $value_2 = $data->labelDescription;
+            $value_1 = $data->labelDescription;
             if (is_null($data->labelDescription)) {
-                $value_2 = $data->labelDescription;
+                $value_1 = $data->labelDescription;
             } elseif (is_string($data->labelDescription)) {
-                $value_2 = $data->labelDescription;
+                $value_1 = $data->labelDescription;
             }
-            $dataArray['label_description'] = $value_2;
+            $dataArray['label_description'] = $value_1;
         }
         if (array_key_exists('incoterms', get_object_vars($data))) {
-            $normalized_2 = $data->incoterms === null ? null : $this->normalizer->normalize($data->incoterms, 'json', $context);
+            $normalized_2 = $data->incoterms === null ? null : $this->normalizer->normalize($data->incoterms, 'json', $ownValidationContext);
             $dataArray['incoterms'] = \is_iterable($normalized_2) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value_3) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_3;
+                $dataArray[$key] = $value_2;
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPutShipmentsRequestV11DataShipmentsItemOptionsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPutShipmentsRequestV11DataShipmentsItemOptionsConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPutShipmentsRequestV11DataShipmentsItemOptionsConstraint()));
         }
         return $dataArray;
     }

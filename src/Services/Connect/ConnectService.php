@@ -183,7 +183,7 @@ final class ConnectService
      *                               MyParcel returns the browser to
      *                               {shopUrl}{self::CALLBACK_PATH}.
      * @param  string|null $version  Your plugin's version, so MyParcel can tell which build a shop
-     *                               runs. Leave it out and the SDK sends 0.0.1, the default of
+     *                               runs. Leave it out and MyParcel uses 0.0.1, the default of
      *                               the spec.
      * @param  string|null $commandEndpoint The https URL MyParcel sends commands to. Leave it out and
      *                                      the shop gets no commands. It replaces the stored one once

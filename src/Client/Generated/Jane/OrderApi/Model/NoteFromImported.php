@@ -20,9 +20,9 @@ class NoteFromImported implements AdditionalPropertiesInterface
     /**
      * The date and time the note was created.
      *
-     * @var mixed
+     * @var \DateTimeInterface
      */
-    public $notedAt;
+    public \DateTimeInterface $notedAt;
     /**
      * The origin of the note.
      *
@@ -44,15 +44,15 @@ class NoteFromImported implements AdditionalPropertiesInterface
     /**
      * The locale of the note.
      *
-     * @var mixed
+     * @var string
      */
     public $locale;
     /**
      * The date and time the note was last updated.
      *
-     * @var mixed
+     * @var \DateTimeInterface
      */
-    public $updatedAt;
+    public \DateTimeInterface $updatedAt;
     public function definedProperties(): array
     {
         return ['type' => 'type', 'id' => 'id', 'notedAt' => 'notedAt', 'origin' => 'origin', 'text' => 'text', 'author' => 'author', 'locale' => 'locale', 'updatedAt' => 'updatedAt'];

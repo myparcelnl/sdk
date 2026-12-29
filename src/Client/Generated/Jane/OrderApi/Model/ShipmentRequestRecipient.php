@@ -14,7 +14,9 @@ class ShipmentRequestRecipient implements AdditionalPropertiesInterface
      */
     public Address $address;
     /**
-     * @var ContactMultiEmailBusiness|ContactMultiEmailPrivate
+     * The contact details of the recipient.
+     *
+     * @var ShipmentRequestRecipientContactOneOf0|ContactMultiEmailPrivate
      */
     public $contact;
     public function definedProperties(): array

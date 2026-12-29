@@ -4,13 +4,18 @@ namespace MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Endpoint;
 
 class PostCreate extends \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\Client\BaseEndpoint implements \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\Client\Endpoint
 {
+    protected $accept;
     /**
+     * Create orders.
+     *
      * Create orders for a shop. Accepted orders are processed asynchronously.
      * @param \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\OrderToCreate[] $requestBody
+     * @param array $accept Accept content header application/json|application/problem+json
      */
-    public function __construct(array $requestBody)
+    public function __construct(array $requestBody, array $accept = [])
     {
         $this->body = $requestBody;
+        $this->accept = $accept;
     }
     use \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\Client\EndpointTrait;
     public function getMethod(): string
@@ -23,19 +28,25 @@ class PostCreate extends \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        if (is_array($this->body) and isset($this->body[0]) and $this->body[0] instanceof \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\OrderToCreate) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+        if (is_array($this->body) && ([] === $this->body || (array_values($this->body)[0] ?? null) instanceof \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\OrderToCreate)) {
+            return [['Content-Type' => ['application/json']], $serializer->serialize(array_values($this->body), 'json')];
         }
         return [[], null];
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        if (empty($this->accept)) {
+            return ['Accept' => 'application/json, application/problem+json'];
+        }
+        return $this->accept;
     }
     /**
      * {@inheritdoc}
      *
      * @throws \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\PostCreateBadRequestException
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\PostCreateUnauthorizedException
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\PostCreateUnsupportedMediaTypeException
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\PostCreateInternalServerErrorException
      * @throws \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\BadResponseException
      *
      * @return \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\CreatePostResponse202
@@ -45,16 +56,25 @@ class PostCreate extends \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (202 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\CreatePostResponse202', 'json');
+            return $this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\CreatePostResponse202', 'json');
         }
-        if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\PostCreateBadRequestException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ProblemDetailsInvalidRequestSyntax', 'json'), $response);
+        if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/problem+json') !== false)) {
+            throw new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\PostCreateBadRequestException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ProblemDetailsInvalidRequestSyntax', 'json'), $response);
+        }
+        if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\PostCreateUnauthorizedException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\UnauthorizedResponse', 'json'), $response);
+        }
+        if ($contentType !== null && (415 === $status && stripos(strtolower($contentType), 'application/problem+json') !== false)) {
+            throw new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\PostCreateUnsupportedMediaTypeException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ProblemDetailsUnsupportedMediaType', 'json'), $response);
+        }
+        if ($contentType !== null && (500 === $status && stripos(strtolower($contentType), 'application/problem+json') !== false)) {
+            throw new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\PostCreateInternalServerErrorException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ProblemDetailsInternalServerError', 'json'), $response);
         }
         throw new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['apiKey', 'jwt'];
+        return [['apiKey'], ['jwt']];
     }
     public function getFetchMode(): string
     {

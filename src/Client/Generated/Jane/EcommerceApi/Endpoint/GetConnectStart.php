@@ -5,6 +5,8 @@ namespace MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Endpoint;
 class GetConnectStart extends \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\Client\BaseEndpoint implements \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\Client\Endpoint
 {
     /**
+     * Start the connect flow in the merchant browser
+     *
      * Opened in the merchant browser by the plugin to start the connect flow. Redirects to the identity provider login.
      * @param array{
      *    "jkt": string, //RFC 7638 thumbprint of the plugin public key. Identifies the installation.
@@ -32,7 +34,7 @@ class GetConnectStart extends \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => []];
+        return ['Accept' => ['text/html']];
     }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
@@ -49,6 +51,8 @@ class GetConnectStart extends \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi
     /**
      * {@inheritdoc}
      *
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\GetConnectStartBadRequestException
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\GetConnectStartInternalServerErrorException
      * @throws \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\BadResponseException
      *
      * @return null
@@ -60,9 +64,11 @@ class GetConnectStart extends \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi
         if (302 === $status) {
             return null;
         }
-        if (400 === $status) {
+        if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'text/html') !== false)) {
+            throw new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\GetConnectStartBadRequestException($body, $response);
         }
-        if (500 === $status) {
+        if ($contentType !== null && (500 === $status && stripos(strtolower($contentType), 'text/html') !== false)) {
+            throw new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\GetConnectStartInternalServerErrorException($body, $response);
         }
         throw new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\BadResponseException($status, $body, $response);
     }

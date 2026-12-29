@@ -12,8 +12,6 @@ class PackageRequest implements AdditionalPropertiesInterface
      */
     public array $lines;
     /**
-     * The physical dimensions.
-     *
      * @var PhysicalPropertiesWeightRequired
      */
     public PhysicalPropertiesWeightRequired $physicalProperties;

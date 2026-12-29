@@ -23,41 +23,41 @@ class ShipmentDefsShipmentSecondaryShipmentsItem
      */
     public int $shopId;
     /**
-     * @var int
+     * @var RefShipmentType|int
      */
-    public int $shipmentType;
+    public RefShipmentType|int $shipmentType;
     /**
      * @var ShipmentDefsShipmentPropertiesRecipient
      */
     public ShipmentDefsShipmentPropertiesRecipient $recipient;
     /**
-     * @var object
+     * @var ShipmentDefsShipmentSender
      */
-    public $sender;
+    public ShipmentDefsShipmentSender $sender;
     /**
-     * @var int
+     * @var ShipmentDefsShipmentStatus|int
      */
-    public int $status;
+    public ShipmentDefsShipmentStatus|int $status;
     /**
      * @var ShipmentDefsShipmentPropertiesOptions
      */
     public ShipmentDefsShipmentPropertiesOptions $options;
     /**
-     * @var object|null
+     * @var RefShipmentGeneralSettings|null
      */
-    public $generalSettings;
+    public ?RefShipmentGeneralSettings $generalSettings;
     /**
-     * @var object|null
+     * @var ShipmentDefsShipmentPickup|null
      */
-    public $pickup;
+    public ?ShipmentDefsShipmentPickup $pickup;
     /**
      * @var null|RefShipmentCustomsDeclaration
      */
     public ?RefShipmentCustomsDeclaration $customsDeclaration;
     /**
-     * @var object|null
+     * @var ShipmentDefsShipmentPhysicalProperties|null
      */
-    public $physicalProperties;
+    public ?ShipmentDefsShipmentPhysicalProperties $physicalProperties;
     /**
      * Arbitrary reference identifier that can be used to identify a shipment.
      *
@@ -65,23 +65,23 @@ class ShipmentDefsShipmentSecondaryShipmentsItem
      */
     public $referenceIdentifier;
     /**
-     * @var string
+     * @var RefShipmentTransactionStatus|string
      */
-    public string $transactionStatus;
+    public RefShipmentTransactionStatus|string $transactionStatus;
     /**
-     * @var ShipmentDefsShipmentPickup
+     * @var ShipmentDefsShipmentDropOffPoint
      */
-    public ShipmentDefsShipmentPickup $dropOffPoint;
+    public ShipmentDefsShipmentDropOffPoint $dropOffPoint;
     /**
-     * @var int
+     * @var RefTypesIntBoolean|int
      */
-    public int $hidden;
+    public RefTypesIntBoolean|int $hidden;
     /**
      * Money amount with currency, where the amount may be null. The amount is null when the requester lacks permission to read price amounts (Permissions::BILLING_READ_PRICE_AMOUNTS).
      *
-     * @var object
+     * @var RefTypesMoneyNullableAmount
      */
-    public $price;
+    public RefTypesMoneyNullableAmount $price;
     /**
      * @var string
      */
@@ -99,19 +99,19 @@ class ShipmentDefsShipmentSecondaryShipmentsItem
      */
     public ?int $externalProviderId;
     /**
-     * @var string
+     * @var ShipmentDefsShipmentPaymentStatus|string
      */
-    public string $paymentStatus;
+    public ShipmentDefsShipmentPaymentStatus|string $paymentStatus;
     /**
      * This enumeration represents the Carriers. The value is the Carrier id.
      *
-     * @var int
+     * @var RefTypesCarrier|int
      */
-    public int $carrierId;
+    public RefTypesCarrier|int $carrierId;
     /**
-     * @var int
+     * @var AccountDefsPlatformId|int
      */
-    public int $platformId;
+    public AccountDefsPlatformId|int $platformId;
     /**
      * @var null|string
      */
@@ -173,7 +173,7 @@ class ShipmentDefsShipmentSecondaryShipmentsItem
      */
     public ?string $orderShipmentIdentifier;
     /**
-     * @var list<ShipmentDefsShipmentShippedItem>|null
+     * @var list<ShipmentDefsShipmentShippedItem|null>|null
      */
     public ?array $shippedItems;
     /**
@@ -223,11 +223,11 @@ class ShipmentDefsShipmentSecondaryShipmentsItem
      */
     public string $modified;
     /**
-     * @var mixed|null
+     * @var null|int
      */
-    public $createdBy;
+    public ?int $createdBy;
     /**
-     * @var mixed|null
+     * @var null|int
      */
-    public $modifiedBy;
+    public ?int $modifiedBy;
 }

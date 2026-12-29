@@ -47,6 +47,15 @@ class RatesPostRatesRequestV2
      */
     public RefShipmentPackageTypeV2|string $packageType;
     /**
+     * The Incoterms® that apply to the Shipment.
+     * 
+     * When omitted, the default rule of the carrier applies.
+     * 
+     *
+     * @var RefShipmentIncoterms
+     */
+    public RefShipmentIncoterms $incoterms;
+    /**
      * Physical properties of the package.
      *
      * @var RatesPostRatesRequestV2PhysicalProperties

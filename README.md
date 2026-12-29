@@ -117,6 +117,9 @@ in this file do. PHP then checks each type, and the enums list the values.
 | `ApiKeyService` | Validate API key, get principal info |
 | `ConnectService` | Connect a shop with MyParcel Connect and keep its access token usable |
 
+For the labels of many shipments, the API can prepare the PDF in the background. Download it with `getPdfByHash()` of the
+client that `CoreApiFactory::make()` builds: see [Labels of many shipments].
+
 See [UPGRADE.md](UPGRADE.md) for detailed before/after examples per service.
 
 ## MyParcel Connect
@@ -174,9 +177,8 @@ match, it throws a `ValidationException` from `MyParcelNL\Sdk\Client\Generated\J
 When MyParcel does not accept the whole request, the client throws a generated exception, such as
 `PostWebhookOrderBadRequestException`.
 
-The client sends the orders as a JSON list, whatever the keys of the array. For an empty array, it
-sends the request without a body. The client does not check how many orders the array holds. The
-spec allows 1 to 50.
+The client sends the orders as a JSON list, whatever the keys of the array. The client
+does not check how many orders the array holds. The spec allows 1 to 50.
 
 To update an order, push it again with the same `sourceId`. For example, when the merchant cancels
 the order in the shop:
@@ -407,6 +409,22 @@ foreach ($response->data->shipments as $shipment) {
 }
 ```
 
+The same client reads the account and the shop of the API key:
+
+```php
+use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\BillingDefsBillingMethod;
+use MyParcelNL\Sdk\Services\CoreApi\CoreApiFactory;
+
+$account   = CoreApiFactory::make('your-api-key')->getAccounts()->data->accounts[0];
+$shop      = $account->shops[0];
+$isPrepaid = in_array($shop->billing->billingMethod, [
+    BillingDefsBillingMethod::Prepayment,
+    BillingDefsBillingMethod::PrepaymentDirectDebitRequest,
+], true);
+```
+
+An API key belongs to one shop, so `shops` holds only that shop. `getShops()` gives a 401 when the account has more than one shop. `getAccountsByIds()` and `getShopsByIds()` take one ID or several, as a string such as `'1;2'`.
+
 `IamApiFactory::make()` builds the IAM client. The client of `CoreApiFactory::make()` also has the methods for the
 webhook endpoints, such as `getWebhookSubscriptions()`. `EcommerceApiFactory::make()` builds the e-commerce client for a connected shop. The SDK has no factory for the private Core API client and the Order API client. [UPGRADE.md](UPGRADE.md) lists the
 differences with the openapi-generator clients of v11.
@@ -415,7 +433,7 @@ differences with the openapi-generator clients of v11.
 
 The following are still available but will be replaced in a future release:
 
-- **Web services (@internal):** `AccountWebService`, `CarrierOptionsWebService`, `PrinterGroupWebService`
+- **Web services (@internal):** `CarrierOptionsWebService`, `PrinterGroupWebService`
 - **Order v1 fulfilment:** `OrderCollection` (@internal), `OrderNotesCollection` (@internal), `Order`, `OrderLine`, `OrderNote`, `Product`
 - **Carrier models, shared models, helpers (@internal)** — see [UPGRADE.md](UPGRADE.md) for the full list
 
@@ -448,6 +466,7 @@ developers directly on [Slack].
 Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on contributing to this repository.
 
 [Slack]: https://join.slack.com/t/myparcel-dev/shared_invite/enQtNDkyNTg3NzA1MjM4LTM0Y2IzNmZlY2NkOWFlNTIyODY5YjFmNGQyYzZjYmQzMzliNDBjYzBkOGMwYzA0ZDYzNmM1NzAzNDY1ZjEzOTM
+[Labels of many shipments]: https://developer.myparcel.com/guides/php-sdk-v12.html#labels-of-many-shipments
 [MyParcel Connect in the PHP SDK v12 guide]: https://developer.myparcel.com/guides/php-sdk-v12.html#myparcel-connect
 [Receiving commands]: https://developer.myparcel.com/guides/php-sdk-v12.html#receiving-commands
 [RFC 9421]: https://www.rfc-editor.org/rfc/rfc9421

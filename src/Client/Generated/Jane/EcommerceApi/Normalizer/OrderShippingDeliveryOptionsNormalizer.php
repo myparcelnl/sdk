@@ -29,12 +29,15 @@ class OrderShippingDeliveryOptionsNormalizer implements DenormalizerInterface, N
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\OrderShippingDeliveryOptions();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\OrderShippingDeliveryOptions::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('notifyOnDelivery', $data)) {
@@ -55,12 +58,13 @@ class OrderShippingDeliveryOptionsNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('notifyOnDelivery', get_object_vars($data))) {
-            $normalized = $data->notifyOnDelivery === null ? null : $this->normalizer->normalize($data->notifyOnDelivery, 'json', $context);
+            $normalized = $data->notifyOnDelivery === null ? null : $this->normalizer->normalize($data->notifyOnDelivery, 'json', $ownValidationContext);
             $dataArray['notifyOnDelivery'] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('preferredDate', get_object_vars($data))) {
-            $normalized_1 = $data->preferredDate === null ? null : $this->normalizer->normalize($data->preferredDate, 'json', $context);
+            $normalized_1 = $data->preferredDate === null ? null : $this->normalizer->normalize($data->preferredDate, 'json', $ownValidationContext);
             $dataArray['preferredDate'] = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {

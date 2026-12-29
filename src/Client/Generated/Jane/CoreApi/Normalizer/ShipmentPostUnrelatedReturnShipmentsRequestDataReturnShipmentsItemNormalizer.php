@@ -29,12 +29,15 @@ class ShipmentPostUnrelatedReturnShipmentsRequestDataReturnShipmentsItemNormaliz
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentPostUnrelatedReturnShipmentsRequestDataReturnShipmentsItem();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentPostUnrelatedReturnShipmentsRequestDataReturnShipmentsItem::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('account_id', $data)) {
@@ -91,6 +94,7 @@ class ShipmentPostUnrelatedReturnShipmentsRequestDataReturnShipmentsItemNormaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('accountId', get_object_vars($data))) {
             $dataArray['account_id'] = $data->accountId;
         }
@@ -110,23 +114,23 @@ class ShipmentPostUnrelatedReturnShipmentsRequestDataReturnShipmentsItemNormaliz
             $dataArray['cc'] = $data->cc;
         }
         if (array_key_exists('sender', get_object_vars($data))) {
-            $normalized = $data->sender === null ? null : $this->normalizer->normalize($data->sender, 'json', $context);
+            $normalized = $data->sender === null ? null : $this->normalizer->normalize($data->sender, 'json', $ownValidationContext);
             $dataArray['sender'] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('physicalProperties', get_object_vars($data))) {
-            $normalized_1 = $data->physicalProperties === null ? null : $this->normalizer->normalize($data->physicalProperties, 'json', $context);
+            $normalized_1 = $data->physicalProperties === null ? null : $this->normalizer->normalize($data->physicalProperties, 'json', $ownValidationContext);
             $dataArray['physical_properties'] = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('customsDeclaration', get_object_vars($data))) {
-            $normalized_2 = $data->customsDeclaration === null ? null : $this->normalizer->normalize($data->customsDeclaration, 'json', $context);
+            $normalized_2 = $data->customsDeclaration === null ? null : $this->normalizer->normalize($data->customsDeclaration, 'json', $ownValidationContext);
             $dataArray['customs_declaration'] = \is_iterable($normalized_2) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         if (array_key_exists('generalSettings', get_object_vars($data))) {
-            $normalized_3 = $data->generalSettings === null ? null : $this->normalizer->normalize($data->generalSettings, 'json', $context);
+            $normalized_3 = $data->generalSettings === null ? null : $this->normalizer->normalize($data->generalSettings, 'json', $ownValidationContext);
             $dataArray['general_settings'] = \is_iterable($normalized_3) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
         if (array_key_exists('options', get_object_vars($data))) {
-            $normalized_4 = $data->options === null ? null : $this->normalizer->normalize($data->options, 'json', $context);
+            $normalized_4 = $data->options === null ? null : $this->normalizer->normalize($data->options, 'json', $ownValidationContext);
             $dataArray['options'] = \is_iterable($normalized_4) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {
@@ -135,7 +139,7 @@ class ShipmentPostUnrelatedReturnShipmentsRequestDataReturnShipmentsItemNormaliz
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostUnrelatedReturnShipmentsRequestDataReturnShipmentsItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostUnrelatedReturnShipmentsRequestDataReturnShipmentsItemConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostUnrelatedReturnShipmentsRequestDataReturnShipmentsItemConstraint()));
         }
         return $dataArray;
     }

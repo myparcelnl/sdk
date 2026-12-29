@@ -29,12 +29,15 @@ class ShipmentPostReturnShipmentsRequestDataReturnShipmentsItemSenderNormalizer 
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentPostReturnShipmentsRequestDataReturnShipmentsItemSender();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentPostReturnShipmentsRequestDataReturnShipmentsItemSender::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('cc', $data)) {
@@ -71,7 +74,15 @@ class ShipmentPostReturnShipmentsRequestDataReturnShipmentsItemSenderNormalizer 
             $object->company = $data['company'];
         }
         if (\array_key_exists('email', $data) && $data['email'] !== null) {
-            $object->email = $data['email'];
+            $value = $data['email'];
+            if (is_string($data['email'])) {
+                $value = $data['email'];
+            } elseif (is_string($data['email'])) {
+                $value = $data['email'];
+            } elseif (is_null($data['email'])) {
+                $value = $data['email'];
+            }
+            $object->email = $value;
         }
         elseif (\array_key_exists('email', $data)) {
             $object->email = null;
@@ -118,13 +129,21 @@ class ShipmentPostReturnShipmentsRequestDataReturnShipmentsItemSenderNormalizer 
             $dataArray['company'] = $data->company;
         }
         if (array_key_exists('email', get_object_vars($data))) {
-            $dataArray['email'] = $data->email;
+            $value = $data->email;
+            if (is_string($data->email)) {
+                $value = $data->email;
+            } elseif (is_string($data->email)) {
+                $value = $data->email;
+            } elseif (is_null($data->email)) {
+                $value = $data->email;
+            }
+            $dataArray['email'] = $value;
         }
         if (array_key_exists('phone', get_object_vars($data))) {
             $dataArray['phone'] = $data->phone;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostReturnShipmentsRequestDataReturnShipmentsItemSenderConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostReturnShipmentsRequestDataReturnShipmentsItemSenderConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPostReturnShipmentsRequestDataReturnShipmentsItemSenderConstraint()));
         }
         return $dataArray;
     }

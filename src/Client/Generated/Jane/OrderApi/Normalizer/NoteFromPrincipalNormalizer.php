@@ -29,12 +29,15 @@ class NoteFromPrincipalNormalizer implements DenormalizerInterface, NormalizerIn
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\NoteFromPrincipal();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\NoteFromPrincipal::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('type', $data)) {
@@ -46,7 +49,19 @@ class NoteFromPrincipalNormalizer implements DenormalizerInterface, NormalizerIn
             unset($data['id']);
         }
         if (\array_key_exists('notedAt', $data)) {
-            $object->notedAt = $data['notedAt'];
+            $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['notedAt']);
+            if (false === $date) {
+                if (is_string($data['notedAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['notedAt'])) {
+                    try {
+                        $date = new \DateTime($data['notedAt']);
+                    } catch (\Exception) {
+                        throw new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\Normalizer\InvalidDateException($data['notedAt'], 'Y-m-d\TH:i:sP');
+                    }
+                } else {
+                    throw new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\Normalizer\InvalidDateException($data['notedAt'], 'Y-m-d\TH:i:sP');
+                }
+            }
+            $object->notedAt = $date;
             unset($data['notedAt']);
         }
         if (\array_key_exists('principal', $data)) {
@@ -58,16 +73,34 @@ class NoteFromPrincipalNormalizer implements DenormalizerInterface, NormalizerIn
             unset($data['text']);
         }
         if (\array_key_exists('locale', $data)) {
-            $object->locale = $data['locale'];
+            $value = $data['locale'];
+            if (is_string($data['locale'])) {
+                $value = $data['locale'];
+            } elseif (is_string($data['locale'])) {
+                $value = $data['locale'];
+            }
+            $object->locale = $value;
             unset($data['locale']);
         }
         if (\array_key_exists('updatedAt', $data)) {
-            $object->updatedAt = $data['updatedAt'];
+            $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['updatedAt']);
+            if (false === $date_1) {
+                if (is_string($data['updatedAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['updatedAt'])) {
+                    try {
+                        $date_1 = new \DateTime($data['updatedAt']);
+                    } catch (\Exception) {
+                        throw new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\Normalizer\InvalidDateException($data['updatedAt'], 'Y-m-d\TH:i:sP');
+                    }
+                } else {
+                    throw new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\Normalizer\InvalidDateException($data['updatedAt'], 'Y-m-d\TH:i:sP');
+                }
+            }
+            $object->updatedAt = $date_1;
             unset($data['updatedAt']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_1;
             }
         }
         return $object;
@@ -82,7 +115,7 @@ class NoteFromPrincipalNormalizer implements DenormalizerInterface, NormalizerIn
             $dataArray['id'] = $data->id;
         }
         if (null !== ($data->notedAt ?? null)) {
-            $dataArray['notedAt'] = $data->notedAt;
+            $dataArray['notedAt'] = $data->notedAt->format('000000' === $data->notedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (null !== ($data->principal ?? null)) {
             $dataArray['principal'] = $data->principal;
@@ -91,18 +124,24 @@ class NoteFromPrincipalNormalizer implements DenormalizerInterface, NormalizerIn
             $dataArray['text'] = $data->text;
         }
         if (array_key_exists('locale', get_object_vars($data)) && null !== ($data->locale ?? null)) {
-            $dataArray['locale'] = $data->locale;
+            $value = $data->locale;
+            if (is_string($data->locale)) {
+                $value = $data->locale;
+            } elseif (is_string($data->locale)) {
+                $value = $data->locale;
+            }
+            $dataArray['locale'] = $value;
         }
-        if (array_key_exists('updatedAt', get_object_vars($data)) && null !== ($data->updatedAt ?? null)) {
-            $dataArray['updatedAt'] = $data->updatedAt;
+        if (array_key_exists('updatedAt', get_object_vars($data))) {
+            $dataArray['updatedAt'] = $data->updatedAt->format('000000' === $data->updatedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_1;
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Validator\NoteFromPrincipalConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Validator\NoteFromPrincipalConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Validator\NoteFromPrincipalConstraint()));
         }
         return $dataArray;
     }

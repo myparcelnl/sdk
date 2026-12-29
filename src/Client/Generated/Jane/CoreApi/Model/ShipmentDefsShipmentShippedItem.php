@@ -13,9 +13,9 @@ class ShipmentDefsShipmentShippedItem
      */
     public ?string $orderLineIdentifier;
     /**
-     * @var null|mixed
+     * @var null|iterable<string, mixed>
      */
-    public $orderLine;
+    public ?iterable $orderLine;
     /**
      * @var null|string
      */

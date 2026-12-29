@@ -8,11 +8,11 @@ class ShippingCustomsDeclarationResponse implements AdditionalPropertiesInterfac
 {
     use AdditionalAndPatternProperties;
     /**
-     * The list of item groups.
+     * The identifying number of the commercial invoice associated with this shipment.
      *
-     * @var list<ShippingCustomsDeclarationResponseGroupsItem>
+     * @var string
      */
-    public array $groups;
+    public string $invoiceNumber;
     /**
      * The primary reason or purpose for the international shipment.
      *
@@ -25,14 +25,8 @@ class ShippingCustomsDeclarationResponse implements AdditionalPropertiesInterfac
      * @var ShippingCustomsDeclarationResponseTotalWeight
      */
     public ShippingCustomsDeclarationResponseTotalWeight $totalWeight;
-    /**
-     * The identifying number of the commercial invoice associated with this shipment.
-     *
-     * @var string
-     */
-    public string $invoiceNumber;
     public function definedProperties(): array
     {
-        return ['groups' => 'groups', 'purpose' => 'purpose', 'totalWeight' => 'totalWeight', 'invoiceNumber' => 'invoiceNumber'];
+        return ['invoiceNumber' => 'invoiceNumber', 'purpose' => 'purpose', 'totalWeight' => 'totalWeight'];
     }
 }

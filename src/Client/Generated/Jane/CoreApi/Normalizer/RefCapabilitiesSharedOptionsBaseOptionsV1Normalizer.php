@@ -29,12 +29,15 @@ class RefCapabilitiesSharedOptionsBaseOptionsV1Normalizer implements Denormalize
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefCapabilitiesSharedOptionsBaseOptionsV1();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefCapabilitiesSharedOptionsBaseOptionsV1::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('age_check', $data)) {
@@ -123,80 +126,81 @@ class RefCapabilitiesSharedOptionsBaseOptionsV1Normalizer implements Denormalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (array_key_exists('ageCheck', get_object_vars($data))) {
-            $normalized = $data->ageCheck === null ? null : $this->normalizer->normalize($data->ageCheck, 'json', $context);
+            $normalized = $data->ageCheck === null ? null : $this->normalizer->normalize($data->ageCheck, 'json', $nestedContext);
             $dataArray['age_check'] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('cashOnDelivery', get_object_vars($data))) {
-            $normalized_1 = $data->cashOnDelivery === null ? null : $this->normalizer->normalize($data->cashOnDelivery, 'json', $context);
+            $normalized_1 = $data->cashOnDelivery === null ? null : $this->normalizer->normalize($data->cashOnDelivery, 'json', $nestedContext);
             $dataArray['cash_on_delivery'] = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('collect', get_object_vars($data))) {
-            $normalized_2 = $data->collect === null ? null : $this->normalizer->normalize($data->collect, 'json', $context);
+            $normalized_2 = $data->collect === null ? null : $this->normalizer->normalize($data->collect, 'json', $nestedContext);
             $dataArray['collect'] = \is_iterable($normalized_2) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         if (array_key_exists('dropOffAtPostalPoint', get_object_vars($data))) {
-            $normalized_3 = $data->dropOffAtPostalPoint === null ? null : $this->normalizer->normalize($data->dropOffAtPostalPoint, 'json', $context);
+            $normalized_3 = $data->dropOffAtPostalPoint === null ? null : $this->normalizer->normalize($data->dropOffAtPostalPoint, 'json', $nestedContext);
             $dataArray['drop_off_at_postal_point'] = \is_iterable($normalized_3) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
         if (array_key_exists('extraAssurance', get_object_vars($data))) {
-            $normalized_4 = $data->extraAssurance === null ? null : $this->normalizer->normalize($data->extraAssurance, 'json', $context);
+            $normalized_4 = $data->extraAssurance === null ? null : $this->normalizer->normalize($data->extraAssurance, 'json', $nestedContext);
             $dataArray['extra_assurance'] = \is_iterable($normalized_4) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
         if (array_key_exists('freshFood', get_object_vars($data))) {
-            $normalized_5 = $data->freshFood === null ? null : $this->normalizer->normalize($data->freshFood, 'json', $context);
+            $normalized_5 = $data->freshFood === null ? null : $this->normalizer->normalize($data->freshFood, 'json', $nestedContext);
             $dataArray['fresh_food'] = \is_iterable($normalized_5) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_5) : $normalized_5;
         }
         if (array_key_exists('frozen', get_object_vars($data))) {
-            $normalized_6 = $data->frozen === null ? null : $this->normalizer->normalize($data->frozen, 'json', $context);
+            $normalized_6 = $data->frozen === null ? null : $this->normalizer->normalize($data->frozen, 'json', $nestedContext);
             $dataArray['frozen'] = \is_iterable($normalized_6) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_6) : $normalized_6;
         }
         if (array_key_exists('hideSender', get_object_vars($data))) {
-            $normalized_7 = $data->hideSender === null ? null : $this->normalizer->normalize($data->hideSender, 'json', $context);
+            $normalized_7 = $data->hideSender === null ? null : $this->normalizer->normalize($data->hideSender, 'json', $nestedContext);
             $dataArray['hide_sender'] = \is_iterable($normalized_7) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_7) : $normalized_7;
         }
         if (array_key_exists('largeFormat', get_object_vars($data))) {
-            $normalized_8 = $data->largeFormat === null ? null : $this->normalizer->normalize($data->largeFormat, 'json', $context);
+            $normalized_8 = $data->largeFormat === null ? null : $this->normalizer->normalize($data->largeFormat, 'json', $nestedContext);
             $dataArray['large_format'] = \is_iterable($normalized_8) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_8) : $normalized_8;
         }
         if (array_key_exists('noTracking', get_object_vars($data))) {
-            $normalized_9 = $data->noTracking === null ? null : $this->normalizer->normalize($data->noTracking, 'json', $context);
+            $normalized_9 = $data->noTracking === null ? null : $this->normalizer->normalize($data->noTracking, 'json', $nestedContext);
             $dataArray['no_tracking'] = \is_iterable($normalized_9) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_9) : $normalized_9;
         }
         if (array_key_exists('onlyRecipient', get_object_vars($data))) {
-            $normalized_10 = $data->onlyRecipient === null ? null : $this->normalizer->normalize($data->onlyRecipient, 'json', $context);
+            $normalized_10 = $data->onlyRecipient === null ? null : $this->normalizer->normalize($data->onlyRecipient, 'json', $nestedContext);
             $dataArray['only_recipient'] = \is_iterable($normalized_10) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_10) : $normalized_10;
         }
         if (array_key_exists('printerlessReturn', get_object_vars($data))) {
-            $normalized_11 = $data->printerlessReturn === null ? null : $this->normalizer->normalize($data->printerlessReturn, 'json', $context);
+            $normalized_11 = $data->printerlessReturn === null ? null : $this->normalizer->normalize($data->printerlessReturn, 'json', $nestedContext);
             $dataArray['printerless_return'] = \is_iterable($normalized_11) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_11) : $normalized_11;
         }
         if (array_key_exists('priorityDelivery', get_object_vars($data))) {
-            $normalized_12 = $data->priorityDelivery === null ? null : $this->normalizer->normalize($data->priorityDelivery, 'json', $context);
+            $normalized_12 = $data->priorityDelivery === null ? null : $this->normalizer->normalize($data->priorityDelivery, 'json', $nestedContext);
             $dataArray['priority_delivery'] = \is_iterable($normalized_12) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_12) : $normalized_12;
         }
         if (array_key_exists('receiptCode', get_object_vars($data))) {
-            $normalized_13 = $data->receiptCode === null ? null : $this->normalizer->normalize($data->receiptCode, 'json', $context);
+            $normalized_13 = $data->receiptCode === null ? null : $this->normalizer->normalize($data->receiptCode, 'json', $nestedContext);
             $dataArray['receipt_code'] = \is_iterable($normalized_13) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_13) : $normalized_13;
         }
         if (array_key_exists('return', get_object_vars($data))) {
-            $normalized_14 = $data->return === null ? null : $this->normalizer->normalize($data->return, 'json', $context);
+            $normalized_14 = $data->return === null ? null : $this->normalizer->normalize($data->return, 'json', $nestedContext);
             $dataArray['return'] = \is_iterable($normalized_14) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_14) : $normalized_14;
         }
         if (array_key_exists('sameDayDelivery', get_object_vars($data))) {
-            $normalized_15 = $data->sameDayDelivery === null ? null : $this->normalizer->normalize($data->sameDayDelivery, 'json', $context);
+            $normalized_15 = $data->sameDayDelivery === null ? null : $this->normalizer->normalize($data->sameDayDelivery, 'json', $nestedContext);
             $dataArray['same_day_delivery'] = \is_iterable($normalized_15) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_15) : $normalized_15;
         }
         if (array_key_exists('saturdayDelivery', get_object_vars($data))) {
-            $normalized_16 = $data->saturdayDelivery === null ? null : $this->normalizer->normalize($data->saturdayDelivery, 'json', $context);
+            $normalized_16 = $data->saturdayDelivery === null ? null : $this->normalizer->normalize($data->saturdayDelivery, 'json', $nestedContext);
             $dataArray['saturday_delivery'] = \is_iterable($normalized_16) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_16) : $normalized_16;
         }
         if (array_key_exists('signature', get_object_vars($data))) {
-            $normalized_17 = $data->signature === null ? null : $this->normalizer->normalize($data->signature, 'json', $context);
+            $normalized_17 = $data->signature === null ? null : $this->normalizer->normalize($data->signature, 'json', $nestedContext);
             $dataArray['signature'] = \is_iterable($normalized_17) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_17) : $normalized_17;
         }
         if (array_key_exists('tracked', get_object_vars($data))) {
-            $normalized_18 = $data->tracked === null ? null : $this->normalizer->normalize($data->tracked, 'json', $context);
+            $normalized_18 = $data->tracked === null ? null : $this->normalizer->normalize($data->tracked, 'json', $nestedContext);
             $dataArray['tracked'] = \is_iterable($normalized_18) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_18) : $normalized_18;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {
@@ -205,7 +209,7 @@ class RefCapabilitiesSharedOptionsBaseOptionsV1Normalizer implements Denormalize
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesSharedOptionsBaseOptionsV1Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesSharedOptionsBaseOptionsV1Constraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesSharedOptionsBaseOptionsV1Constraint()));
         }
         return $dataArray;
     }

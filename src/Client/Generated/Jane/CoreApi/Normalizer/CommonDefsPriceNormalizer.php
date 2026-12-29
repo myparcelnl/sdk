@@ -29,12 +29,15 @@ class CommonDefsPriceNormalizer implements DenormalizerInterface, NormalizerInte
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonDefsPrice();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonDefsPrice::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('amount', $data) && $data['amount'] !== null) {
@@ -57,20 +60,24 @@ class CommonDefsPriceNormalizer implements DenormalizerInterface, NormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->amount ?? null)) {
-            $value = $data->amount;
-            if (is_int($data->amount)) {
+        if (array_key_exists('amount', get_object_vars($data))) {
+            if (null !== $data->amount) {
                 $value = $data->amount;
-            } elseif (is_null($data->amount)) {
-                $value = $data->amount;
+                if (is_int($data->amount)) {
+                    $value = $data->amount;
+                } elseif (is_null($data->amount)) {
+                    $value = $data->amount;
+                }
+                $dataArray['amount'] = $value;
+            } else {
+                $dataArray['amount'] = null;
             }
-            $dataArray['amount'] = $value;
         }
         if (null !== ($data->currency ?? null)) {
             $dataArray['currency'] = $data->currency instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonDefsPriceCurrency ? $data->currency->value : $data->currency;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonDefsPriceConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonDefsPriceConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonDefsPriceConstraint()));
         }
         return $dataArray;
     }

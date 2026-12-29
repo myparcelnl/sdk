@@ -29,12 +29,15 @@ class ShippingRulesPutShippingRulesDataShippingRulesItemImplicationsNormalizer i
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\ShippingRulesPutShippingRulesDataShippingRulesItemImplications();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\ShippingRulesPutShippingRulesDataShippingRulesItemImplications::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('carrier_id', $data)) {
@@ -72,6 +75,7 @@ class ShippingRulesPutShippingRulesDataShippingRulesItemImplicationsNormalizer i
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (null !== ($data->carrierId ?? null)) {
             $dataArray['carrier_id'] = $data->carrierId instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\RefTypesCarrier ? $data->carrierId->value : $data->carrierId;
         }
@@ -87,7 +91,7 @@ class ShippingRulesPutShippingRulesDataShippingRulesItemImplicationsNormalizer i
         if (array_key_exists('shipmentOptions', get_object_vars($data))) {
             $value_1 = $data->shipmentOptions;
             if (is_object($data->shipmentOptions)) {
-                $normalized = $this->normalizer->normalize($data->shipmentOptions, 'json', $context);
+                $normalized = $this->normalizer->normalize($data->shipmentOptions, 'json', $ownValidationContext);
                 $value_1 = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Runtime\JsonObject($normalized) : $normalized;
             } elseif (is_null($data->shipmentOptions)) {
                 $value_1 = $data->shipmentOptions;
@@ -95,7 +99,7 @@ class ShippingRulesPutShippingRulesDataShippingRulesItemImplicationsNormalizer i
             $dataArray['shipment_options'] = $value_1;
         }
         if (array_key_exists('physicalProperties', get_object_vars($data))) {
-            $normalized_1 = $data->physicalProperties === null ? null : $this->normalizer->normalize($data->physicalProperties, 'json', $context);
+            $normalized_1 = $data->physicalProperties === null ? null : $this->normalizer->normalize($data->physicalProperties, 'json', $ownValidationContext);
             $dataArray['physical_properties'] = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (!($context['skip_validation'] ?? false)) {

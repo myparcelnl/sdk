@@ -16,7 +16,7 @@ class LabelWithBarcode implements AdditionalPropertiesInterface
     /**
      * Which principal created the label.
      *
-     * @var mixed
+     * @var string
      */
     public $createdBy;
     /**
