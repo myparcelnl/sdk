@@ -25,7 +25,7 @@ final class IamApiFactory
     /**
      * Create a configured IAM API client.
      *
-     * @param string|null              $apiKey     Optional API key. Without one, the factory reads `API_KEY`, `API_KEY_NL` or `API_KEY_BE` from the environment.
+     * @param string|null              $apiKey     Optional API key. Without one, the factory reads the `API_KEY` environment variable.
      * @param string|null              $host       Optional IAM API host override.
      * @param string|null              $userAgent  Optional custom User-Agent.
      * @param array<string, string>    $headers    Sent on every request.
