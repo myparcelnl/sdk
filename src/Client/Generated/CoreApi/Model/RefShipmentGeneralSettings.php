@@ -63,6 +63,7 @@ class RefShipmentGeneralSettings implements ModelInterface, ArrayAccess, \JsonSe
         'delivery_notification_email' => 'string[]',
         'disable_auto_detect_pickup' => '\MyParcelNL\Sdk\Client\Generated\CoreApi\Model\RefTypesIntBoolean',
         'printer_identifier' => 'string',
+        'cancellable_until' => '\MyParcelNL\Sdk\Client\Generated\CoreApi\Model\RefShipmentGeneralSettingsCancellableUntil',
         'tracktrace' => '\MyParcelNL\Sdk\Client\Generated\CoreApi\Model\RefShipmentGeneralSettingsTracktrace'
     ];
 
@@ -79,6 +80,7 @@ class RefShipmentGeneralSettings implements ModelInterface, ArrayAccess, \JsonSe
         'delivery_notification_email' => 'email',
         'disable_auto_detect_pickup' => null,
         'printer_identifier' => null,
+        'cancellable_until' => null,
         'tracktrace' => null
     ];
 
@@ -93,6 +95,7 @@ class RefShipmentGeneralSettings implements ModelInterface, ArrayAccess, \JsonSe
         'delivery_notification_email' => false,
         'disable_auto_detect_pickup' => false,
         'printer_identifier' => false,
+        'cancellable_until' => false,
         'tracktrace' => false
     ];
 
@@ -187,6 +190,7 @@ class RefShipmentGeneralSettings implements ModelInterface, ArrayAccess, \JsonSe
         'delivery_notification_email' => 'delivery_notification_email',
         'disable_auto_detect_pickup' => 'disable_auto_detect_pickup',
         'printer_identifier' => 'printer_identifier',
+        'cancellable_until' => 'cancellable_until',
         'tracktrace' => 'tracktrace'
     ];
 
@@ -201,6 +205,7 @@ class RefShipmentGeneralSettings implements ModelInterface, ArrayAccess, \JsonSe
         'delivery_notification_email' => 'setDeliveryNotificationEmail',
         'disable_auto_detect_pickup' => 'setDisableAutoDetectPickup',
         'printer_identifier' => 'setPrinterIdentifier',
+        'cancellable_until' => 'setCancellableUntil',
         'tracktrace' => 'setTracktrace'
     ];
 
@@ -215,6 +220,7 @@ class RefShipmentGeneralSettings implements ModelInterface, ArrayAccess, \JsonSe
         'delivery_notification_email' => 'getDeliveryNotificationEmail',
         'disable_auto_detect_pickup' => 'getDisableAutoDetectPickup',
         'printer_identifier' => 'getPrinterIdentifier',
+        'cancellable_until' => 'getCancellableUntil',
         'tracktrace' => 'getTracktrace'
     ];
 
@@ -280,6 +286,7 @@ class RefShipmentGeneralSettings implements ModelInterface, ArrayAccess, \JsonSe
         $this->setIfExists('delivery_notification_email', $data ?? [], null);
         $this->setIfExists('disable_auto_detect_pickup', $data ?? [], null);
         $this->setIfExists('printer_identifier', $data ?? [], null);
+        $this->setIfExists('cancellable_until', $data ?? [], null);
         $this->setIfExists('tracktrace', $data ?? [], null);
     }
 
@@ -456,6 +463,33 @@ class RefShipmentGeneralSettings implements ModelInterface, ArrayAccess, \JsonSe
             throw new \InvalidArgumentException('non-nullable printer_identifier cannot be null');
         }
         $this->container['printer_identifier'] = $printer_identifier;
+
+        return $this;
+    }
+
+    /**
+     * Gets cancellable_until
+     *
+     * @return \MyParcelNL\Sdk\Client\Generated\CoreApi\Model\RefShipmentGeneralSettingsCancellableUntil|null
+     */
+    public function getCancellableUntil()
+    {
+        return $this->container['cancellable_until'];
+    }
+
+    /**
+     * Sets cancellable_until
+     *
+     * @param \MyParcelNL\Sdk\Client\Generated\CoreApi\Model\RefShipmentGeneralSettingsCancellableUntil|null $cancellable_until cancellable_until
+     *
+     * @return self
+     */
+    public function setCancellableUntil($cancellable_until)
+    {
+        if (is_null($cancellable_until)) {
+            throw new \InvalidArgumentException('non-nullable cancellable_until cannot be null');
+        }
+        $this->container['cancellable_until'] = $cancellable_until;
 
         return $this;
     }

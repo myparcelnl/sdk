@@ -10,8 +10,8 @@ Name | Type | Description | Notes
 **package_type** | [**\MyParcelNL\Sdk\Client\Generated\OrderApi\Model\PackageType**](PackageType.md) |  |
 **recipient** | [**\MyParcelNL\Sdk\Client\Generated\OrderApi\Model\ShipmentRequestRecipient**](ShipmentRequestRecipient.md) |  |
 **custom_contract_id** | **string** | The unique identifier of the contract. | [optional]
-**delivery** | [**\MyParcelNL\Sdk\Client\Generated\OrderApi\Model\Delivery**](Delivery.md) |  | [optional]
-**options** | [**\MyParcelNL\Sdk\Client\Generated\OrderApi\Model\ShipmentOptionsCommon**](ShipmentOptionsCommon.md) |  | [optional]
+**delivery** | [**\MyParcelNL\Sdk\Client\Generated\OrderApi\Model\DeliveryInput**](DeliveryInput.md) |  | [optional]
+**options** | [**\MyParcelNL\Sdk\Client\Generated\OrderApi\Model\ShipmentOptionsCommonInput**](ShipmentOptionsCommonInput.md) |  | [optional]
 **pickup** | [**\MyParcelNL\Sdk\Client\Generated\OrderApi\Model\Pickup**](Pickup.md) |  | [optional]
 **sender** | [**\MyParcelNL\Sdk\Client\Generated\OrderApi\Model\ShipmentRequestSender**](ShipmentRequestSender.md) |  | [optional]
 **save_recipient_address** | **bool** | When set to true, the recipient address is saved to the user&#39;s address book. | [optional]

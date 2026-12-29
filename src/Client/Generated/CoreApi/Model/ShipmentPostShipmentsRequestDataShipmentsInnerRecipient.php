@@ -71,7 +71,7 @@ class ShipmentPostShipmentsRequestDataShipmentsInnerRecipient implements ModelIn
         'area' => 'string',
         'person' => 'string',
         'company' => 'string',
-        'email' => '\MyParcelNL\Sdk\Client\Generated\CoreApi\Model\ShipmentPostShipmentsRequestV11DataShipmentsInnerRecipientEmail',
+        'email' => '\MyParcelNL\Sdk\Client\Generated\CoreApi\Model\RefShopBillingPropertiesAddressBillingEmail',
         'secondary_emails' => '\MyParcelNL\Sdk\Client\Generated\CoreApi\Model\RefShipmentRecipientSecondaryEmailsInner[]',
         'phone' => 'string'
     ];
@@ -908,7 +908,7 @@ class ShipmentPostShipmentsRequestDataShipmentsInnerRecipient implements ModelIn
     /**
      * Gets email
      *
-     * @return \MyParcelNL\Sdk\Client\Generated\CoreApi\Model\ShipmentPostShipmentsRequestV11DataShipmentsInnerRecipientEmail|null
+     * @return \MyParcelNL\Sdk\Client\Generated\CoreApi\Model\RefShopBillingPropertiesAddressBillingEmail|null
      */
     public function getEmail()
     {
@@ -918,7 +918,7 @@ class ShipmentPostShipmentsRequestDataShipmentsInnerRecipient implements ModelIn
     /**
      * Sets email
      *
-     * @param \MyParcelNL\Sdk\Client\Generated\CoreApi\Model\ShipmentPostShipmentsRequestV11DataShipmentsInnerRecipientEmail|null $email email
+     * @param \MyParcelNL\Sdk\Client\Generated\CoreApi\Model\RefShopBillingPropertiesAddressBillingEmail|null $email email
      *
      * @return self
      */

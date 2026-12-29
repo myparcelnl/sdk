@@ -57,6 +57,8 @@ class Feature
 
     public const DIRECT_PRINTING = 'DIRECT_PRINTING';
 
+    public const DISABLE_EMAIL_SENT_WITH_LINE = 'DISABLE_EMAIL_SENT_WITH_LINE';
+
     public const DISABLE_LABEL_HEADLINE = 'DISABLE_LABEL_HEADLINE';
 
     public const EXTENDED_SHIPPING_RULES = 'EXTENDED_SHIPPING_RULES';
@@ -78,6 +80,8 @@ class Feature
     public const SHIPMENT_BULK_CREATE_FROM_ADDRESS_BOOK = 'SHIPMENT_BULK_CREATE_FROM_ADDRESS_BOOK';
 
     public const SHIPMENT_BULK_EDITS = 'SHIPMENT_BULK_EDITS';
+
+    public const SHIPMENT_CUSTOM_SENDER = 'SHIPMENT_CUSTOM_SENDER';
 
     public const SHIPMENT_DISCOUNT = 'SHIPMENT_DISCOUNT';
 
@@ -111,6 +115,7 @@ class Feature
             self::BOL_DOT_COM_VVB_SHIPMENTS,
             self::CUSTOM_CONTRACTS,
             self::DIRECT_PRINTING,
+            self::DISABLE_EMAIL_SENT_WITH_LINE,
             self::DISABLE_LABEL_HEADLINE,
             self::EXTENDED_SHIPPING_RULES,
             self::NESTED_SHIPMENT_LABEL_ON_PACKING_SLIP,
@@ -122,6 +127,7 @@ class Feature
             self::SCAN_MODE,
             self::SHIPMENT_BULK_CREATE_FROM_ADDRESS_BOOK,
             self::SHIPMENT_BULK_EDITS,
+            self::SHIPMENT_CUSTOM_SENDER,
             self::SHIPMENT_DISCOUNT,
             self::SHOP_LOGO_ON_PACKING_SLIP,
             self::TIER1_ANALYTICS,
