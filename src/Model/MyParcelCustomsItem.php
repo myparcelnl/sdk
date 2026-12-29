@@ -36,6 +36,7 @@ class MyParcelCustomsItem
     public $item_value = [];
     public $classification;
     public $country;
+    public $external_product_reference;
 
     /**
      * @return mixed
@@ -215,6 +216,27 @@ class MyParcelCustomsItem
     public function setCountry(string $country): self
     {
         $this->country = $country;
+
+        return $this;
+    }
+
+    /**
+     * Returns the reference to the product in an external product catalog, such as Zonos.
+     */
+    public function getExternalProductReference(): ?string
+    {
+        return $this->external_product_reference;
+    }
+
+    /**
+     * Sets the Catalog Item ID from Zonos, which PostNL requires for the United States and Puerto Rico.
+     * Does not throw above the API limit of 64 characters, because that could stop an export halfway.
+     *
+     * @return $this
+     */
+    public function setExternalProductReference(?string $externalProductReference): self
+    {
+        $this->external_product_reference = $externalProductReference;
 
         return $this;
     }

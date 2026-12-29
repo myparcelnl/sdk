@@ -12,9 +12,11 @@ use MyParcelNL\Sdk\Factory\DeliveryOptionsAdapterFactory;
 use MyParcelNL\Sdk\Model\Carrier\CarrierPostNL;
 use MyParcelNL\Sdk\Model\Consignment\AbstractConsignment;
 use MyParcelNL\Sdk\Model\Consignment\DropOffPoint;
+use MyParcelNL\Sdk\Model\CustomsDeclaration;
 use MyParcelNL\Sdk\Model\Fulfilment\Order;
 use MyParcelNL\Sdk\Model\Fulfilment\OrderLine;
 use MyParcelNL\Sdk\Model\Fulfilment\Product;
+use MyParcelNL\Sdk\Model\MyParcelCustomsItem;
 use MyParcelNL\Sdk\Model\Recipient;
 use MyParcelNL\Sdk\Support\Collection;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
@@ -164,6 +166,91 @@ class OrderCollectionTest extends TestCase
                 $i++;
             }
         );
+    }
+
+    /**
+     * @throws \Exception
+     */
+    public function testSaveSendsTheExternalProductReference(): void
+    {
+        $item = $this->saveAndCaptureCustomsItem('catalog_item_abc123def456g');
+
+        self::assertSame('catalog_item_abc123def456g', $item['external_product_reference']);
+    }
+
+    /**
+     * @throws \Exception
+     */
+    public function testSaveSendsAnUnsetExternalProductReferenceAsNull(): void
+    {
+        self::assertSame(
+            [
+                'description'                => 'Shoes',
+                'amount'                     => 2,
+                'weight'                     => 500,
+                'item_value'                 => ['amount' => 1000, 'currency' => 'EUR'],
+                'classification'             => '640399',
+                'country'                    => 'NL',
+                'external_product_reference' => null,
+            ],
+            $this->saveAndCaptureCustomsItem(null)
+        );
+    }
+
+    /**
+     * Saves one order with one customs item and returns that item as it was sent.
+     *
+     * @throws \Exception
+     */
+    private function saveAndCaptureCustomsItem(?string $externalProductReference): array
+    {
+        $customsDeclaration = (new CustomsDeclaration())
+            ->setContents(AbstractConsignment::PACKAGE_CONTENTS_COMMERCIAL_GOODS)
+            ->setInvoice('1234');
+        $customsDeclaration->setWeight(500);
+        $customsDeclaration->addCustomsItem(
+            (new MyParcelCustomsItem())
+                ->setDescription('Shoes')
+                ->setAmount(2)
+                ->setWeight(500)
+                ->setItemValue(1000)
+                ->setClassification('640399')
+                ->setCountry(AbstractConsignment::CC_NL)
+                ->setExternalProductReference($externalProductReference)
+        );
+
+        $orderLines = $this->generateOrderLines();
+        $order      = $this->generateOrder(
+            DeliveryOptionsAdapterFactory::create(
+                [
+                    'carrier'      => CarrierPostNL::NAME,
+                    'date'         => (new DateTime())->format('Y-m-d H:i:s'),
+                    'deliveryType' => AbstractConsignment::DELIVERY_TYPE_STANDARD_NAME,
+                    'packageType'  => AbstractConsignment::PACKAGE_TYPE_PACKAGE_NAME,
+                ]
+            )
+        )
+            ->setOrderLines($orderLines)
+            ->setWeight($orderLines->sum('weight'))
+            ->setCustomsDeclaration($customsDeclaration);
+
+        $orderCollection = (new OrderCollection([$order]))->setApiKey($this->getApiKey());
+
+        $body     = null;
+        $mockCurl = $this->mockCurl();
+        $mockCurl->shouldReceive('write')
+            ->once()
+            ->andReturnUsing(static function (...$arguments) use (&$body, $mockCurl) {
+                $body = json_decode(end($arguments), true);
+
+                return $mockCurl;
+            });
+        $mockCurl->shouldReceive('getResponse')->once()->andReturn($this->prepareSaveResponse($orderCollection));
+        $mockCurl->shouldReceive('close')->once()->andReturnSelf();
+
+        $orderCollection->save();
+
+        return $body['data']['orders'][0]['shipment']['customs_declaration']['items'][0];
     }
 
     /**
