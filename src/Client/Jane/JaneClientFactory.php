@@ -17,7 +17,7 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 /**
  * Builds the generated Jane clients with the API key, the user agent and extra headers.
  *
- * @internal Use the API factories, such as ShipmentApiFactory.
+ * @internal Use the API factories, such as CoreApiFactory.
  */
 final class JaneClientFactory
 {

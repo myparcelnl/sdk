@@ -9,8 +9,8 @@ use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\Normalizer\ValidationEx
 use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CapabilitiesPostCapabilitiesRequestV2;
 use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefCapabilitiesSharedCarrierV2;
 use MyParcelNL\Sdk\Client\Jane\CoreApiModels;
+use MyParcelNL\Sdk\Services\CoreApi\CoreApiFactory;
 use MyParcelNL\Sdk\Services\CoreApi\HttpCapabilitiesClient;
-use MyParcelNL\Sdk\Services\CoreApi\ShipmentApiFactory;
 use MyParcelNL\Sdk\Test\Bootstrap\MocksHttpClient;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
 
@@ -95,6 +95,6 @@ final class HttpCapabilitiesClientTest extends TestCase
 
     private function createClient(string $body, int $status = 200): HttpCapabilitiesClient
     {
-        return new HttpCapabilitiesClient(api: ShipmentApiFactory::make('my-api-key', null, 'MyPlugin/1.0 Magento/2.4', [], $this->mockHttpClient($body, $status)));
+        return new HttpCapabilitiesClient(api: CoreApiFactory::make('my-api-key', null, 'MyPlugin/1.0 Magento/2.4', [], $this->mockHttpClient($body, $status)));
     }
 }
