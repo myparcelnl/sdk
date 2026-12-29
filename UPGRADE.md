@@ -9,7 +9,7 @@ The PHP upgrade brings along some additional breaking changes to the SDK itself.
 
 ### The Jane clients
 
-v12 generates the clients of the Core API, the private Core API, the IAM API, the address API, the Order API and the e-commerce API with [Jane](https://github.com/janephp/janephp) instead of OpenAPI Generator. The clients send their requests with the Symfony HTTP client. The SDK no longer requires `guzzlehttp/guzzle`, `psr/http-client` and `psr/http-message`: when your own code uses one of them, require it in your own `composer.json`. The rules in this table hold for every service, factory and model on a Jane client. The sections after it name only what differs from these rules.
+v12 generates the clients of the Core API, the private Core API, the IAM API, the address API, the Direct Printing API, the Order API and the e-commerce API with [Jane](https://github.com/janephp/janephp) instead of OpenAPI Generator. The clients send their requests with the Symfony HTTP client. The SDK no longer requires `guzzlehttp/guzzle`, `psr/http-client` and `psr/http-message`: when your own code uses one of them, require it in your own `composer.json`. The rules in this table hold for every service, factory and model on a Jane client. The sections after it name only what differs from these rules.
 
 These services run on the Jane Core API client:
 
@@ -28,7 +28,7 @@ These services run on the Jane Core API client:
 
 `EcommerceApiFactory` and `ConnectService` work with MyParcel Connect, which gives a shop a token in place of an API key. The rows about the API key do not hold for these two classes: see their rows in the Services table and [Order push](#order-push).
 
-In this file, a class name that starts with `Jane\CoreApi`, `Jane\IamApi` or `Jane\EcommerceApi` is in `MyParcelNL\Sdk\Client\Generated\Jane`. A name that starts with `CoreApi`, `IamApi` or `EcommerceApi` is the v11 class in `MyParcelNL\Sdk\Client\Generated`, which v12 removes. `Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException` is a class of the Jane runtime, and `UnexpectedValueException` is the PHP class.
+In this file, a class name that starts with `Jane\CoreApi`, `Jane\IamApi`, `Jane\EcommerceApi` or `Jane\PrintingApi` is in `MyParcelNL\Sdk\Client\Generated\Jane`. A name that starts with `CoreApi`, `IamApi` or `EcommerceApi` is the v11 class in `MyParcelNL\Sdk\Client\Generated`, which v12 removes. `Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException` is a class of the Jane runtime, and `UnexpectedValueException` is the PHP class.
 
 | Subject | v11 | v12 |
 |---------|-----|-----|
@@ -177,6 +177,8 @@ A shipment without a reference identifier gets one that starts with `sdk_`, as i
 | `MyParcelNL\Sdk\Model\Capabilities\CapabilitiesResponse` | The generated `Jane\CoreApi\Model\CapabilitiesResponsesCapabilitiesV2` that `CapabilitiesService::get()` returns. `CapabilitiesResponse` merged the results into one list per kind, such as `getPackageTypes()`, which could name a combination that no single carrier contract offers. Read `$response->results`: one result per carrier contract, with `carrier`, `contract`, `packageTypes`, `deliveryTypes`, `transactionTypes`, `collo->max`, the physical limits in `physicalProperties`, and per option in `options` whether it is required, selected by default, and which options it requires or excludes. `array_keys(CoreApiModels::toArray($result->options))` gives the API names of the options, such as `requiresSignature` |
 | `MyParcelNL\Sdk\Model\Capabilities\CapabilitiesMapper` | None. The services take and return the generated models |
 | `MyParcelNL\Sdk\Services\Web\AccountWebService`, and `Account`, `Shop` and `GeneralSettings` in `MyParcelNL\Sdk\Model\Account` | `CoreApiFactory::make()->getAccounts()`, see [Accounts and shops](#accounts-and-shops) |
+| `MyParcelNL\Sdk\Services\Web\PrinterGroupWebService` and `MyParcelNL\Sdk\Model\Account\PrinterGroup` | `PrintingApiFactory::make()`, see [Printer groups](#printer-groups) |
+| `MyParcelRequest::PRINTING_API_URL` and `MyParcelRequest::setBaseUrl()` | None. Pass a host to `PrintingApiFactory::make()` to use another host for the Direct Printing API |
 | `MyParcelNL\Sdk\Client\CoreApiModels` | `MyParcelNL\Sdk\Client\Jane\CoreApiModels`. `toArray()` gives the API field names and keeps an enum value that the SDK does not know, as in v11. It leaves out most fields that the API sent as `null` |
 | `MyParcelNL\Sdk\Services\CoreApi\WebhookApiFactory` | `CoreApiFactory::make()`, with the same arguments. It returns the `Jane\CoreApi\Client` that has the webhook methods, such as `getWebhookSubscriptions()`. For `WebhookApiFactory::DEFAULT_HTTP_TIMEOUT`, use `CoreApiFactory::DEFAULT_HTTP_TIMEOUT`. To set a timeout, pass your own Symfony `HttpClientInterface` to `make()` |
 
@@ -208,6 +210,25 @@ An API key belongs to one shop, so `shops` holds only that shop. Do not use `get
 | `getPlatformId()` and `getPropositionId()` return an `int` | `$account->platformId` is the enum case `AccountDefsPlatformId`, or the int for a value that the SDK does not know |
 | `getGeneralSettings()->isOrderMode()` and the other methods of `GeneralSettings` return a `bool` | `$account->generalSettings->orderMode` and the other flags are a `RefTypesIntBoolean`. A flag that the API did not send is not initialized, where v11 returned `false`. For `hasMyReturns()`, compare `myReturns` with `AccountDefsGeneralSettingsMyReturns::Active` |
 | An inactive account throws an `AccountNotActiveException`, and another error an `ApiException` of the SDK | An error response throws a generated exception, such as `GetAccountsClientErrorException` |
+
+### Printer groups
+
+`PrintingApiFactory::make()` returns the generated client of the Direct Printing API. It replaces `PrinterGroupWebService`:
+
+```php
+use MyParcelNL\Sdk\Services\PrintingApi\PrintingApiFactory;
+use MyParcelNL\Sdk\Services\Web\PrinterGroupWebService;
+
+// v11
+$groups = (new PrinterGroupWebService())->setApiKey('your-api-key')->getPrinterGroups();
+$id     = $groups->first()->getId();
+
+// v12
+$groups = PrintingApiFactory::make('your-api-key')->getPrinterGroups()->results;
+$id     = $groups[0]->id;
+```
+
+`results` is an array of `Jane\PrintingApi\Model\PrinterGroupResponse`, not a `Collection`. For an error response, such as a 401 or a 500, the client throws a `Jane\PrintingApi\Exception\ApiException`, where v11 returned an empty `Collection`.
 
 ### Order push
 
@@ -295,6 +316,7 @@ This chapter is for users of an earlier v12 beta. A user who upgrades from v11 c
 | Earlier v12 beta | This version |
 |------------------|--------------|
 | `AccountWebService`, `Account`, `Shop` and `GeneralSettings` | Removed. See [Accounts and shops](#accounts-and-shops) |
+| `PrinterGroupWebService` and `PrinterGroup` | Removed. See [Printer groups](#printer-groups) |
 | `Jane\EcommerceApi\Model\CommandEnvelope` | `Jane\EcommerceApi\Model\Command`, which `CommandReader::read()` returns. The fields are the same |
 | `Jane\EcommerceApi\Model\OrderBillingDetails`, the type of `Order::$billingDetails` | `Jane\EcommerceApi\Model\BillingDetails` |
 | `Jane\EcommerceApi\Model\PhysicalPropertiesHeight`, `PhysicalPropertiesLength` and `PhysicalPropertiesWidth`, the types of `PhysicalProperties::$height`, `$length` and `$width` | `Jane\EcommerceApi\Model\Dimension` |
@@ -712,7 +734,7 @@ $collection->save();
 The following legacy classes are still available. Classes marked `@internal` should not be used in new integrations.
 
 - **Order v1 (fulfilment):** `OrderCollection` (@internal), `OrderNotesCollection` (@internal), `Order`, `OrderLine`, `OrderNote`, `Product`
-- **Web services (legacy):** `AccountWebService` (@internal, removed in v12), `CarrierOptionsWebService` (@internal), `PrinterGroupWebService` (@internal). Use `CarrierContractDefinitionsService` for new account-level carrier contract definition lookups.
+- **Web services (legacy):** `AccountWebService` (@internal, removed in v12), `CarrierOptionsWebService` (@internal), `PrinterGroupWebService` (@internal, removed in v12). Use `CarrierContractDefinitionsService` for new account-level carrier contract definition lookups.
 - **Shared models (@internal):** `BaseModel`, `Recipient`, `CustomsDeclaration`, `MyParcelCustomsItem`, `PickupLocation`, `PhysicalProperties`, `MyParcelRequest`, `RequestBody`, `PrinterlessReturnRequest`, `FullStreet`
 - **Carrier value objects (@internal):** `AbstractCarrier`, `CarrierFactory`, `CarrierPostNL`, `CarrierBpost`, `CarrierDHLForYou`, `CarrierDHLEuroplus`, `CarrierDHLParcelConnect`, `CarrierDPD`, `CarrierGLS`, `CarrierBRT`, `CarrierTrunkrs`, `CarrierInPost`, `CarrierPosteItaliane`, `CarrierUPSExpressSaver`, `CarrierUPSStandard`
 - **Web service infra (@internal):** `AbstractWebService`, `HasCarrier` (trait)
