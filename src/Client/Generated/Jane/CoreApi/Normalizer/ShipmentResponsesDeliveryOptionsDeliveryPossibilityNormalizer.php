@@ -29,12 +29,15 @@ class ShipmentResponsesDeliveryOptionsDeliveryPossibilityNormalizer implements D
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesDeliveryOptionsDeliveryPossibility();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesDeliveryOptionsDeliveryPossibility::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('type', $data) && $data['type'] !== null) {
@@ -83,14 +86,20 @@ class ShipmentResponsesDeliveryOptionsDeliveryPossibilityNormalizer implements D
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->type ?? null)) {
-            $value = $data->type;
-            if ($data->type instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsDeliveryOptionsDeliveryNameV2 || is_string($data->type)) {
-                $value = $data->type instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsDeliveryOptionsDeliveryNameV2 ? $data->type->value : $data->type;
-            } elseif (is_null($data->type)) {
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
+        if (array_key_exists('type', get_object_vars($data))) {
+            if (null !== $data->type) {
                 $value = $data->type;
+                if ($data->type instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsDeliveryOptionsDeliveryNameV2 || is_string($data->type)) {
+                    $value = $data->type instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsDeliveryOptionsDeliveryNameV2 ? $data->type->value : $data->type;
+                } elseif (is_null($data->type)) {
+                    $value = $data->type;
+                }
+                $dataArray['type'] = $value;
+            } else {
+                $dataArray['type'] = null;
             }
-            $dataArray['type'] = $value;
         }
         if (null !== ($data->packageType ?? null)) {
             $dataArray['package_type'] = $data->packageType instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesDeliveryOptionsPackageTypeV2 ? $data->packageType->value : $data->packageType;
@@ -98,7 +107,7 @@ class ShipmentResponsesDeliveryOptionsDeliveryPossibilityNormalizer implements D
         if (null !== ($data->deliveryTimeFrames ?? null)) {
             $values = [];
             foreach ($data->deliveryTimeFrames as $value_1) {
-                $normalized = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $normalized = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $nestedContext);
                 $values[] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['delivery_time_frames'] = $values;
@@ -106,13 +115,13 @@ class ShipmentResponsesDeliveryOptionsDeliveryPossibilityNormalizer implements D
         if (null !== ($data->shipmentOptions ?? null)) {
             $values_1 = [];
             foreach ($data->shipmentOptions as $value_2) {
-                $normalized_1 = $value_2 === null ? null : $this->normalizer->normalize($value_2, 'json', $context);
+                $normalized_1 = $value_2 === null ? null : $this->normalizer->normalize($value_2, 'json', $ownValidationContext);
                 $values_1[] = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['shipment_options'] = $values_1;
         }
         if (array_key_exists('price', get_object_vars($data))) {
-            $normalized_2 = $data->price === null ? null : $this->normalizer->normalize($data->price, 'json', $context);
+            $normalized_2 = $data->price === null ? null : $this->normalizer->normalize($data->price, 'json', $nestedContext);
             $dataArray['price'] = \is_iterable($normalized_2) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         if (array_key_exists('identifier', get_object_vars($data))) {
@@ -125,7 +134,7 @@ class ShipmentResponsesDeliveryOptionsDeliveryPossibilityNormalizer implements D
             $dataArray['label_type'] = $data->labelType;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDeliveryOptionsDeliveryPossibilityConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDeliveryOptionsDeliveryPossibilityConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDeliveryOptionsDeliveryPossibilityConstraint()));
         }
         return $dataArray;
     }

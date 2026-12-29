@@ -53,11 +53,11 @@ class ShipmentPutShipmentsRequestV11DataShipmentsItemRecipient
      */
     public string $company;
     /**
-     * @var mixed
+     * @var string
      */
     public $email;
     /**
-     * @var list<mixed>
+     * @var list<string>
      */
     public array $secondaryEmails;
     /**

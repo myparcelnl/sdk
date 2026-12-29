@@ -29,12 +29,15 @@ class ShipmentDefsTrackTraceStatusNormalizer implements DenormalizerInterface, N
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsTrackTraceStatus();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsTrackTraceStatus::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('final', $data) && \is_int($data['final'])) {
@@ -44,13 +47,7 @@ class ShipmentDefsTrackTraceStatusNormalizer implements DenormalizerInterface, N
             $object->current = is_int($data['current']) ? \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsShipmentStatus::tryFrom($data['current']) ?? $data['current'] : $data['current'];
         }
         if (\array_key_exists('main', $data) && $data['main'] !== null) {
-            $value = $data['main'];
-            if (is_string($data['main'])) {
-                $value = $data['main'];
-            } elseif (is_null($data['main'])) {
-                $value = $data['main'];
-            }
-            $object->main = $value;
+            $object->main = is_string($data['main']) ? \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsMainStatus::tryFrom($data['main']) ?? $data['main'] : $data['main'];
         }
         elseif (\array_key_exists('main', $data)) {
             $object->main = null;
@@ -66,20 +63,18 @@ class ShipmentDefsTrackTraceStatusNormalizer implements DenormalizerInterface, N
         if (null !== ($data->current ?? null)) {
             $dataArray['current'] = $data->current instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsShipmentStatus ? $data->current->value : $data->current;
         }
-        if (null !== ($data->main ?? null)) {
-            $value = $data->main;
-            if (is_string($data->main)) {
-                $value = $data->main;
-            } elseif (is_null($data->main)) {
-                $value = $data->main;
+        if (array_key_exists('main', get_object_vars($data))) {
+            if (null !== $data->main) {
+                $dataArray['main'] = $data->main instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsMainStatus ? $data->main->value : $data->main;
+            } else {
+                $dataArray['main'] = null;
             }
-            $dataArray['main'] = $value;
         }
         if (null !== ($data->final ?? null)) {
             $dataArray['final'] = $data->final;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsTrackTraceStatusConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsTrackTraceStatusConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsTrackTraceStatusConstraint()));
         }
         return $dataArray;
     }

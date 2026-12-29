@@ -11,6 +11,7 @@ enum Feature : string
     case BolDotComVvbShipments = 'BOL_DOT_COM_VVB_SHIPMENTS';
     case CustomContracts = 'CUSTOM_CONTRACTS';
     case DirectPrinting = 'DIRECT_PRINTING';
+    case DisableEmailSentWithLine = 'DISABLE_EMAIL_SENT_WITH_LINE';
     case DisableLabelHeadline = 'DISABLE_LABEL_HEADLINE';
     case ExtendedShippingRules = 'EXTENDED_SHIPPING_RULES';
     case NestedShipmentLabelOnPackingSlip = 'NESTED_SHIPMENT_LABEL_ON_PACKING_SLIP';
@@ -22,6 +23,7 @@ enum Feature : string
     case ScanMode = 'SCAN_MODE';
     case ShipmentBulkCreateFromAddressBook = 'SHIPMENT_BULK_CREATE_FROM_ADDRESS_BOOK';
     case ShipmentBulkEdits = 'SHIPMENT_BULK_EDITS';
+    case ShipmentCustomSender = 'SHIPMENT_CUSTOM_SENDER';
     case ShipmentDiscount = 'SHIPMENT_DISCOUNT';
     case ShopLogoOnPackingSlip = 'SHOP_LOGO_ON_PACKING_SLIP';
     case Tier1Analytics = 'TIER1_ANALYTICS';

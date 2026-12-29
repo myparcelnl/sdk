@@ -7,8 +7,10 @@ class GetShipmentsById extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Run
     protected $ids;
     protected $accept;
     /**
+     * Get shipments by id.
+     *
      * Get shipments by id. A maximum of 100 shipment IDs can be requested at once.
-     * @param mixed $ids One or more shipment IDs. Separate multiple shipment IDs using `;`.
+     * @param mixed $ids One or more shipment IDs. Separate multiple IDs with `;` or `,`, such as `1;2` or `1,2`.
      * @param array{
      *    "link_consumer_portal"?: bool,
      * } $queryParameters
@@ -31,7 +33,7 @@ class GetShipmentsById extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Run
     }
     public function getUri(): string
     {
-        return str_replace(['{ids}'], [rawurlencode((string) $this->ids)], '/shipments/{ids}');
+        return str_replace(['{ids}'], [$this->encodePathStyledValue('ids', $this->ids)], '/shipments/{ids}');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -40,7 +42,7 @@ class GetShipmentsById extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Run
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/json', 'application/problem+json']];
+            return ['Accept' => 'application/json, application/problem+json'];
         }
         return $this->accept;
     }
@@ -76,29 +78,29 @@ class GetShipmentsById extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Run
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesShipments', 'json');
+            return $this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesShipments', 'json');
         }
         if ($status >= 400 && $status <= 499) {
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsByIdClientErrorException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesUserError', 'json'), $response);
+                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsByIdClientErrorException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesUserError', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsByIdClientErrorException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesProblem', 'json'), $response);
+                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsByIdClientErrorException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesProblem', 'json'), $response);
             }
         }
         if ($status >= 500 && $status <= 599) {
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsByIdServerErrorException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesSystemError', 'json'), $response);
+                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsByIdServerErrorException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesSystemError', 'json'), $response);
             }
             if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsByIdServerErrorException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesProblem', 'json'), $response);
+                throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetShipmentsByIdServerErrorException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesProblem', 'json'), $response);
             }
         }
         throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearer', 'apiKey'];
+        return [['bearer'], ['apiKey']];
     }
     public function getFetchMode(): string
     {

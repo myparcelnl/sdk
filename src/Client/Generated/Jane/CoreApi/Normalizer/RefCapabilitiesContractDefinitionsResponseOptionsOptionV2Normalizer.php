@@ -31,10 +31,10 @@ class RefCapabilitiesContractDefinitionsResponseOptionsOptionV2Normalizer implem
         if (null === $data || false === \is_array($data)) {
             return $object;
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('isSelectedByDefault', $data) && \is_int($data['isSelectedByDefault'])) {
@@ -73,7 +73,7 @@ class RefCapabilitiesContractDefinitionsResponseOptionsOptionV2Normalizer implem
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesContractDefinitionsResponseOptionsOptionV2Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesContractDefinitionsResponseOptionsOptionV2Constraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesContractDefinitionsResponseOptionsOptionV2Constraint()));
         }
         return $dataArray;
     }

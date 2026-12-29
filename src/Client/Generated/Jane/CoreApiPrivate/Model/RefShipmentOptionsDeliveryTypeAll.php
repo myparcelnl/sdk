@@ -8,9 +8,9 @@ class RefShipmentOptionsDeliveryTypeAll implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var int|null
+     * @var RefShipmentOptionsDeliveryTypeAllDeliveryType|int|null
      */
-    public ?int $deliveryType;
+    public RefShipmentOptionsDeliveryTypeAllDeliveryType|int|null $deliveryType;
     public function definedProperties(): array
     {
         return ['deliveryType' => 'delivery_type'];

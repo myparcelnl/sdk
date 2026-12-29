@@ -96,9 +96,9 @@ class RefShipmentShipmentOptions implements AdditionalPropertiesInterface
      */
     public RefShipmentPackageType|int $packageType;
     /**
-     * @var int|null
+     * @var RefShipmentOptionsDeliveryTypeAllDeliveryType|int|null
      */
-    public ?int $deliveryType;
+    public RefShipmentOptionsDeliveryTypeAllDeliveryType|int|null $deliveryType;
     /**
      * @var string|null
      */

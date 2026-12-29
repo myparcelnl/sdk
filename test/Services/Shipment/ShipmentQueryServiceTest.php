@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyParcelNL\Sdk\Test\Services\Shipment;
 
 use InvalidArgumentException;
+use Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException;
 use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefCapabilitiesSharedCarrierV2;
 use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefTypesCarrier;
 use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefTypesIntBoolean;
@@ -16,7 +17,6 @@ use MyParcelNL\Sdk\Test\Bootstrap\BuildsShipmentsResponse;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
-use Symfony\Component\Serializer\Exception\NotEncodableValueException;
 use TypeError;
 
 final class ShipmentQueryServiceTest extends TestCase
@@ -101,6 +101,13 @@ final class ShipmentQueryServiceTest extends TestCase
         $this->createService([])->query(['carrier_id' => RefTypesCarrier::Postnl]);
 
         self::assertSame(['carrier_id' => '1', 'size' => '300'], $this->queryOfRequest(0));
+    }
+
+    public function testQuerySendsABooleanFilterThatIsAnInteger(): void
+    {
+        $this->createService([])->query(['delivered' => 0, 'hidden' => 1]);
+
+        self::assertSame(['delivered' => '0', 'hidden' => '1', 'size' => '300'], $this->queryOfRequest(0));
     }
 
     /**
@@ -371,7 +378,7 @@ final class ShipmentQueryServiceTest extends TestCase
     {
         $service = $this->createService([], 'not json');
 
-        $this->expectException(NotEncodableValueException::class);
+        $this->expectException(MalformedJsonException::class);
 
         $service->find(1);
     }

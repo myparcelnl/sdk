@@ -14,6 +14,8 @@ class LineProduct implements AdditionalPropertiesInterface
      */
     public string $name;
     /**
+     * ISO 3166-1 alpha-2 country code.
+     *
      * @var string
      */
     public string $countryCodeOfOrigin;
@@ -30,6 +32,8 @@ class LineProduct implements AdditionalPropertiesInterface
      */
     public string $externalReference;
     /**
+     * The physical dimensions.
+     *
      * @var PhysicalProperties
      */
     public PhysicalProperties $physicalProperties;

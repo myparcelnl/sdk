@@ -29,12 +29,15 @@ class CustomsDeclarationResponseGroupsItemNormalizer implements DenormalizerInte
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\CustomsDeclarationResponseGroupsItem();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\CustomsDeclarationResponseGroupsItem::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('description', $data)) {
@@ -50,7 +53,7 @@ class CustomsDeclarationResponseGroupsItemNormalizer implements DenormalizerInte
             unset($data['numberOfItems']);
         }
         if (\array_key_exists('totalValue', $data)) {
-            $object->totalValue = $this->denormalizer->denormalize($data['totalValue'], \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\CustomsDeclarationResponseGroupsItemTotalValue::class, 'json', $context);
+            $object->totalValue = $this->denormalizer->denormalize($data['totalValue'], \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\Money::class, 'json', $context);
             unset($data['totalValue']);
         }
         if (\array_key_exists('totalWeight', $data)) {
@@ -65,9 +68,21 @@ class CustomsDeclarationResponseGroupsItemNormalizer implements DenormalizerInte
             $object->externalProductReference = $data['externalProductReference'];
             unset($data['externalProductReference']);
         }
-        foreach ($data as $key => $value) {
+        if (\array_key_exists('taricDocumentCode', $data)) {
+            $object->taricDocumentCode = $data['taricDocumentCode'];
+            unset($data['taricDocumentCode']);
+        }
+        if (\array_key_exists('ddsReferenceNumbers', $data)) {
+            $values = [];
+            foreach ($data['ddsReferenceNumbers'] as $value) {
+                $values[] = $value;
+            }
+            $object->ddsReferenceNumbers = $values;
+            unset($data['ddsReferenceNumbers']);
+        }
+        foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_1;
             }
         }
         return $object;
@@ -75,6 +90,7 @@ class CustomsDeclarationResponseGroupsItemNormalizer implements DenormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
         }
@@ -85,11 +101,11 @@ class CustomsDeclarationResponseGroupsItemNormalizer implements DenormalizerInte
             $dataArray['numberOfItems'] = $data->numberOfItems;
         }
         if (null !== ($data->totalValue ?? null)) {
-            $normalized = $this->normalizer->normalize($data->totalValue, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->totalValue, 'json', $ownValidationContext);
             $dataArray['totalValue'] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\JsonObject($normalized) : $normalized;
         }
         if (null !== ($data->totalWeight ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->totalWeight, 'json', $context);
+            $normalized_1 = $this->normalizer->normalize($data->totalWeight, 'json', $ownValidationContext);
             $dataArray['totalWeight'] = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('countryCodeOfOrigin', get_object_vars($data))) {
@@ -98,13 +114,26 @@ class CustomsDeclarationResponseGroupsItemNormalizer implements DenormalizerInte
         if (array_key_exists('externalProductReference', get_object_vars($data))) {
             $dataArray['externalProductReference'] = $data->externalProductReference;
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value) {
+        if (array_key_exists('taricDocumentCode', get_object_vars($data))) {
+            $dataArray['taricDocumentCode'] = $data->taricDocumentCode;
+        }
+        if (array_key_exists('ddsReferenceNumbers', get_object_vars($data))) {
+            $values = null;
+            if (null !== $data->ddsReferenceNumbers) {
+                $values = [];
+                foreach ($data->ddsReferenceNumbers as $value) {
+                    $values[] = $value;
+                }
+            }
+            $dataArray['ddsReferenceNumbers'] = $values;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_1;
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Validator\CustomsDeclarationResponseGroupsItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Validator\CustomsDeclarationResponseGroupsItemConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Validator\CustomsDeclarationResponseGroupsItemConstraint()));
         }
         return $dataArray;
     }

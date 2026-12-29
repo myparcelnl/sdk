@@ -174,9 +174,8 @@ match, it throws a `ValidationException` from `MyParcelNL\Sdk\Client\Generated\J
 When MyParcel does not accept the whole request, the client throws a generated exception, such as
 `PostWebhookOrderBadRequestException`.
 
-The client sends the orders as a JSON list, whatever the keys of the array. For an empty array, it
-sends the request without a body. The client does not check how many orders the array holds. The
-spec allows 1 to 50.
+The client sends the orders as a JSON list, whatever the keys of the array. The client
+does not check how many orders the array holds. The spec allows 1 to 50.
 
 To update an order, push it again with the same `sourceId`. For example, when the merchant cancels
 the order in the shop:

@@ -12,19 +12,19 @@ class ExternalReferencesSalesChannel implements AdditionalPropertiesInterface
      */
     public ExternalReferencesSalesChannelSource|string $source;
     /**
-     * The external reference of the sales channel.
-     *
-     * @var ExternalReferenceSalesChannel
-     */
-    public ExternalReferenceSalesChannel $salesChannel;
-    /**
      * The external reference of the ecommerce platform.
      *
      * @var ExternalReferenceEcommercePlatform
      */
     public ExternalReferenceEcommercePlatform $ecommercePlatform;
+    /**
+     * The external reference of the sales channel.
+     *
+     * @var ExternalReferenceSalesChannel
+     */
+    public ExternalReferenceSalesChannel $salesChannel;
     public function definedProperties(): array
     {
-        return ['source' => 'source', 'salesChannel' => 'salesChannel', 'ecommercePlatform' => 'ecommercePlatform'];
+        return ['source' => 'source', 'ecommercePlatform' => 'ecommercePlatform', 'salesChannel' => 'salesChannel'];
     }
 }

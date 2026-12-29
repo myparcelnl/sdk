@@ -6,6 +6,8 @@ class GetWhoami extends \MyParcelNL\Sdk\Client\Generated\Jane\IamApi\Runtime\Cli
 {
     protected $accept;
     /**
+     * Find out who you are and what you can.
+     *
      * Who am I?
      * @param array $accept Accept content header application/json|application/problem+json
      */
@@ -29,7 +31,7 @@ class GetWhoami extends \MyParcelNL\Sdk\Client\Generated\Jane\IamApi\Runtime\Cli
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/json', 'application/problem+json']];
+            return ['Accept' => 'application/json, application/problem+json'];
         }
         return $this->accept;
     }
@@ -52,9 +54,9 @@ class GetWhoami extends \MyParcelNL\Sdk\Client\Generated\Jane\IamApi\Runtime\Cli
                 if (is_object($decodedBody)) {
                     switch ($decodedBody->type ?? null) {
                         case 'SHOP':
-                            return $serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\IamApi\Model\PrincipalShop', 'json');
+                            return $this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\IamApi\Model\PrincipalShop', 'json');
                         case 'USER':
-                            return $serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\IamApi\Model\PrincipalUser', 'json');
+                            return $this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\IamApi\Model\PrincipalUser', 'json');
                     }
                 }
                 return $decodedBody;
@@ -63,16 +65,16 @@ class GetWhoami extends \MyParcelNL\Sdk\Client\Generated\Jane\IamApi\Runtime\Cli
             }
         }
         if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \MyParcelNL\Sdk\Client\Generated\Jane\IamApi\Exception\GetWhoamiUnauthorizedException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\IamApi\Model\UnauthorizedResponse', 'json'), $response);
+            throw new \MyParcelNL\Sdk\Client\Generated\Jane\IamApi\Exception\GetWhoamiUnauthorizedException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\IamApi\Model\UnauthorizedResponse', 'json'), $response);
         }
         if ($contentType !== null && (500 === $status && stripos(strtolower($contentType), 'application/problem+json') !== false)) {
-            throw new \MyParcelNL\Sdk\Client\Generated\Jane\IamApi\Exception\GetWhoamiInternalServerErrorException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\IamApi\Model\ProblemDetailsInternalServerError', 'json'), $response);
+            throw new \MyParcelNL\Sdk\Client\Generated\Jane\IamApi\Exception\GetWhoamiInternalServerErrorException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\IamApi\Model\ProblemDetailsInternalServerError', 'json'), $response);
         }
         throw new \MyParcelNL\Sdk\Client\Generated\Jane\IamApi\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['apiKey', 'jwt'];
+        return [['apiKey'], ['jwt']];
     }
     public function getFetchMode(): string
     {

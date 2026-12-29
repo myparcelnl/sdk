@@ -29,12 +29,15 @@ class RefShipmentCustomsDeclarationItemNormalizer implements DenormalizerInterfa
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentCustomsDeclarationItem();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentCustomsDeclarationItem::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('description', $data)) {
@@ -73,11 +76,31 @@ class RefShipmentCustomsDeclarationItemNormalizer implements DenormalizerInterfa
         elseif (\array_key_exists('external_product_reference', $data)) {
             $object->externalProductReference = null;
         }
+        if (\array_key_exists('taric_document_code', $data) && $data['taric_document_code'] !== null) {
+            $value_2 = $data['taric_document_code'];
+            if (is_string($data['taric_document_code'])) {
+                $value_2 = $data['taric_document_code'];
+            } elseif (is_null($data['taric_document_code'])) {
+                $value_2 = $data['taric_document_code'];
+            }
+            $object->taricDocumentCode = $value_2;
+        }
+        elseif (\array_key_exists('taric_document_code', $data)) {
+            $object->taricDocumentCode = null;
+        }
+        if (\array_key_exists('dds_reference_numbers', $data)) {
+            $values = [];
+            foreach ($data['dds_reference_numbers'] as $value_3) {
+                $values[] = $value_3;
+            }
+            $object->ddsReferenceNumbers = $values;
+        }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
         }
@@ -88,7 +111,7 @@ class RefShipmentCustomsDeclarationItemNormalizer implements DenormalizerInterfa
             $dataArray['weight'] = $data->weight;
         }
         if (null !== ($data->itemValue ?? null)) {
-            $normalized = $this->normalizer->normalize($data->itemValue, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->itemValue, 'json', $nestedContext);
             $dataArray['item_value'] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized) : $normalized;
         }
         if (null !== ($data->classification ?? null)) {
@@ -112,8 +135,27 @@ class RefShipmentCustomsDeclarationItemNormalizer implements DenormalizerInterfa
             }
             $dataArray['external_product_reference'] = $value_1;
         }
+        if (array_key_exists('taricDocumentCode', get_object_vars($data))) {
+            $value_2 = $data->taricDocumentCode;
+            if (is_string($data->taricDocumentCode)) {
+                $value_2 = $data->taricDocumentCode;
+            } elseif (is_null($data->taricDocumentCode)) {
+                $value_2 = $data->taricDocumentCode;
+            }
+            $dataArray['taric_document_code'] = $value_2;
+        }
+        if (array_key_exists('ddsReferenceNumbers', get_object_vars($data))) {
+            $values = null;
+            if (null !== $data->ddsReferenceNumbers) {
+                $values = [];
+                foreach ($data->ddsReferenceNumbers as $value_3) {
+                    $values[] = $value_3;
+                }
+            }
+            $dataArray['dds_reference_numbers'] = $values;
+        }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefShipmentCustomsDeclarationItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefShipmentCustomsDeclarationItemConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefShipmentCustomsDeclarationItemConstraint()));
         }
         return $dataArray;
     }

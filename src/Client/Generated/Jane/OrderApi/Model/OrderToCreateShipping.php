@@ -28,15 +28,15 @@ class OrderToCreateShipping implements AdditionalPropertiesInterface
     /**
      * The official declaration of goods for customs clearance purposes during international shipment.
      *
-     * @var CustomsDeclaration
+     * @var ShippingCustomsDeclarationResponse
      */
-    public CustomsDeclaration $customsDeclaration;
+    public ShippingCustomsDeclarationResponse $customsDeclaration;
     /**
      * The delivery details of the shipment.
      *
-     * @var Delivery
+     * @var DeliveryInput
      */
-    public Delivery $delivery;
+    public DeliveryInput $delivery;
     /**
      * The direction of the shipment. OUTBOUND is from sender to recipient, INBOUND is from recipient to sender.
      *
@@ -56,9 +56,9 @@ class OrderToCreateShipping implements AdditionalPropertiesInterface
     /**
      * The complete set of shipment options.
      *
-     * @var OrderToCreateShippingOptions
+     * @var ShipmentOptionsInput
      */
-    public OrderToCreateShippingOptions $options;
+    public ShipmentOptionsInput $options;
     /**
      * The type of the package.
      *
@@ -68,7 +68,7 @@ class OrderToCreateShipping implements AdditionalPropertiesInterface
     /**
      * The pickup details.
      *
-     * @var mixed
+     * @var PickupAnyOf0|PickupAnyOf1|PickupAnyOf2
      */
     public $pickup;
     /**

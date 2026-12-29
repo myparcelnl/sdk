@@ -16,9 +16,9 @@ class Order implements AdditionalPropertiesInterface
     /**
      * The date and time the order was placed.
      *
-     * @var mixed
+     * @var \DateTimeInterface
      */
-    public $orderedAt;
+    public \DateTimeInterface $orderedAt;
     /**
      * A monetary value represented by split integral and fractional parts to avoid floating point errors.
      *
@@ -62,7 +62,9 @@ class Order implements AdditionalPropertiesInterface
      */
     public string $customerReference;
     /**
-     * @var mixed
+     * The external references of the order. These are read-only and automatically populated by the system based on the source.
+     *
+     * @var ExternalReferencesSalesChannel|ExternalReferencesMyParcelShop|ExternalReferencesImport
      */
     public $externalReferences;
     /**
@@ -74,7 +76,7 @@ class Order implements AdditionalPropertiesInterface
     /**
      * The notes of the order.
      *
-     * @var list<NoteFromImported>|list<NoteFromPrincipal>
+     * @var list<NoteFromImported|NoteFromPrincipal>
      */
     public array $notes;
     /**
@@ -90,8 +92,6 @@ class Order implements AdditionalPropertiesInterface
      */
     public OrderRules $rules;
     /**
-     * The shipping preferences of the order. This should be used as default information when preparing packages for shipment.
-     *
      * @var Shipping
      */
     public Shipping $shipping;

@@ -6,6 +6,8 @@ class DeleteShippingRule extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPr
 {
     protected $shipping_rule_id;
     /**
+     * Delete a shipping rule
+     *
      * Delete a single shipping rule by id.
      * @param int $shippingRuleId A single shipping rule ID.
      * @param array{
@@ -60,16 +62,16 @@ class DeleteShippingRule extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPr
             return null;
         }
         if ($contentType !== null && ($status >= 400 && $status <= 499 && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Exception\DeleteShippingRuleClientErrorException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\CommonResponsesUserError', 'json'), $response);
+            throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Exception\DeleteShippingRuleClientErrorException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\CommonResponsesUserError', 'json'), $response);
         }
         if ($contentType !== null && ($status >= 500 && $status <= 599 && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Exception\DeleteShippingRuleServerErrorException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\CommonResponsesSystemError', 'json'), $response);
+            throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Exception\DeleteShippingRuleServerErrorException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\CommonResponsesSystemError', 'json'), $response);
         }
         throw new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearer', 'apiKey'];
+        return [['bearer'], ['apiKey']];
     }
     public function getFetchMode(): string
     {

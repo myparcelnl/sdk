@@ -32,8 +32,6 @@ class ShippablePackageShipment implements AdditionalPropertiesInterface
      */
     public PackageType|string $packageType;
     /**
-     * The recipient of the shipment.
-     *
      * @var ShippablePackageShipmentRecipient
      */
     public ShippablePackageShipmentRecipient $recipient;
@@ -46,17 +44,19 @@ class ShippablePackageShipment implements AdditionalPropertiesInterface
     /**
      * The delivery details of the shipment.
      *
-     * @var Delivery
+     * @var DeliveryInput
      */
-    public Delivery $delivery;
+    public DeliveryInput $delivery;
     /**
      * Options applicable to shipments.
      *
-     * @var ShipmentOptionsCommon
+     * @var ShipmentOptionsCommonInput
      */
-    public ShipmentOptionsCommon $options;
+    public ShipmentOptionsCommonInput $options;
     /**
-     * @var mixed
+     * The pickup details.
+     *
+     * @var PickupAnyOf0|PickupAnyOf1|PickupAnyOf2
      */
     public $pickup;
     /**

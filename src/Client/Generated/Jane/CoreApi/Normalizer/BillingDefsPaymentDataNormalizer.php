@@ -29,12 +29,15 @@ class BillingDefsPaymentDataNormalizer implements DenormalizerInterface, Normali
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\BillingDefsPaymentData();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\BillingDefsPaymentData::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('id', $data)) {
@@ -78,6 +81,8 @@ class BillingDefsPaymentDataNormalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (null !== ($data->id ?? null)) {
             $dataArray['id'] = $data->id;
         }
@@ -97,24 +102,28 @@ class BillingDefsPaymentDataNormalizer implements DenormalizerInterface, Normali
             $dataArray['paid'] = $data->paid instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\BillingDefsPaymentDataPaid ? $data->paid->value : $data->paid;
         }
         if (null !== ($data->price ?? null)) {
-            $normalized = $this->normalizer->normalize($data->price, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->price, 'json', $nestedContext);
             $dataArray['price'] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized) : $normalized;
         }
-        if (null !== ($data->paymentUrl ?? null)) {
-            $value = $data->paymentUrl;
-            if (is_string($data->paymentUrl)) {
+        if (array_key_exists('paymentUrl', get_object_vars($data))) {
+            if (null !== $data->paymentUrl) {
                 $value = $data->paymentUrl;
-            } elseif (is_null($data->paymentUrl)) {
-                $value = $data->paymentUrl;
+                if (is_string($data->paymentUrl)) {
+                    $value = $data->paymentUrl;
+                } elseif (is_null($data->paymentUrl)) {
+                    $value = $data->paymentUrl;
+                }
+                $dataArray['payment_url'] = $value;
+            } else {
+                $dataArray['payment_url'] = null;
             }
-            $dataArray['payment_url'] = $value;
         }
         if (null !== ($data->invoices ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->invoices, 'json', $context);
+            $normalized_1 = $this->normalizer->normalize($data->invoices, 'json', $ownValidationContext);
             $dataArray['invoices'] = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\BillingDefsPaymentDataConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\BillingDefsPaymentDataConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\BillingDefsPaymentDataConstraint()));
         }
         return $dataArray;
     }

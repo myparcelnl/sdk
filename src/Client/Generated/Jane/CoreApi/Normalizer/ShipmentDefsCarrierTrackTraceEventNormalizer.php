@@ -29,12 +29,15 @@ class ShipmentDefsCarrierTrackTraceEventNormalizer implements DenormalizerInterf
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsCarrierTrackTraceEvent();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsCarrierTrackTraceEvent::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('delayed', $data) && \is_int($data['delayed'])) {
@@ -56,13 +59,7 @@ class ShipmentDefsCarrierTrackTraceEventNormalizer implements DenormalizerInterf
             $object->status = null;
         }
         if (\array_key_exists('main', $data) && $data['main'] !== null) {
-            $value_1 = $data['main'];
-            if (is_string($data['main'])) {
-                $value_1 = $data['main'];
-            } elseif (is_null($data['main'])) {
-                $value_1 = $data['main'];
-            }
-            $object->main = $value_1;
+            $object->main = is_string($data['main']) ? \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsMainStatus::tryFrom($data['main']) ?? $data['main'] : $data['main'];
         }
         elseif (\array_key_exists('main', $data)) {
             $object->main = null;
@@ -84,26 +81,29 @@ class ShipmentDefsCarrierTrackTraceEventNormalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (null !== ($data->code ?? null)) {
             $dataArray['code'] = $data->code;
         }
-        if (null !== ($data->status ?? null)) {
-            $value = $data->status;
-            if (is_null($data->status)) {
+        if (array_key_exists('status', get_object_vars($data))) {
+            if (null !== $data->status) {
                 $value = $data->status;
-            } elseif ($data->status instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsShipmentStatus || is_int($data->status)) {
-                $value = $data->status instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsShipmentStatus ? $data->status->value : $data->status;
+                if (is_null($data->status)) {
+                    $value = $data->status;
+                } elseif ($data->status instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsShipmentStatus || is_int($data->status)) {
+                    $value = $data->status instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsShipmentStatus ? $data->status->value : $data->status;
+                }
+                $dataArray['status'] = $value;
+            } else {
+                $dataArray['status'] = null;
             }
-            $dataArray['status'] = $value;
         }
-        if (null !== ($data->main ?? null)) {
-            $value_1 = $data->main;
-            if (is_string($data->main)) {
-                $value_1 = $data->main;
-            } elseif (is_null($data->main)) {
-                $value_1 = $data->main;
+        if (array_key_exists('main', get_object_vars($data))) {
+            if (null !== $data->main) {
+                $dataArray['main'] = $data->main instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsMainStatus ? $data->main->value : $data->main;
+            } else {
+                $dataArray['main'] = null;
             }
-            $dataArray['main'] = $value_1;
         }
         if (null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
@@ -115,11 +115,11 @@ class ShipmentDefsCarrierTrackTraceEventNormalizer implements DenormalizerInterf
             $dataArray['delayed'] = $data->delayed;
         }
         if (null !== ($data->location ?? null)) {
-            $normalized = $this->normalizer->normalize($data->location, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->location, 'json', $ownValidationContext);
             $dataArray['location'] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsCarrierTrackTraceEventConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsCarrierTrackTraceEventConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsCarrierTrackTraceEventConstraint()));
         }
         return $dataArray;
     }

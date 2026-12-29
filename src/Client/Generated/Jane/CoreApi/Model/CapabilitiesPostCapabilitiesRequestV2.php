@@ -68,4 +68,13 @@ class CapabilitiesPostCapabilitiesRequestV2
      * @var CapabilitiesPostCapabilitiesRequestV2Pickup
      */
     public CapabilitiesPostCapabilitiesRequestV2Pickup $pickup;
+    /**
+     * The Incoterms® that apply to the Shipment.
+     * 
+     * When omitted, the default rule of the carrier applies.
+     * 
+     *
+     * @var RefShipmentIncoterms
+     */
+    public RefShipmentIncoterms $incoterms;
 }

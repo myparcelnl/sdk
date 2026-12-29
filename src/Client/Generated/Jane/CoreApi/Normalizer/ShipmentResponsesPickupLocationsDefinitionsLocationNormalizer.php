@@ -29,12 +29,15 @@ class ShipmentResponsesPickupLocationsDefinitionsLocationNormalizer implements D
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesPickupLocationsDefinitionsLocation();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesPickupLocationsDefinitionsLocation::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('location_name', $data)) {
@@ -96,17 +99,22 @@ class ShipmentResponsesPickupLocationsDefinitionsLocationNormalizer implements D
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (null !== ($data->locationName ?? null)) {
             $dataArray['location_name'] = $data->locationName;
         }
-        if (null !== ($data->retailNetworkId ?? null)) {
-            $value = $data->retailNetworkId;
-            if (is_string($data->retailNetworkId)) {
+        if (array_key_exists('retailNetworkId', get_object_vars($data))) {
+            if (null !== $data->retailNetworkId) {
                 $value = $data->retailNetworkId;
-            } elseif (is_null($data->retailNetworkId)) {
-                $value = $data->retailNetworkId;
+                if (is_string($data->retailNetworkId)) {
+                    $value = $data->retailNetworkId;
+                } elseif (is_null($data->retailNetworkId)) {
+                    $value = $data->retailNetworkId;
+                }
+                $dataArray['retail_network_id'] = $value;
+            } else {
+                $dataArray['retail_network_id'] = null;
             }
-            $dataArray['retail_network_id'] = $value;
         }
         if (null !== ($data->distance ?? null)) {
             $dataArray['distance'] = $data->distance;
@@ -120,30 +128,38 @@ class ShipmentResponsesPickupLocationsDefinitionsLocationNormalizer implements D
         if (null !== ($data->locationCode ?? null)) {
             $dataArray['location_code'] = $data->locationCode;
         }
-        if (null !== ($data->phoneNumber ?? null)) {
-            $value_1 = $data->phoneNumber;
-            if (is_string($data->phoneNumber)) {
+        if (array_key_exists('phoneNumber', get_object_vars($data))) {
+            if (null !== $data->phoneNumber) {
                 $value_1 = $data->phoneNumber;
-            } elseif (is_null($data->phoneNumber)) {
-                $value_1 = $data->phoneNumber;
+                if (is_string($data->phoneNumber)) {
+                    $value_1 = $data->phoneNumber;
+                } elseif (is_null($data->phoneNumber)) {
+                    $value_1 = $data->phoneNumber;
+                }
+                $dataArray['phone_number'] = $value_1;
+            } else {
+                $dataArray['phone_number'] = null;
             }
-            $dataArray['phone_number'] = $value_1;
         }
-        if (null !== ($data->type ?? null)) {
-            $value_2 = $data->type;
-            if ($data->type instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentLocationType || is_string($data->type)) {
-                $value_2 = $data->type instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentLocationType ? $data->type->value : $data->type;
-            } elseif (is_null($data->type)) {
+        if (array_key_exists('type', get_object_vars($data))) {
+            if (null !== $data->type) {
                 $value_2 = $data->type;
+                if ($data->type instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentLocationType || is_string($data->type)) {
+                    $value_2 = $data->type instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentLocationType ? $data->type->value : $data->type;
+                } elseif (is_null($data->type)) {
+                    $value_2 = $data->type;
+                }
+                $dataArray['type'] = $value_2;
+            } else {
+                $dataArray['type'] = null;
             }
-            $dataArray['type'] = $value_2;
         }
         if (null !== ($data->openingHours ?? null)) {
-            $normalized = $this->normalizer->normalize($data->openingHours, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->openingHours, 'json', $nestedContext);
             $dataArray['opening_hours'] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesPickupLocationsDefinitionsLocationConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesPickupLocationsDefinitionsLocationConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesPickupLocationsDefinitionsLocationConstraint()));
         }
         return $dataArray;
     }

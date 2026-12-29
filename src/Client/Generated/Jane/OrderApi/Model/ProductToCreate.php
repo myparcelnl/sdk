@@ -56,6 +56,8 @@ class ProductToCreate implements AdditionalPropertiesInterface
      */
     public string $name;
     /**
+     * The physical dimensions.
+     *
      * @var PhysicalProperties
      */
     public PhysicalProperties $physicalProperties;

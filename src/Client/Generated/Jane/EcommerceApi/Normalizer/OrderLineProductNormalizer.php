@@ -29,12 +29,15 @@ class OrderLineProductNormalizer implements DenormalizerInterface, NormalizerInt
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\OrderLineProduct();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\OrderLineProduct::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('name', $data)) {
@@ -95,6 +98,8 @@ class OrderLineProductNormalizer implements DenormalizerInterface, NormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (null !== ($data->name ?? null)) {
             $dataArray['name'] = $data->name;
         }
@@ -112,7 +117,7 @@ class OrderLineProductNormalizer implements DenormalizerInterface, NormalizerInt
             if (null !== $data->descriptions) {
                 $values = [];
                 foreach ($data->descriptions as $value) {
-                    $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                    $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $ownValidationContext);
                     $values[] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized) : $normalized;
                 }
             }
@@ -125,15 +130,15 @@ class OrderLineProductNormalizer implements DenormalizerInterface, NormalizerInt
             $dataArray['hsCode'] = $data->hsCode;
         }
         if (array_key_exists('physicalProperties', get_object_vars($data))) {
-            $normalized_1 = $data->physicalProperties === null ? null : $this->normalizer->normalize($data->physicalProperties, 'json', $context);
+            $normalized_1 = $data->physicalProperties === null ? null : $this->normalizer->normalize($data->physicalProperties, 'json', $nestedContext);
             $dataArray['physicalProperties'] = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('purchasePrice', get_object_vars($data))) {
-            $normalized_2 = $data->purchasePrice === null ? null : $this->normalizer->normalize($data->purchasePrice, 'json', $context);
+            $normalized_2 = $data->purchasePrice === null ? null : $this->normalizer->normalize($data->purchasePrice, 'json', $nestedContext);
             $dataArray['purchasePrice'] = \is_iterable($normalized_2) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         if (array_key_exists('salesPrice', get_object_vars($data))) {
-            $normalized_3 = $data->salesPrice === null ? null : $this->normalizer->normalize($data->salesPrice, 'json', $context);
+            $normalized_3 = $data->salesPrice === null ? null : $this->normalizer->normalize($data->salesPrice, 'json', $nestedContext);
             $dataArray['salesPrice'] = \is_iterable($normalized_3) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
         if (array_key_exists('sku', get_object_vars($data))) {

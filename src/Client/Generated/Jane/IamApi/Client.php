@@ -5,6 +5,8 @@ namespace MyParcelNL\Sdk\Client\Generated\Jane\IamApi;
 class Client extends \MyParcelNL\Sdk\Client\Generated\Jane\IamApi\Runtime\Client\Client
 {
     /**
+     * Find out who you are and what you can.
+     *
      * Who am I?
      * @param array $accept Accept content header application/json|application/problem+json
      * @throws \MyParcelNL\Sdk\Client\Generated\Jane\IamApi\Exception\GetWhoamiUnauthorizedException
@@ -36,7 +38,7 @@ class Client extends \MyParcelNL\Sdk\Client\Generated\Jane\IamApi\Runtime\Client
         foreach ($plugins as $plugin) {
             $httpClient = $plugin($httpClient);
         }
-        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new \MyParcelNL\Sdk\Client\Generated\Jane\IamApi\Normalizer\JaneObjectNormalizer()];
+        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new \MyParcelNL\Sdk\Client\Generated\Jane\IamApi\Normalizer\JaneObjectNormalizer(), new \Symfony\Component\Serializer\Normalizer\BackedEnumNormalizer(), new \Jane\Component\JsonSchemaRuntime\Normalizer\StdClassNormalizer()];
         if (count($additionalNormalizers) > 0) {
             $normalizers = array_merge($normalizers, $additionalNormalizers);
         }

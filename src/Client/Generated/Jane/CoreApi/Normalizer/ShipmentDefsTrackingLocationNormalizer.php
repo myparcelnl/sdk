@@ -31,10 +31,10 @@ class ShipmentDefsTrackingLocationNormalizer implements DenormalizerInterface, N
         if (null === $data || false === \is_array($data)) {
             return $object;
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('name', $data)) {
@@ -152,80 +152,112 @@ class ShipmentDefsTrackingLocationNormalizer implements DenormalizerInterface, N
             }
             $dataArray['name'] = $value;
         }
-        if (null !== ($data->cc ?? null)) {
-            $value_1 = $data->cc;
-            if (is_string($data->cc)) {
+        if (array_key_exists('cc', get_object_vars($data))) {
+            if (null !== $data->cc) {
                 $value_1 = $data->cc;
-            } elseif (is_null($data->cc)) {
-                $value_1 = $data->cc;
+                if (is_string($data->cc)) {
+                    $value_1 = $data->cc;
+                } elseif (is_null($data->cc)) {
+                    $value_1 = $data->cc;
+                }
+                $dataArray['cc'] = $value_1;
+            } else {
+                $dataArray['cc'] = null;
             }
-            $dataArray['cc'] = $value_1;
         }
-        if (null !== ($data->city ?? null)) {
-            $value_2 = $data->city;
-            if (is_string($data->city)) {
+        if (array_key_exists('city', get_object_vars($data))) {
+            if (null !== $data->city) {
                 $value_2 = $data->city;
-            } elseif (is_null($data->city)) {
-                $value_2 = $data->city;
+                if (is_string($data->city)) {
+                    $value_2 = $data->city;
+                } elseif (is_null($data->city)) {
+                    $value_2 = $data->city;
+                }
+                $dataArray['city'] = $value_2;
+            } else {
+                $dataArray['city'] = null;
             }
-            $dataArray['city'] = $value_2;
         }
-        if (null !== ($data->postalCode ?? null)) {
-            $value_3 = $data->postalCode;
-            if (is_string($data->postalCode)) {
+        if (array_key_exists('postalCode', get_object_vars($data))) {
+            if (null !== $data->postalCode) {
                 $value_3 = $data->postalCode;
-            } elseif (is_null($data->postalCode)) {
-                $value_3 = $data->postalCode;
+                if (is_string($data->postalCode)) {
+                    $value_3 = $data->postalCode;
+                } elseif (is_null($data->postalCode)) {
+                    $value_3 = $data->postalCode;
+                }
+                $dataArray['postal_code'] = $value_3;
+            } else {
+                $dataArray['postal_code'] = null;
             }
-            $dataArray['postal_code'] = $value_3;
         }
-        if (null !== ($data->street ?? null)) {
-            $value_4 = $data->street;
-            if (is_string($data->street)) {
+        if (array_key_exists('street', get_object_vars($data))) {
+            if (null !== $data->street) {
                 $value_4 = $data->street;
-            } elseif (is_null($data->street)) {
-                $value_4 = $data->street;
+                if (is_string($data->street)) {
+                    $value_4 = $data->street;
+                } elseif (is_null($data->street)) {
+                    $value_4 = $data->street;
+                }
+                $dataArray['street'] = $value_4;
+            } else {
+                $dataArray['street'] = null;
             }
-            $dataArray['street'] = $value_4;
         }
-        if (null !== ($data->number ?? null)) {
-            $value_5 = $data->number;
-            if (is_string($data->number)) {
+        if (array_key_exists('number', get_object_vars($data))) {
+            if (null !== $data->number) {
                 $value_5 = $data->number;
-            } elseif (is_null($data->number)) {
-                $value_5 = $data->number;
+                if (is_string($data->number)) {
+                    $value_5 = $data->number;
+                } elseif (is_null($data->number)) {
+                    $value_5 = $data->number;
+                }
+                $dataArray['number'] = $value_5;
+            } else {
+                $dataArray['number'] = null;
             }
-            $dataArray['number'] = $value_5;
         }
-        if (null !== ($data->numberSuffix ?? null)) {
-            $value_6 = $data->numberSuffix;
-            if (is_string($data->numberSuffix)) {
+        if (array_key_exists('numberSuffix', get_object_vars($data))) {
+            if (null !== $data->numberSuffix) {
                 $value_6 = $data->numberSuffix;
-            } elseif (is_null($data->numberSuffix)) {
-                $value_6 = $data->numberSuffix;
+                if (is_string($data->numberSuffix)) {
+                    $value_6 = $data->numberSuffix;
+                } elseif (is_null($data->numberSuffix)) {
+                    $value_6 = $data->numberSuffix;
+                }
+                $dataArray['number_suffix'] = $value_6;
+            } else {
+                $dataArray['number_suffix'] = null;
             }
-            $dataArray['number_suffix'] = $value_6;
         }
-        if (null !== ($data->longitude ?? null)) {
-            $value_7 = $data->longitude;
-            if (is_float($data->longitude)) {
+        if (array_key_exists('longitude', get_object_vars($data))) {
+            if (null !== $data->longitude) {
                 $value_7 = $data->longitude;
-            } elseif (is_null($data->longitude)) {
-                $value_7 = $data->longitude;
+                if (is_float($data->longitude)) {
+                    $value_7 = $data->longitude;
+                } elseif (is_null($data->longitude)) {
+                    $value_7 = $data->longitude;
+                }
+                $dataArray['longitude'] = $value_7;
+            } else {
+                $dataArray['longitude'] = null;
             }
-            $dataArray['longitude'] = $value_7;
         }
-        if (null !== ($data->latitude ?? null)) {
-            $value_8 = $data->latitude;
-            if (is_float($data->latitude)) {
+        if (array_key_exists('latitude', get_object_vars($data))) {
+            if (null !== $data->latitude) {
                 $value_8 = $data->latitude;
-            } elseif (is_null($data->latitude)) {
-                $value_8 = $data->latitude;
+                if (is_float($data->latitude)) {
+                    $value_8 = $data->latitude;
+                } elseif (is_null($data->latitude)) {
+                    $value_8 = $data->latitude;
+                }
+                $dataArray['latitude'] = $value_8;
+            } else {
+                $dataArray['latitude'] = null;
             }
-            $dataArray['latitude'] = $value_8;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsTrackingLocationConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsTrackingLocationConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsTrackingLocationConstraint()));
         }
         return $dataArray;
     }

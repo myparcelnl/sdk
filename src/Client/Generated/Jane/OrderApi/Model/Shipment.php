@@ -22,9 +22,9 @@ class Shipment implements AdditionalPropertiesInterface
     /**
      * The date when the shipment was created.
      *
-     * @var mixed
+     * @var \DateTimeInterface
      */
-    public $createdAt;
+    public \DateTimeInterface $createdAt;
     /**
      * The direction of the shipment. OUTBOUND is from sender to recipient, INBOUND is from recipient to sender.
      *
@@ -64,9 +64,9 @@ class Shipment implements AdditionalPropertiesInterface
     /**
      * The delivery details of the shipment.
      *
-     * @var Delivery
+     * @var DeliveryOutput
      */
-    public Delivery $delivery;
+    public DeliveryOutput $delivery;
     /**
      * The drop-off details.
      *
@@ -86,13 +86,15 @@ class Shipment implements AdditionalPropertiesInterface
      */
     public ShipmentMulticollo $multicollo;
     /**
-     * Options applicable to shipments.
+     * The complete set of shipment options.
      *
-     * @var ShipmentOptions
+     * @var ShipmentOptionsOutput
      */
-    public ShipmentOptions $options;
+    public ShipmentOptionsOutput $options;
     /**
-     * @var mixed
+     * The pickup details.
+     *
+     * @var PickupAnyOf0|PickupAnyOf1|PickupAnyOf2
      */
     public $pickup;
     /**

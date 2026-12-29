@@ -29,12 +29,15 @@ class ShipmentPutShipmentsRequestDataShipmentsItemRecipientNormalizer implements
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentPutShipmentsRequestDataShipmentsItemRecipient();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentPutShipmentsRequestDataShipmentsItemRecipient::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('cc', $data)) {
@@ -92,12 +95,24 @@ class ShipmentPutShipmentsRequestDataShipmentsItemRecipientNormalizer implements
             $object->company = $data['company'];
         }
         if (\array_key_exists('email', $data)) {
-            $object->email = $data['email'];
+            $value_2 = $data['email'];
+            if (is_string($data['email'])) {
+                $value_2 = $data['email'];
+            } elseif (is_string($data['email'])) {
+                $value_2 = $data['email'];
+            }
+            $object->email = $value_2;
         }
         if (\array_key_exists('secondary_emails', $data)) {
             $values = [];
-            foreach ($data['secondary_emails'] as $value_2) {
-                $values[] = $value_2;
+            foreach ($data['secondary_emails'] as $value_3) {
+                $value_4 = $value_3;
+                if (is_string($value_3)) {
+                    $value_4 = $value_3;
+                } elseif (is_string($value_3)) {
+                    $value_4 = $value_3;
+                }
+                $values[] = $value_4;
             }
             $object->secondaryEmails = $values;
         }
@@ -158,14 +173,26 @@ class ShipmentPutShipmentsRequestDataShipmentsItemRecipientNormalizer implements
             $dataArray['company'] = $data->company;
         }
         if (array_key_exists('email', get_object_vars($data)) && null !== ($data->email ?? null)) {
-            $dataArray['email'] = $data->email;
+            $value_2 = $data->email;
+            if (is_string($data->email)) {
+                $value_2 = $data->email;
+            } elseif (is_string($data->email)) {
+                $value_2 = $data->email;
+            }
+            $dataArray['email'] = $value_2;
         }
         if (array_key_exists('secondaryEmails', get_object_vars($data))) {
             $values = null;
             if (null !== $data->secondaryEmails) {
                 $values = [];
-                foreach ($data->secondaryEmails as $value_2) {
-                    $values[] = $value_2;
+                foreach ($data->secondaryEmails as $value_3) {
+                    $value_4 = $value_3;
+                    if (is_string($value_3)) {
+                        $value_4 = $value_3;
+                    } elseif (is_string($value_3)) {
+                        $value_4 = $value_3;
+                    }
+                    $values[] = $value_4;
                 }
             }
             $dataArray['secondary_emails'] = $values;
@@ -174,7 +201,7 @@ class ShipmentPutShipmentsRequestDataShipmentsItemRecipientNormalizer implements
             $dataArray['phone'] = $data->phone;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPutShipmentsRequestDataShipmentsItemRecipientConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPutShipmentsRequestDataShipmentsItemRecipientConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentPutShipmentsRequestDataShipmentsItemRecipientConstraint()));
         }
         return $dataArray;
     }

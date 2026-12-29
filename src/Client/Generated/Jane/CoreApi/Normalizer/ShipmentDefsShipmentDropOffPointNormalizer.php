@@ -31,10 +31,10 @@ class ShipmentDefsShipmentDropOffPointNormalizer implements DenormalizerInterfac
         if (null === $data || false === \is_array($data)) {
             return $object;
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('location_code', $data)) {
@@ -115,16 +115,16 @@ class ShipmentDefsShipmentDropOffPointNormalizer implements DenormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('locationCode', get_object_vars($data))) {
+        if (null !== ($data->locationCode ?? null)) {
             $dataArray['location_code'] = $data->locationCode;
         }
-        if (array_key_exists('locationName', get_object_vars($data))) {
+        if (null !== ($data->locationName ?? null)) {
             $dataArray['location_name'] = $data->locationName;
         }
-        if (array_key_exists('street', get_object_vars($data))) {
+        if (null !== ($data->street ?? null)) {
             $dataArray['street'] = $data->street;
         }
-        if (array_key_exists('number', get_object_vars($data))) {
+        if (null !== ($data->number ?? null)) {
             $dataArray['number'] = $data->number;
         }
         if (array_key_exists('numberSuffix', get_object_vars($data))) {
@@ -139,10 +139,10 @@ class ShipmentDefsShipmentDropOffPointNormalizer implements DenormalizerInterfac
         if (array_key_exists('boxNumber', get_object_vars($data))) {
             $dataArray['box_number'] = $data->boxNumber;
         }
-        if (array_key_exists('postalCode', get_object_vars($data))) {
+        if (null !== ($data->postalCode ?? null)) {
             $dataArray['postal_code'] = $data->postalCode;
         }
-        if (array_key_exists('city', get_object_vars($data))) {
+        if (null !== ($data->city ?? null)) {
             $dataArray['city'] = $data->city;
         }
         if (array_key_exists('region', get_object_vars($data))) {
@@ -172,7 +172,7 @@ class ShipmentDefsShipmentDropOffPointNormalizer implements DenormalizerInterfac
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsShipmentDropOffPointConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsShipmentDropOffPointConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsShipmentDropOffPointConstraint()));
         }
         return $dataArray;
     }

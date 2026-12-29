@@ -5,6 +5,8 @@ namespace MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate;
 class Client extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Runtime\Client\Client
 {
     /**
+     * Get shipping rules
+     *
      * Return the shipping rules visible to the authenticated account. When `shop_ids[]` is supplied, the result is filtered to those shops.
      *
      * @param array{
@@ -27,6 +29,8 @@ class Client extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Runtim
         return $this->executeEndpoint(new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Endpoint\GetShippingRules($queryParameters, $headerParameters));
     }
     /**
+     * Partially update shipping rules
+     *
      * Update one or more existing shipping rules in place.
      * @param \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\ShippingRulesPatchShippingRules $requestBody
      * @param array{
@@ -43,6 +47,8 @@ class Client extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Runtim
         return $this->executeEndpoint(new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Endpoint\PatchShippingRules($requestBody, $headerParameters));
     }
     /**
+     * Create shipping rules
+     *
      * Create one or more shipping rules in a single request.
      * @param \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\ShippingRulesPostShippingRules $requestBody
      * @param array{
@@ -59,6 +65,8 @@ class Client extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Runtim
         return $this->executeEndpoint(new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Endpoint\PostShippingRules($requestBody, $headerParameters));
     }
     /**
+     * Replace shipping rules
+     *
      * Replace one or more existing shipping rules.
      * @param \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\ShippingRulesPutShippingRules $requestBody
      * @param array{
@@ -75,6 +83,8 @@ class Client extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Runtim
         return $this->executeEndpoint(new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Endpoint\PutShippingRules($requestBody, $headerParameters));
     }
     /**
+     * Get shipping rules by id
+     *
      * Retrieve one or more shipping rules by their numeric IDs. Multiple IDs can be supplied by separating them with `;`.
      *
      * @param mixed $shippingRuleIds One or more shipping rule IDs. Separate multiple IDs using `;`.
@@ -92,6 +102,8 @@ class Client extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Runtim
         return $this->executeEndpoint(new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Endpoint\GetShippingRulesByIds($shippingRuleIds, $headerParameters));
     }
     /**
+     * Delete a shipping rule
+     *
      * Delete a single shipping rule by id.
      * @param int $shippingRuleId A single shipping rule ID.
      * @param array{
@@ -108,6 +120,8 @@ class Client extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Runtim
         return $this->executeEndpoint(new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Endpoint\DeleteShippingRule($shippingRuleId, $headerParameters));
     }
     /**
+     * Get shipping rules for a shop
+     *
      * Return the shipping rules attached to a single shop.
      * @param int $shopId The shop the shipping rules belong to.
      * @param array{
@@ -129,6 +143,8 @@ class Client extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Runtim
         return $this->executeEndpoint(new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Endpoint\GetShippingRulesByShop($shopId, $queryParameters, $headerParameters));
     }
     /**
+     * Get shipping rule implications for a shop
+     *
      * Resolve which implications (carrier, contract, shipment options, physical properties) apply to a shop given a criteria filter. Implications are derived from the shop's shipping rules with a fallback per region.
      *
      * @param int $shopId The shop the shipping rules belong to.
@@ -169,7 +185,7 @@ class Client extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Runtim
         foreach ($plugins as $plugin) {
             $httpClient = $plugin($httpClient);
         }
-        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Normalizer\JaneObjectNormalizer()];
+        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Normalizer\JaneObjectNormalizer(), new \Symfony\Component\Serializer\Normalizer\BackedEnumNormalizer(), new \Jane\Component\JsonSchemaRuntime\Normalizer\StdClassNormalizer()];
         if (count($additionalNormalizers) > 0) {
             $normalizers = array_merge($normalizers, $additionalNormalizers);
         }

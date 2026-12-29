@@ -49,7 +49,7 @@ class ShipmentPostUnrelatedReturnShipmentsRequestDataReturnShipmentsItemSender
      */
     public string $company;
     /**
-     * @var mixed|null
+     * @var string|null
      */
     public $email;
     /**

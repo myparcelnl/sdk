@@ -31,10 +31,10 @@ class CommonResponsesUserErrorInvalidContentTypeNormalizer implements Denormaliz
         if (null === $data || false === \is_array($data)) {
             return $object;
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('message', $data)) {
@@ -67,23 +67,21 @@ class CommonResponsesUserErrorInvalidContentTypeNormalizer implements Denormaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (null !== ($data->message ?? null)) {
             $dataArray['message'] = $data->message;
         }
         if (null !== ($data->requestId ?? null)) {
             $dataArray['request_id'] = $data->requestId;
         }
-        if (array_key_exists('statusCode', get_object_vars($data))) {
+        if (null !== ($data->statusCode ?? null)) {
             $dataArray['status_code'] = $data->statusCode instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonHttpStatusCode4xxClientError415UnsupportedMediaType ? $data->statusCode->value : $data->statusCode;
         }
-        if (array_key_exists('errors', get_object_vars($data))) {
-            $values = null;
-            if (null !== $data->errors) {
-                $values = [];
-                foreach ($data->errors as $value) {
-                    $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
-                    $values[] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized) : $normalized;
-                }
+        if (null !== ($data->errors ?? null)) {
+            $values = [];
+            foreach ($data->errors as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $ownValidationContext);
+                $values[] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['errors'] = $values;
         }
@@ -93,7 +91,7 @@ class CommonResponsesUserErrorInvalidContentTypeNormalizer implements Denormaliz
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonResponsesUserErrorInvalidContentTypeConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonResponsesUserErrorInvalidContentTypeConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\CommonResponsesUserErrorInvalidContentTypeConstraint()));
         }
         return $dataArray;
     }

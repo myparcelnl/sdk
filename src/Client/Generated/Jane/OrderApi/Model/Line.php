@@ -32,9 +32,11 @@ class Line implements AdditionalPropertiesInterface
      */
     public LineExternalReference $externalReference;
     /**
-     * @var LinePrice
+     * A monetary value represented by split integral and fractional parts to avoid floating point errors.
+     *
+     * @var Money
      */
-    public LinePrice $price;
+    public Money $price;
     public function definedProperties(): array
     {
         return ['id' => 'id', 'product' => 'product', 'quantity' => 'quantity', 'externalReference' => 'externalReference', 'price' => 'price'];

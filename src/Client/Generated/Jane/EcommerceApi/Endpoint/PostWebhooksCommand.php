@@ -5,6 +5,8 @@ namespace MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Endpoint;
 class PostWebhooksCommand extends \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\Client\BaseEndpoint implements \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\Client\Endpoint
 {
     /**
+     * Receive a MyParcel command (plugin endpoint)
+     *
      * MyParcel posts every command to the commandEndpoint that the plugin gave at /connect/start. Run all safeguard checks before acting. Reply within 10 s, preferably 202, and process later.
      * @param \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\WebhooksCommandPostBody $requestBody
      * @param array{
@@ -90,7 +92,7 @@ class PostWebhooksCommand extends \MyParcelNL\Sdk\Client\Generated\Jane\Ecommerc
     }
     public function getAuthenticationScopes(): array
     {
-        return ['myparcelSignature'];
+        return [['myparcelSignature']];
     }
     public function getFetchMode(): string
     {

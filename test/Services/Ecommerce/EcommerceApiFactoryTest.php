@@ -147,14 +147,12 @@ final class EcommerceApiFactoryTest extends ConnectServiceTestCase
         self::assertCount(2, $body);
     }
 
-    public function testAPushOfAnEmptyArrayGoesOutWithoutABody(): void
+    public function testAPushOfAnEmptyArraySendsAnEmptyList(): void
     {
-        // The generated endpoint makes a body only when the first item is an order. MyParcel
-        // answers such a request with a 400, which the mock does not do.
+        // MyParcel answers such a request with a 400, which the mock does not do.
         $this->api($this->service())->postWebhookOrder(requestBody: []);
 
-        self::assertSame('', (string) ($this->sent[0]['body'] ?? ''));
-        self::assertArrayNotHasKey('content-type', $this->sent[0]['headers']);
+        self::assertSame('[]', $this->sent[0]['body']);
     }
 
     public function testAPushSendsAContactModelWithTheFieldNamesOfTheApi(): void

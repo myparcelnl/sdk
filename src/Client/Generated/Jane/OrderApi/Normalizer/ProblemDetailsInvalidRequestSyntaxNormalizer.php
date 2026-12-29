@@ -29,23 +29,23 @@ class ProblemDetailsInvalidRequestSyntaxNormalizer implements DenormalizerInterf
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ProblemDetailsInvalidRequestSyntax();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ProblemDetailsInvalidRequestSyntax::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
-        }
-        if (\array_key_exists('status', $data) && \is_int($data['status'])) {
-            $data['status'] = (float) $data['status'];
         }
         if (\array_key_exists('type', $data)) {
             $object->type = is_string($data['type']) ? \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ProblemDetailsInvalidRequestSyntaxType::tryFrom($data['type']) ?? $data['type'] : $data['type'];
             unset($data['type']);
         }
         if (\array_key_exists('status', $data)) {
-            $object->status = $data['status'];
+            $object->status = is_int($data['status']) ? \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ProblemDetailsInvalidRequestSyntaxStatus::tryFrom($data['status']) ?? $data['status'] : $data['status'];
             unset($data['status']);
         }
         if (\array_key_exists('title', $data)) {
@@ -82,11 +82,12 @@ class ProblemDetailsInvalidRequestSyntaxNormalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('type', get_object_vars($data))) {
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
+        if (null !== ($data->type ?? null)) {
             $dataArray['type'] = $data->type instanceof \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ProblemDetailsInvalidRequestSyntaxType ? $data->type->value : $data->type;
         }
-        if (array_key_exists('status', get_object_vars($data))) {
-            $dataArray['status'] = $data->status;
+        if (null !== ($data->status ?? null)) {
+            $dataArray['status'] = $data->status instanceof \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ProblemDetailsInvalidRequestSyntaxStatus ? $data->status->value : $data->status;
         }
         if (null !== ($data->title ?? null)) {
             $dataArray['title'] = $data->title;
@@ -103,7 +104,7 @@ class ProblemDetailsInvalidRequestSyntaxNormalizer implements DenormalizerInterf
         if (null !== ($data->errors ?? null)) {
             $values = [];
             foreach ($data->errors as $value) {
-                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $ownValidationContext);
                 $values[] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['errors'] = $values;
@@ -114,7 +115,7 @@ class ProblemDetailsInvalidRequestSyntaxNormalizer implements DenormalizerInterf
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Validator\ProblemDetailsInvalidRequestSyntaxConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Validator\ProblemDetailsInvalidRequestSyntaxConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Validator\ProblemDetailsInvalidRequestSyntaxConstraint()));
         }
         return $dataArray;
     }

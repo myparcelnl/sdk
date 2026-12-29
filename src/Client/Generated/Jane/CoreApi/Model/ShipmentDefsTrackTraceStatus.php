@@ -9,9 +9,9 @@ class ShipmentDefsTrackTraceStatus
      */
     public ShipmentDefsShipmentStatus|int $current;
     /**
-     * @var string|null
+     * @var ShipmentDefsMainStatus|string|null
      */
-    public ?string $main;
+    public ShipmentDefsMainStatus|string|null $main;
     /**
      * @var bool
      */

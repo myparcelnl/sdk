@@ -20,9 +20,9 @@ class NoteFromPrincipal implements AdditionalPropertiesInterface
     /**
      * The date and time the note was created.
      *
-     * @var mixed
+     * @var \DateTimeInterface
      */
-    public $notedAt;
+    public \DateTimeInterface $notedAt;
     /**
      * The principal who crated the note.
      *
@@ -38,15 +38,15 @@ class NoteFromPrincipal implements AdditionalPropertiesInterface
     /**
      * The locale of the note.
      *
-     * @var mixed
+     * @var string
      */
     public $locale;
     /**
      * The date and time the note was last updated.
      *
-     * @var mixed
+     * @var \DateTimeInterface
      */
-    public $updatedAt;
+    public \DateTimeInterface $updatedAt;
     public function definedProperties(): array
     {
         return ['type' => 'type', 'id' => 'id', 'notedAt' => 'notedAt', 'principal' => 'principal', 'text' => 'text', 'locale' => 'locale', 'updatedAt' => 'updatedAt'];

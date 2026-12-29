@@ -29,12 +29,15 @@ class ContactBusinessNormalizer implements DenormalizerInterface, NormalizerInte
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ContactBusiness();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ContactBusiness::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('emailAddress', $data)) {
@@ -42,7 +45,13 @@ class ContactBusinessNormalizer implements DenormalizerInterface, NormalizerInte
             unset($data['emailAddress']);
         }
         if (\array_key_exists('locale', $data)) {
-            $object->locale = $data['locale'];
+            $value = $data['locale'];
+            if (is_string($data['locale'])) {
+                $value = $data['locale'];
+            } elseif (is_string($data['locale'])) {
+                $value = $data['locale'];
+            }
+            $object->locale = $value;
             unset($data['locale']);
         }
         if (\array_key_exists('phoneNumber', $data)) {
@@ -63,8 +72,8 @@ class ContactBusinessNormalizer implements DenormalizerInterface, NormalizerInte
         }
         if (\array_key_exists('vatNumbersByCountry', $data)) {
             $values = new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\JsonObject();
-            foreach ($data['vatNumbersByCountry'] as $key => $value) {
-                $values[$key] = $value;
+            foreach ($data['vatNumbersByCountry'] as $key => $value_1) {
+                $values[$key] = $value_1;
             }
             $object->vatNumbersByCountry = $values;
             unset($data['vatNumbersByCountry']);
@@ -77,9 +86,9 @@ class ContactBusinessNormalizer implements DenormalizerInterface, NormalizerInte
             $object->eoriNumber = $data['eoriNumber'];
             unset($data['eoriNumber']);
         }
-        foreach ($data as $key_1 => $value_1) {
+        foreach ($data as $key_1 => $value_2) {
             if (preg_match('/.*/', (string) $key_1)) {
-                $object[$key_1] = $value_1;
+                $object[$key_1] = $value_2;
             }
         }
         return $object;
@@ -91,7 +100,13 @@ class ContactBusinessNormalizer implements DenormalizerInterface, NormalizerInte
             $dataArray['emailAddress'] = $data->emailAddress;
         }
         if (array_key_exists('locale', get_object_vars($data)) && null !== ($data->locale ?? null)) {
-            $dataArray['locale'] = $data->locale;
+            $value = $data->locale;
+            if (is_string($data->locale)) {
+                $value = $data->locale;
+            } elseif (is_string($data->locale)) {
+                $value = $data->locale;
+            }
+            $dataArray['locale'] = $value;
         }
         if (array_key_exists('phoneNumber', get_object_vars($data))) {
             $dataArray['phoneNumber'] = $data->phoneNumber;
@@ -109,8 +124,8 @@ class ContactBusinessNormalizer implements DenormalizerInterface, NormalizerInte
             $values = null;
             if (null !== $data->vatNumbersByCountry) {
                 $values = new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\JsonObject();
-                foreach ($data->vatNumbersByCountry as $key => $value) {
-                    $values[$key] = $value;
+                foreach ($data->vatNumbersByCountry as $key => $value_1) {
+                    $values[$key] = $value_1;
                 }
             }
             $dataArray['vatNumbersByCountry'] = $values;
@@ -121,13 +136,13 @@ class ContactBusinessNormalizer implements DenormalizerInterface, NormalizerInte
         if (array_key_exists('eoriNumber', get_object_vars($data))) {
             $dataArray['eoriNumber'] = $data->eoriNumber;
         }
-        foreach ($data->additionalPropertyEntries() as $key_1 => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key_1 => $value_2) {
             if (preg_match('/.*/', (string) $key_1)) {
-                $dataArray[$key_1] = $value_1;
+                $dataArray[$key_1] = $value_2;
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Validator\ContactBusinessConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Validator\ContactBusinessConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Validator\ContactBusinessConstraint()));
         }
         return $dataArray;
     }

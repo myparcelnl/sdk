@@ -31,10 +31,10 @@ class RefCapabilitiesContractDefinitionsResponseOptionsInsuranceOptionV2Normaliz
         if (null === $data || false === \is_array($data)) {
             return $object;
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('isSelectedByDefault', $data) && \is_int($data['isSelectedByDefault'])) {
@@ -77,6 +77,7 @@ class RefCapabilitiesContractDefinitionsResponseOptionsInsuranceOptionV2Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (null !== ($data->isSelectedByDefault ?? null)) {
             $dataArray['isSelectedByDefault'] = $data->isSelectedByDefault;
         }
@@ -84,19 +85,19 @@ class RefCapabilitiesContractDefinitionsResponseOptionsInsuranceOptionV2Normaliz
             $dataArray['isRequired'] = $data->isRequired;
         }
         if (array_key_exists('insuredAmount', get_object_vars($data))) {
-            $normalized = $data->insuredAmount === null ? null : $this->normalizer->normalize($data->insuredAmount, 'json', $context);
+            $normalized = $data->insuredAmount === null ? null : $this->normalizer->normalize($data->insuredAmount, 'json', $ownValidationContext);
             $dataArray['insuredAmount'] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('default', get_object_vars($data))) {
-            $normalized_1 = $data->default === null ? null : $this->normalizer->normalize($data->default, 'json', $context);
+            $normalized_1 = $data->default === null ? null : $this->normalizer->normalize($data->default, 'json', $ownValidationContext);
             $dataArray['default'] = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('min', get_object_vars($data))) {
-            $normalized_2 = $data->min === null ? null : $this->normalizer->normalize($data->min, 'json', $context);
+            $normalized_2 = $data->min === null ? null : $this->normalizer->normalize($data->min, 'json', $ownValidationContext);
             $dataArray['min'] = \is_iterable($normalized_2) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         if (array_key_exists('max', get_object_vars($data))) {
-            $normalized_3 = $data->max === null ? null : $this->normalizer->normalize($data->max, 'json', $context);
+            $normalized_3 = $data->max === null ? null : $this->normalizer->normalize($data->max, 'json', $ownValidationContext);
             $dataArray['max'] = \is_iterable($normalized_3) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {
@@ -105,7 +106,7 @@ class RefCapabilitiesContractDefinitionsResponseOptionsInsuranceOptionV2Normaliz
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesContractDefinitionsResponseOptionsInsuranceOptionV2Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesContractDefinitionsResponseOptionsInsuranceOptionV2Constraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\RefCapabilitiesContractDefinitionsResponseOptionsInsuranceOptionV2Constraint()));
         }
         return $dataArray;
     }

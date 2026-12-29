@@ -12,5 +12,6 @@ enum ExternalReferenceEcommercePlatformName : string
     case Magento = 'MAGENTO';
     case Presta = 'PRESTA';
     case Shopify = 'SHOPIFY';
+    case Tiktok = 'TIKTOK';
     case Woocommerce = 'WOOCOMMERCE';
 }

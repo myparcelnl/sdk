@@ -29,12 +29,15 @@ class ShipmentResponsesDropOffPointNormalizer implements DenormalizerInterface, 
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesDropOffPoint();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesDropOffPoint::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('location_code', $data)) {
@@ -299,6 +302,8 @@ class ShipmentResponsesDropOffPointNormalizer implements DenormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('locationCode', get_object_vars($data))) {
             $dataArray['location_code'] = $data->locationCode;
         }
@@ -432,7 +437,7 @@ class ShipmentResponsesDropOffPointNormalizer implements DenormalizerInterface, 
         if (array_key_exists('occupancy', get_object_vars($data))) {
             $value_12 = $data->occupancy;
             if (is_object($data->occupancy)) {
-                $normalized = $this->normalizer->normalize($data->occupancy, 'json', $context);
+                $normalized = $this->normalizer->normalize($data->occupancy, 'json', $ownValidationContext);
                 $value_12 = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized) : $normalized;
             } elseif (is_null($data->occupancy)) {
                 $value_12 = $data->occupancy;
@@ -467,7 +472,7 @@ class ShipmentResponsesDropOffPointNormalizer implements DenormalizerInterface, 
             $dataArray['type'] = $value_15;
         }
         if (array_key_exists('openingHours', get_object_vars($data))) {
-            $normalized_1 = $data->openingHours === null ? null : $this->normalizer->normalize($data->openingHours, 'json', $context);
+            $normalized_1 = $data->openingHours === null ? null : $this->normalizer->normalize($data->openingHours, 'json', $nestedContext);
             $dataArray['opening_hours'] = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value_16) {
@@ -476,7 +481,7 @@ class ShipmentResponsesDropOffPointNormalizer implements DenormalizerInterface, 
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDropOffPointConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDropOffPointConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentResponsesDropOffPointConstraint()));
         }
         return $dataArray;
     }

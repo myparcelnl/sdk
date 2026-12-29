@@ -20,7 +20,7 @@ class PhysicalPropertiesWeightRequired implements AdditionalPropertiesInterface
      */
     public PhysicalPropertiesWeightRequiredLength $length;
     /**
-     * The physical weight.
+     * The weight.
      *
      * @var PhysicalPropertiesWeightRequiredWeight
      */

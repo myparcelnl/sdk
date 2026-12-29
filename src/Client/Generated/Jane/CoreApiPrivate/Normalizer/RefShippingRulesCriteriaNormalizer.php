@@ -29,12 +29,15 @@ class RefShippingRulesCriteriaNormalizer implements DenormalizerInterface, Norma
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\RefShippingRulesCriteria();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\RefShippingRulesCriteria::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('country', $data) && $data['country'] !== null) {
@@ -69,23 +72,31 @@ class RefShippingRulesCriteriaNormalizer implements DenormalizerInterface, Norma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->country ?? null)) {
-            $value = $data->country;
-            if (is_null($data->country)) {
+        if (array_key_exists('country', get_object_vars($data))) {
+            if (null !== $data->country) {
                 $value = $data->country;
-            } elseif (is_string($data->country)) {
-                $value = $data->country;
+                if (is_null($data->country)) {
+                    $value = $data->country;
+                } elseif (is_string($data->country)) {
+                    $value = $data->country;
+                }
+                $dataArray['country'] = $value;
+            } else {
+                $dataArray['country'] = null;
             }
-            $dataArray['country'] = $value;
         }
-        if (null !== ($data->region ?? null)) {
-            $value_1 = $data->region;
-            if (is_null($data->region)) {
+        if (array_key_exists('region', get_object_vars($data))) {
+            if (null !== $data->region) {
                 $value_1 = $data->region;
-            } elseif ($data->region instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\RefShippingRulesRegion || is_string($data->region)) {
-                $value_1 = $data->region instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\RefShippingRulesRegion ? $data->region->value : $data->region;
+                if (is_null($data->region)) {
+                    $value_1 = $data->region;
+                } elseif ($data->region instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\RefShippingRulesRegion || is_string($data->region)) {
+                    $value_1 = $data->region instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\RefShippingRulesRegion ? $data->region->value : $data->region;
+                }
+                $dataArray['region'] = $value_1;
+            } else {
+                $dataArray['region'] = null;
             }
-            $dataArray['region'] = $value_1;
         }
         if (null !== ($data->type ?? null)) {
             $dataArray['type'] = $data->type instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApiPrivate\Model\RefShippingRulesType ? $data->type->value : $data->type;

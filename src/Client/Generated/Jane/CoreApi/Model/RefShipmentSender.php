@@ -53,7 +53,7 @@ class RefShipmentSender
      */
     public string $phone;
     /**
-     * @var mixed|null
+     * @var string|null
      */
     public $email;
 }

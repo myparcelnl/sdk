@@ -31,10 +31,10 @@ class OrderShipmentsCommandNormalizer implements DenormalizerInterface, Normaliz
         if (null === $data || false === \is_array($data)) {
             return $object;
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('commandId', $data)) {
@@ -67,6 +67,7 @@ class OrderShipmentsCommandNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (null !== ($data->commandId ?? null)) {
             $dataArray['commandId'] = $data->commandId;
         }
@@ -77,11 +78,11 @@ class OrderShipmentsCommandNormalizer implements DenormalizerInterface, Normaliz
             $dataArray['type'] = $data->type;
         }
         if (null !== ($data->order ?? null)) {
-            $normalized = $this->normalizer->normalize($data->order, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->order, 'json', $ownValidationContext);
             $dataArray['order'] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized) : $normalized;
         }
         if (null !== ($data->shipment ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->shipment, 'json', $context);
+            $normalized_1 = $this->normalizer->normalize($data->shipment, 'json', $ownValidationContext);
             $dataArray['shipment'] = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {

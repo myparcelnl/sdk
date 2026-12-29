@@ -13,9 +13,9 @@ class ShipmentDefsCarrierTrackTraceEvent
      */
     public ShipmentDefsShipmentStatus|int|null $status;
     /**
-     * @var string|null
+     * @var ShipmentDefsMainStatus|string|null
      */
-    public ?string $main;
+    public ShipmentDefsMainStatus|string|null $main;
     /**
      * @var string
      */

@@ -95,9 +95,10 @@ final class TokenRefreshHttpClient implements HttpClientInterface
      */
     private function hasDpopScope(array $options): bool
     {
-        $scopes = (array) ($options['extra'][AuthenticationRegistry::SCOPES_OPTION] ?? []);
+        // A list of alternatives, each with the scopes that it needs.
+        $alternatives = $options['extra'][AuthenticationRegistry::SCOPES_OPTION] ?? [];
 
-        return in_array(DpopAuthentication::SCOPE, $scopes, true);
+        return in_array(DpopAuthentication::SCOPE, array_merge(...$alternatives), true);
     }
 
     /**

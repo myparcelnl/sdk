@@ -29,12 +29,15 @@ class PhysicalPropertiesNormalizer implements DenormalizerInterface, NormalizerI
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\PhysicalProperties();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\PhysicalProperties::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('height', $data)) {
@@ -63,20 +66,21 @@ class PhysicalPropertiesNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('height', get_object_vars($data))) {
-            $normalized = $data->height === null ? null : $this->normalizer->normalize($data->height, 'json', $context);
+            $normalized = $data->height === null ? null : $this->normalizer->normalize($data->height, 'json', $ownValidationContext);
             $dataArray['height'] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('length', get_object_vars($data))) {
-            $normalized_1 = $data->length === null ? null : $this->normalizer->normalize($data->length, 'json', $context);
+            $normalized_1 = $data->length === null ? null : $this->normalizer->normalize($data->length, 'json', $ownValidationContext);
             $dataArray['length'] = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('weight', get_object_vars($data))) {
-            $normalized_2 = $data->weight === null ? null : $this->normalizer->normalize($data->weight, 'json', $context);
+            $normalized_2 = $data->weight === null ? null : $this->normalizer->normalize($data->weight, 'json', $ownValidationContext);
             $dataArray['weight'] = \is_iterable($normalized_2) ? new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         if (array_key_exists('width', get_object_vars($data))) {
-            $normalized_3 = $data->width === null ? null : $this->normalizer->normalize($data->width, 'json', $context);
+            $normalized_3 = $data->width === null ? null : $this->normalizer->normalize($data->width, 'json', $ownValidationContext);
             $dataArray['width'] = \is_iterable($normalized_3) ? new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {
@@ -85,7 +89,7 @@ class PhysicalPropertiesNormalizer implements DenormalizerInterface, NormalizerI
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Validator\PhysicalPropertiesConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Validator\PhysicalPropertiesConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Validator\PhysicalPropertiesConstraint()));
         }
         return $dataArray;
     }

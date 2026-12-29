@@ -14,6 +14,8 @@ class ShipmentRequestSender implements AdditionalPropertiesInterface
      */
     public Address $address;
     /**
+     * A contact.
+     *
      * @var ContactBusiness|ContactPrivate
      */
     public $contact;

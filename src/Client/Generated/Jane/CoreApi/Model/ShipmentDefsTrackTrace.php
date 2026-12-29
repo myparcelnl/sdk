@@ -92,15 +92,15 @@ class ShipmentDefsTrackTrace
      */
     public array $history;
     /**
-     * @var string|null
+     * @var ShipmentDefsDeliveryMomentPropertiesType|string|null
      */
-    public ?string $deliveryMomentType;
+    public ShipmentDefsDeliveryMomentPropertiesType|string|null $deliveryMomentType;
     /**
      * @var ShipmentDefsDeliveryMomentPropertiesTimeFrame|null
      */
     public ?ShipmentDefsDeliveryMomentPropertiesTimeFrame $deliveryMoment;
     /**
-     * @var mixed|null
+     * @var null|string|ShipmentDefsTrackTraceProofOfDeliveryAnyOf2
      */
     public $signature;
     /**

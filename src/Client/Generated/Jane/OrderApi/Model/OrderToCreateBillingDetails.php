@@ -8,11 +8,13 @@ class OrderToCreateBillingDetails implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var OrderToCreateBillingDetailsAddress
+     * A physical address.
+     *
+     * @var Address
      */
-    public OrderToCreateBillingDetailsAddress $address;
+    public Address $address;
     /**
-     * The billing contact of an order.
+     * A contact.
      *
      * @var ContactBusiness|ContactPrivate
      */

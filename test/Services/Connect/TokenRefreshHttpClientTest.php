@@ -30,7 +30,7 @@ final class TokenRefreshHttpClientTest extends ConnectServiceTestCase
     /**
      * The generated client marks a request of a secured operation in this way.
      */
-    private const DPOP_SCOPE = ['extra' => [AuthenticationRegistry::SCOPES_OPTION => ['dpop']]];
+    private const DPOP_SCOPE = ['extra' => [AuthenticationRegistry::SCOPES_OPTION => [['dpop']]]];
 
     /**
      * What went to the e-commerce host, one entry per attempt.
@@ -116,7 +116,7 @@ final class TokenRefreshHttpClientTest extends ConnectServiceTestCase
         $response = $this->client([self::answer(401)])
             ->request('POST', self::HOST . '/commands', [
                 'body'  => '{}',
-                'extra' => [AuthenticationRegistry::SCOPES_OPTION => ['myparcelSignature']],
+                'extra' => [AuthenticationRegistry::SCOPES_OPTION => [['myparcelSignature']]],
             ]);
 
         self::assertSame(401, $response->getStatusCode());

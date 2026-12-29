@@ -8,7 +8,7 @@ class CustomsDeclarationResponseTotalWeight implements AdditionalPropertiesInter
 {
     use AdditionalAndPatternProperties;
     /**
-     * The total weight of all items declared within this customs declaration.
+     * The unit of weight.
      *
      * @var CustomsDeclarationResponseTotalWeightUnit|string
      */

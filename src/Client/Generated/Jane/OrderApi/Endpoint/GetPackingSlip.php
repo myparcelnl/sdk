@@ -6,21 +6,19 @@ class GetPackingSlip extends \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runt
 {
     protected $accept;
     /**
+     * Generate packing slips for 1 or more orders.
+     *
      * Get packing slips for one or more orders. When packageId is provided, exactly one orderId must be supplied and the packageIds must belong to that order.
      * @param array{
      *    "shipmentLabelsLayout"?: string, //How shipment labels are included alongside the packing slips in the resulting PDF. `INTERLEAVED` outputs each packing slip immediately followed by its shipment label. When the parameter is omitted, no shipment labels are included and only packing slips are rendered.
      *    "orderId": array, //The orderId of the order to include in the packing slips. A maximum of 50 orders can be included in the request. When packageId is provided, exactly one orderId is allowed.
      *    "packageId"?: array, //The packageId of the package to include in the packing slips. The packageIds must belong to the single orderId in the request and a maximum of 20 packageIds can be included.
      * } $queryParameters
-     * @param array{
-     *    "Accept": string, //Use `application/pdf` to download the packing slip. Use `application/pdf+print; printer-group-id=<uuid>` to send the packing slip directly to a printer group.
-     * } $headerParameters
-     * @param array $accept Accept content header application/pdf|application/json
+     * @param array $accept Accept content header application/pdf|application/problem+json|application/json
      */
-    public function __construct(array $queryParameters, array $headerParameters, array $accept = [])
+    public function __construct(array $queryParameters, array $accept = [])
     {
         $this->queryParameters = $queryParameters;
-        $this->headerParameters = $headerParameters;
         $this->accept = $accept;
     }
     use \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runtime\Client\EndpointTrait;
@@ -39,7 +37,7 @@ class GetPackingSlip extends \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runt
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/pdf', 'application/json']];
+            return ['Accept' => 'application/pdf, application/problem+json, application/json'];
         }
         return $this->accept;
     }
@@ -54,15 +52,6 @@ class GetPackingSlip extends \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runt
         $optionsResolver->addAllowedTypes('packageId', ['array']);
         return $optionsResolver;
     }
-    protected function getHeadersOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
-    {
-        $optionsResolver = parent::getHeadersOptionsResolver();
-        $optionsResolver->setDefined(['Accept']);
-        $optionsResolver->setRequired(['Accept']);
-        $optionsResolver->setDefaults([]);
-        $optionsResolver->addAllowedTypes('Accept', ['string']);
-        return $optionsResolver;
-    }
     protected function getQueryStyles(): array
     {
         return ['orderId' => ['style' => 'form', 'explode' => true], 'packageId' => ['style' => 'form', 'explode' => true]];
@@ -71,6 +60,9 @@ class GetPackingSlip extends \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runt
      * {@inheritdoc}
      *
      * @throws \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\GetPackingSlipBadRequestException
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\GetPackingSlipUnauthorizedException
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\GetPackingSlipNotFoundException
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\GetPackingSlipInternalServerErrorException
      * @throws \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\BadResponseException
      *
      * @return string|null
@@ -85,14 +77,36 @@ class GetPackingSlip extends \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Runt
         if (204 === $status) {
             return null;
         }
-        if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\GetPackingSlipBadRequestException($serializer->deserialize($body, 'MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ProblemDetailsInvalidRequestSyntax', 'json'), $response);
+        if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/problem+json') !== false)) {
+            try {
+                $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+                if (is_object($decodedBody)) {
+                    switch ($decodedBody->type ?? null) {
+                        case 'urn:problem:client':
+                            throw new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\GetPackingSlipBadRequestException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ProblemDetailsClient', 'json'), $response);
+                        case 'urn:problem:invalid-request-syntax':
+                            throw new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\GetPackingSlipBadRequestException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ProblemDetailsInvalidRequestSyntax', 'json'), $response);
+                    }
+                }
+                throw new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\GetPackingSlipBadRequestException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ProblemDetailsClient', 'json'), $response);
+            } catch (\JsonException $jsonException) {
+                throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+            }
+        }
+        if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\GetPackingSlipUnauthorizedException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\UnauthorizedResponse', 'json'), $response);
+        }
+        if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/problem+json') !== false)) {
+            throw new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\GetPackingSlipNotFoundException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ProblemDetailsNotFound', 'json'), $response);
+        }
+        if ($contentType !== null && (500 === $status && stripos(strtolower($contentType), 'application/problem+json') !== false)) {
+            throw new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\GetPackingSlipInternalServerErrorException($this->deserializeResponse($serializer, $body, 'MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Model\ProblemDetailsInternalServerError', 'json'), $response);
         }
         throw new \MyParcelNL\Sdk\Client\Generated\Jane\OrderApi\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['apiKey', 'jwt'];
+        return [['apiKey'], ['jwt']];
     }
     public function getFetchMode(): string
     {

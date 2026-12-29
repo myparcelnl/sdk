@@ -29,12 +29,15 @@ class AccountDefsContactNormalizer implements DenormalizerInterface, NormalizerI
     {
         $object = new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\AccountDefsContact();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\AccountDefsContact::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('id', $data)) {
@@ -188,41 +191,57 @@ class AccountDefsContactNormalizer implements DenormalizerInterface, NormalizerI
             }
             $dataArray['first_name'] = $value_2;
         }
-        if (null !== ($data->lastName ?? null)) {
-            $value_3 = $data->lastName;
-            if (is_null($data->lastName)) {
+        if (array_key_exists('lastName', get_object_vars($data))) {
+            if (null !== $data->lastName) {
                 $value_3 = $data->lastName;
-            } elseif (is_string($data->lastName)) {
-                $value_3 = $data->lastName;
+                if (is_null($data->lastName)) {
+                    $value_3 = $data->lastName;
+                } elseif (is_string($data->lastName)) {
+                    $value_3 = $data->lastName;
+                }
+                $dataArray['last_name'] = $value_3;
+            } else {
+                $dataArray['last_name'] = null;
             }
-            $dataArray['last_name'] = $value_3;
         }
-        if (null !== ($data->email ?? null)) {
-            $value_4 = $data->email;
-            if (is_null($data->email)) {
+        if (array_key_exists('email', get_object_vars($data))) {
+            if (null !== $data->email) {
                 $value_4 = $data->email;
-            } elseif (is_string($data->email)) {
-                $value_4 = $data->email;
+                if (is_null($data->email)) {
+                    $value_4 = $data->email;
+                } elseif (is_string($data->email)) {
+                    $value_4 = $data->email;
+                }
+                $dataArray['email'] = $value_4;
+            } else {
+                $dataArray['email'] = null;
             }
-            $dataArray['email'] = $value_4;
         }
-        if (null !== ($data->phone ?? null)) {
-            $value_5 = $data->phone;
-            if (is_null($data->phone)) {
+        if (array_key_exists('phone', get_object_vars($data))) {
+            if (null !== $data->phone) {
                 $value_5 = $data->phone;
-            } elseif (is_string($data->phone)) {
-                $value_5 = $data->phone;
+                if (is_null($data->phone)) {
+                    $value_5 = $data->phone;
+                } elseif (is_string($data->phone)) {
+                    $value_5 = $data->phone;
+                }
+                $dataArray['phone'] = $value_5;
+            } else {
+                $dataArray['phone'] = null;
             }
-            $dataArray['phone'] = $value_5;
         }
-        if (null !== ($data->company ?? null)) {
-            $value_6 = $data->company;
-            if (is_null($data->company)) {
+        if (array_key_exists('company', get_object_vars($data))) {
+            if (null !== $data->company) {
                 $value_6 = $data->company;
-            } elseif (is_string($data->company)) {
-                $value_6 = $data->company;
+                if (is_null($data->company)) {
+                    $value_6 = $data->company;
+                } elseif (is_string($data->company)) {
+                    $value_6 = $data->company;
+                }
+                $dataArray['company'] = $value_6;
+            } else {
+                $dataArray['company'] = null;
             }
-            $dataArray['company'] = $value_6;
         }
         if (null !== ($data->street ?? null)) {
             $dataArray['street'] = $data->street;
@@ -264,7 +283,7 @@ class AccountDefsContactNormalizer implements DenormalizerInterface, NormalizerI
             $dataArray['box_number'] = $value_8;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\AccountDefsContactConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\AccountDefsContactConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\AccountDefsContactConstraint()));
         }
         return $dataArray;
     }

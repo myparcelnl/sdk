@@ -31,10 +31,10 @@ class ShipmentDefsShipmentSecondaryShipmentsItemNormalizer implements Denormaliz
         if (null === $data || false === \is_array($data)) {
             return $object;
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('delayed', $data) && \is_int($data['delayed'])) {
@@ -65,28 +65,28 @@ class ShipmentDefsShipmentSecondaryShipmentsItemNormalizer implements Denormaliz
             $object->shopId = $data['shop_id'];
         }
         if (\array_key_exists('shipment_type', $data)) {
-            $object->shipmentType = $data['shipment_type'];
+            $object->shipmentType = is_int($data['shipment_type']) ? \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentType::tryFrom($data['shipment_type']) ?? $data['shipment_type'] : $data['shipment_type'];
         }
         if (\array_key_exists('recipient', $data)) {
             $object->recipient = $this->denormalizer->denormalize($data['recipient'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsShipmentPropertiesRecipient::class, 'json', $context);
         }
         if (\array_key_exists('sender', $data)) {
-            $object->sender = $data['sender'];
+            $object->sender = $this->denormalizer->denormalize($data['sender'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsShipmentSender::class, 'json', $context);
         }
         if (\array_key_exists('status', $data)) {
-            $object->status = $data['status'];
+            $object->status = is_int($data['status']) ? \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsShipmentStatus::tryFrom($data['status']) ?? $data['status'] : $data['status'];
         }
         if (\array_key_exists('options', $data)) {
             $object->options = $this->denormalizer->denormalize($data['options'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsShipmentPropertiesOptions::class, 'json', $context);
         }
         if (\array_key_exists('general_settings', $data) && $data['general_settings'] !== null) {
-            $object->generalSettings = $data['general_settings'];
+            $object->generalSettings = $this->denormalizer->denormalize($data['general_settings'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentGeneralSettings::class, 'json', $context);
         }
         elseif (\array_key_exists('general_settings', $data)) {
             $object->generalSettings = null;
         }
         if (\array_key_exists('pickup', $data) && $data['pickup'] !== null) {
-            $object->pickup = $data['pickup'];
+            $object->pickup = $this->denormalizer->denormalize($data['pickup'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsShipmentPickup::class, 'json', $context);
         }
         elseif (\array_key_exists('pickup', $data)) {
             $object->pickup = null;
@@ -104,7 +104,7 @@ class ShipmentDefsShipmentSecondaryShipmentsItemNormalizer implements Denormaliz
             $object->customsDeclaration = null;
         }
         if (\array_key_exists('physical_properties', $data) && $data['physical_properties'] !== null) {
-            $object->physicalProperties = $data['physical_properties'];
+            $object->physicalProperties = $this->denormalizer->denormalize($data['physical_properties'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsShipmentPhysicalProperties::class, 'json', $context);
         }
         elseif (\array_key_exists('physical_properties', $data)) {
             $object->physicalProperties = null;
@@ -124,16 +124,16 @@ class ShipmentDefsShipmentSecondaryShipmentsItemNormalizer implements Denormaliz
             $object->referenceIdentifier = null;
         }
         if (\array_key_exists('transaction_status', $data)) {
-            $object->transactionStatus = $data['transaction_status'];
+            $object->transactionStatus = is_string($data['transaction_status']) ? \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentTransactionStatus::tryFrom($data['transaction_status']) ?? $data['transaction_status'] : $data['transaction_status'];
         }
         if (\array_key_exists('drop_off_point', $data)) {
-            $object->dropOffPoint = $this->denormalizer->denormalize($data['drop_off_point'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsShipmentPickup::class, 'json', $context);
+            $object->dropOffPoint = $this->denormalizer->denormalize($data['drop_off_point'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsShipmentDropOffPoint::class, 'json', $context);
         }
         if (\array_key_exists('hidden', $data)) {
-            $object->hidden = $data['hidden'];
+            $object->hidden = is_int($data['hidden']) ? \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefTypesIntBoolean::tryFrom($data['hidden']) ?? $data['hidden'] : $data['hidden'];
         }
         if (\array_key_exists('price', $data)) {
-            $object->price = $data['price'];
+            $object->price = $this->denormalizer->denormalize($data['price'], \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefTypesMoneyNullableAmount::class, 'json', $context);
         }
         if (\array_key_exists('barcode', $data)) {
             $object->barcode = $data['barcode'];
@@ -172,13 +172,13 @@ class ShipmentDefsShipmentSecondaryShipmentsItemNormalizer implements Denormaliz
             $object->externalProviderId = null;
         }
         if (\array_key_exists('payment_status', $data)) {
-            $object->paymentStatus = $data['payment_status'];
+            $object->paymentStatus = is_string($data['payment_status']) ? \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsShipmentPaymentStatus::tryFrom($data['payment_status']) ?? $data['payment_status'] : $data['payment_status'];
         }
         if (\array_key_exists('carrier_id', $data)) {
-            $object->carrierId = $data['carrier_id'];
+            $object->carrierId = is_int($data['carrier_id']) ? \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefTypesCarrier::tryFrom($data['carrier_id']) ?? $data['carrier_id'] : $data['carrier_id'];
         }
         if (\array_key_exists('platform_id', $data)) {
-            $object->platformId = $data['platform_id'];
+            $object->platformId = is_int($data['platform_id']) ? \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\AccountDefsPlatformId::tryFrom($data['platform_id']) ?? $data['platform_id'] : $data['platform_id'];
         }
         if (\array_key_exists('origin', $data) && $data['origin'] !== null) {
             $value_6 = $data['origin'];
@@ -352,13 +352,25 @@ class ShipmentDefsShipmentSecondaryShipmentsItemNormalizer implements Denormaliz
             $object->modified = $data['modified'];
         }
         if (\array_key_exists('created_by', $data) && $data['created_by'] !== null) {
-            $object->createdBy = $data['created_by'];
+            $value_20 = $data['created_by'];
+            if (is_null($data['created_by'])) {
+                $value_20 = $data['created_by'];
+            } elseif (is_int($data['created_by'])) {
+                $value_20 = $data['created_by'];
+            }
+            $object->createdBy = $value_20;
         }
         elseif (\array_key_exists('created_by', $data)) {
             $object->createdBy = null;
         }
         if (\array_key_exists('modified_by', $data) && $data['modified_by'] !== null) {
-            $object->modifiedBy = $data['modified_by'];
+            $value_21 = $data['modified_by'];
+            if (is_null($data['modified_by'])) {
+                $value_21 = $data['modified_by'];
+            } elseif (is_int($data['modified_by'])) {
+                $value_21 = $data['modified_by'];
+            }
+            $object->modifiedBy = $value_21;
         }
         elseif (\array_key_exists('modified_by', $data)) {
             $object->modifiedBy = null;
@@ -368,17 +380,23 @@ class ShipmentDefsShipmentSecondaryShipmentsItemNormalizer implements Denormaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (null !== ($data->id ?? null)) {
             $dataArray['id'] = $data->id;
         }
-        if (null !== ($data->parentId ?? null)) {
-            $value = $data->parentId;
-            if (is_null($data->parentId)) {
+        if (array_key_exists('parentId', get_object_vars($data))) {
+            if (null !== $data->parentId) {
                 $value = $data->parentId;
-            } elseif (is_int($data->parentId)) {
-                $value = $data->parentId;
+                if (is_null($data->parentId)) {
+                    $value = $data->parentId;
+                } elseif (is_int($data->parentId)) {
+                    $value = $data->parentId;
+                }
+                $dataArray['parent_id'] = $value;
+            } else {
+                $dataArray['parent_id'] = null;
             }
-            $dataArray['parent_id'] = $value;
         }
         if (null !== ($data->accountId ?? null)) {
             $dataArray['account_id'] = $data->accountId;
@@ -387,40 +405,60 @@ class ShipmentDefsShipmentSecondaryShipmentsItemNormalizer implements Denormaliz
             $dataArray['shop_id'] = $data->shopId;
         }
         if (null !== ($data->shipmentType ?? null)) {
-            $dataArray['shipment_type'] = $data->shipmentType;
+            $dataArray['shipment_type'] = $data->shipmentType instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentType ? $data->shipmentType->value : $data->shipmentType;
         }
         if (null !== ($data->recipient ?? null)) {
-            $normalized = $this->normalizer->normalize($data->recipient, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->recipient, 'json', $ownValidationContext);
             $dataArray['recipient'] = \is_iterable($normalized) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized) : $normalized;
         }
         if (null !== ($data->sender ?? null)) {
-            $dataArray['sender'] = $data->sender;
+            $normalized_1 = $this->normalizer->normalize($data->sender, 'json', $ownValidationContext);
+            $dataArray['sender'] = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (null !== ($data->status ?? null)) {
-            $dataArray['status'] = $data->status;
+            $dataArray['status'] = $data->status instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsShipmentStatus ? $data->status->value : $data->status;
         }
         if (null !== ($data->options ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->options, 'json', $context);
-            $dataArray['options'] = \is_iterable($normalized_1) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_1) : $normalized_1;
+            $normalized_2 = $this->normalizer->normalize($data->options, 'json', $ownValidationContext);
+            $dataArray['options'] = \is_iterable($normalized_2) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        if (null !== ($data->generalSettings ?? null)) {
-            $dataArray['general_settings'] = $data->generalSettings;
-        }
-        if (null !== ($data->pickup ?? null)) {
-            $dataArray['pickup'] = $data->pickup;
-        }
-        if (null !== ($data->customsDeclaration ?? null)) {
-            $value_1 = $data->customsDeclaration;
-            if (is_null($data->customsDeclaration)) {
-                $value_1 = $data->customsDeclaration;
-            } elseif (is_object($data->customsDeclaration)) {
-                $normalized_2 = $this->normalizer->normalize($data->customsDeclaration, 'json', $context);
-                $value_1 = \is_iterable($normalized_2) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_2) : $normalized_2;
+        if (array_key_exists('generalSettings', get_object_vars($data))) {
+            if (null !== $data->generalSettings) {
+                $normalized_3 = $this->normalizer->normalize($data->generalSettings, 'json', $ownValidationContext);
+                $dataArray['general_settings'] = \is_iterable($normalized_3) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_3) : $normalized_3;
+            } else {
+                $dataArray['general_settings'] = null;
             }
-            $dataArray['customs_declaration'] = $value_1;
         }
-        if (null !== ($data->physicalProperties ?? null)) {
-            $dataArray['physical_properties'] = $data->physicalProperties;
+        if (array_key_exists('pickup', get_object_vars($data))) {
+            if (null !== $data->pickup) {
+                $normalized_4 = $this->normalizer->normalize($data->pickup, 'json', $ownValidationContext);
+                $dataArray['pickup'] = \is_iterable($normalized_4) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_4) : $normalized_4;
+            } else {
+                $dataArray['pickup'] = null;
+            }
+        }
+        if (array_key_exists('customsDeclaration', get_object_vars($data))) {
+            if (null !== $data->customsDeclaration) {
+                $value_1 = $data->customsDeclaration;
+                if (is_null($data->customsDeclaration)) {
+                    $value_1 = $data->customsDeclaration;
+                } elseif (is_object($data->customsDeclaration)) {
+                    $normalized_5 = $this->normalizer->normalize($data->customsDeclaration, 'json', $ownValidationContext);
+                    $value_1 = \is_iterable($normalized_5) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_5) : $normalized_5;
+                }
+                $dataArray['customs_declaration'] = $value_1;
+            } else {
+                $dataArray['customs_declaration'] = null;
+            }
+        }
+        if (array_key_exists('physicalProperties', get_object_vars($data))) {
+            if (null !== $data->physicalProperties) {
+                $normalized_6 = $this->normalizer->normalize($data->physicalProperties, 'json', $ownValidationContext);
+                $dataArray['physical_properties'] = \is_iterable($normalized_6) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_6) : $normalized_6;
+            } else {
+                $dataArray['physical_properties'] = null;
+            }
         }
         if (null !== ($data->referenceIdentifier ?? null)) {
             $value_2 = $data->referenceIdentifier;
@@ -434,17 +472,18 @@ class ShipmentDefsShipmentSecondaryShipmentsItemNormalizer implements Denormaliz
             $dataArray['reference_identifier'] = $value_2;
         }
         if (null !== ($data->transactionStatus ?? null)) {
-            $dataArray['transaction_status'] = $data->transactionStatus;
+            $dataArray['transaction_status'] = $data->transactionStatus instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShipmentTransactionStatus ? $data->transactionStatus->value : $data->transactionStatus;
         }
         if (null !== ($data->dropOffPoint ?? null)) {
-            $normalized_3 = $this->normalizer->normalize($data->dropOffPoint, 'json', $context);
-            $dataArray['drop_off_point'] = \is_iterable($normalized_3) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_3) : $normalized_3;
+            $normalized_7 = $this->normalizer->normalize($data->dropOffPoint, 'json', $ownValidationContext);
+            $dataArray['drop_off_point'] = \is_iterable($normalized_7) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_7) : $normalized_7;
         }
         if (null !== ($data->hidden ?? null)) {
-            $dataArray['hidden'] = $data->hidden;
+            $dataArray['hidden'] = $data->hidden instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefTypesIntBoolean ? $data->hidden->value : $data->hidden;
         }
         if (null !== ($data->price ?? null)) {
-            $dataArray['price'] = $data->price;
+            $normalized_8 = $this->normalizer->normalize($data->price, 'json', $ownValidationContext);
+            $dataArray['price'] = \is_iterable($normalized_8) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_8) : $normalized_8;
         }
         if (null !== ($data->barcode ?? null)) {
             $dataArray['barcode'] = $data->barcode;
@@ -458,50 +497,66 @@ class ShipmentDefsShipmentSecondaryShipmentsItemNormalizer implements Denormaliz
             }
             $dataArray['region'] = $value_3;
         }
-        if (null !== ($data->externalProvider ?? null)) {
-            $value_4 = $data->externalProvider;
-            if (is_null($data->externalProvider)) {
+        if (array_key_exists('externalProvider', get_object_vars($data))) {
+            if (null !== $data->externalProvider) {
                 $value_4 = $data->externalProvider;
-            } elseif ($data->externalProvider instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsExternalProviderPropertiesDisplayName || is_string($data->externalProvider)) {
-                $value_4 = $data->externalProvider instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsExternalProviderPropertiesDisplayName ? $data->externalProvider->value : $data->externalProvider;
+                if (is_null($data->externalProvider)) {
+                    $value_4 = $data->externalProvider;
+                } elseif ($data->externalProvider instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsExternalProviderPropertiesDisplayName || is_string($data->externalProvider)) {
+                    $value_4 = $data->externalProvider instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsExternalProviderPropertiesDisplayName ? $data->externalProvider->value : $data->externalProvider;
+                }
+                $dataArray['external_provider'] = $value_4;
+            } else {
+                $dataArray['external_provider'] = null;
             }
-            $dataArray['external_provider'] = $value_4;
         }
-        if (null !== ($data->externalProviderId ?? null)) {
-            $value_5 = $data->externalProviderId;
-            if (is_null($data->externalProviderId)) {
+        if (array_key_exists('externalProviderId', get_object_vars($data))) {
+            if (null !== $data->externalProviderId) {
                 $value_5 = $data->externalProviderId;
-            } elseif (is_int($data->externalProviderId)) {
-                $value_5 = $data->externalProviderId;
+                if (is_null($data->externalProviderId)) {
+                    $value_5 = $data->externalProviderId;
+                } elseif (is_int($data->externalProviderId)) {
+                    $value_5 = $data->externalProviderId;
+                }
+                $dataArray['external_provider_id'] = $value_5;
+            } else {
+                $dataArray['external_provider_id'] = null;
             }
-            $dataArray['external_provider_id'] = $value_5;
         }
         if (null !== ($data->paymentStatus ?? null)) {
-            $dataArray['payment_status'] = $data->paymentStatus;
+            $dataArray['payment_status'] = $data->paymentStatus instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentDefsShipmentPaymentStatus ? $data->paymentStatus->value : $data->paymentStatus;
         }
         if (null !== ($data->carrierId ?? null)) {
-            $dataArray['carrier_id'] = $data->carrierId;
+            $dataArray['carrier_id'] = $data->carrierId instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefTypesCarrier ? $data->carrierId->value : $data->carrierId;
         }
         if (null !== ($data->platformId ?? null)) {
-            $dataArray['platform_id'] = $data->platformId;
+            $dataArray['platform_id'] = $data->platformId instanceof \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\AccountDefsPlatformId ? $data->platformId->value : $data->platformId;
         }
-        if (null !== ($data->origin ?? null)) {
-            $value_6 = $data->origin;
-            if (is_null($data->origin)) {
+        if (array_key_exists('origin', get_object_vars($data))) {
+            if (null !== $data->origin) {
                 $value_6 = $data->origin;
-            } elseif (is_string($data->origin)) {
-                $value_6 = $data->origin;
+                if (is_null($data->origin)) {
+                    $value_6 = $data->origin;
+                } elseif (is_string($data->origin)) {
+                    $value_6 = $data->origin;
+                }
+                $dataArray['origin'] = $value_6;
+            } else {
+                $dataArray['origin'] = null;
             }
-            $dataArray['origin'] = $value_6;
         }
-        if (null !== ($data->userAgent ?? null)) {
-            $value_7 = $data->userAgent;
-            if (is_null($data->userAgent)) {
+        if (array_key_exists('userAgent', get_object_vars($data))) {
+            if (null !== $data->userAgent) {
                 $value_7 = $data->userAgent;
-            } elseif (is_string($data->userAgent)) {
-                $value_7 = $data->userAgent;
+                if (is_null($data->userAgent)) {
+                    $value_7 = $data->userAgent;
+                } elseif (is_string($data->userAgent)) {
+                    $value_7 = $data->userAgent;
+                }
+                $dataArray['user_agent'] = $value_7;
+            } else {
+                $dataArray['user_agent'] = null;
             }
-            $dataArray['user_agent'] = $value_7;
         }
         if (array_key_exists('secondaryShipments', get_object_vars($data))) {
             $values = null;
@@ -513,33 +568,45 @@ class ShipmentDefsShipmentSecondaryShipmentsItemNormalizer implements Denormaliz
             }
             $dataArray['secondary_shipments'] = $values;
         }
-        if (null !== ($data->collectionContact ?? null)) {
-            $value_9 = $data->collectionContact;
-            if (is_null($data->collectionContact)) {
+        if (array_key_exists('collectionContact', get_object_vars($data))) {
+            if (null !== $data->collectionContact) {
                 $value_9 = $data->collectionContact;
-            } elseif (is_object($data->collectionContact)) {
-                $normalized_4 = $this->normalizer->normalize($data->collectionContact, 'json', $context);
-                $value_9 = \is_iterable($normalized_4) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_4) : $normalized_4;
+                if (is_null($data->collectionContact)) {
+                    $value_9 = $data->collectionContact;
+                } elseif (is_object($data->collectionContact)) {
+                    $normalized_9 = $this->normalizer->normalize($data->collectionContact, 'json', $ownValidationContext);
+                    $value_9 = \is_iterable($normalized_9) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_9) : $normalized_9;
+                }
+                $dataArray['collection_contact'] = $value_9;
+            } else {
+                $dataArray['collection_contact'] = null;
             }
-            $dataArray['collection_contact'] = $value_9;
         }
-        if (null !== ($data->multiColloMainShipmentId ?? null)) {
-            $value_10 = $data->multiColloMainShipmentId;
-            if (is_null($data->multiColloMainShipmentId)) {
+        if (array_key_exists('multiColloMainShipmentId', get_object_vars($data))) {
+            if (null !== $data->multiColloMainShipmentId) {
                 $value_10 = $data->multiColloMainShipmentId;
-            } elseif (is_int($data->multiColloMainShipmentId)) {
-                $value_10 = $data->multiColloMainShipmentId;
+                if (is_null($data->multiColloMainShipmentId)) {
+                    $value_10 = $data->multiColloMainShipmentId;
+                } elseif (is_int($data->multiColloMainShipmentId)) {
+                    $value_10 = $data->multiColloMainShipmentId;
+                }
+                $dataArray['multi_collo_main_shipment_id'] = $value_10;
+            } else {
+                $dataArray['multi_collo_main_shipment_id'] = null;
             }
-            $dataArray['multi_collo_main_shipment_id'] = $value_10;
         }
-        if (null !== ($data->externalIdentifier ?? null)) {
-            $value_11 = $data->externalIdentifier;
-            if (is_null($data->externalIdentifier)) {
+        if (array_key_exists('externalIdentifier', get_object_vars($data))) {
+            if (null !== $data->externalIdentifier) {
                 $value_11 = $data->externalIdentifier;
-            } elseif (is_string($data->externalIdentifier)) {
-                $value_11 = $data->externalIdentifier;
+                if (is_null($data->externalIdentifier)) {
+                    $value_11 = $data->externalIdentifier;
+                } elseif (is_string($data->externalIdentifier)) {
+                    $value_11 = $data->externalIdentifier;
+                }
+                $dataArray['external_identifier'] = $value_11;
+            } else {
+                $dataArray['external_identifier'] = null;
             }
-            $dataArray['external_identifier'] = $value_11;
         }
         if (null !== ($data->delayed ?? null)) {
             $dataArray['delayed'] = $data->delayed;
@@ -565,14 +632,18 @@ class ShipmentDefsShipmentSecondaryShipmentsItemNormalizer implements Denormaliz
             }
             $dataArray['currency'] = $value_13;
         }
-        if (null !== ($data->contractId ?? null)) {
-            $value_14 = $data->contractId;
-            if (is_int($data->contractId)) {
+        if (array_key_exists('contractId', get_object_vars($data))) {
+            if (null !== $data->contractId) {
                 $value_14 = $data->contractId;
-            } elseif (is_null($data->contractId)) {
-                $value_14 = $data->contractId;
+                if (is_int($data->contractId)) {
+                    $value_14 = $data->contractId;
+                } elseif (is_null($data->contractId)) {
+                    $value_14 = $data->contractId;
+                }
+                $dataArray['contract_id'] = $value_14;
+            } else {
+                $dataArray['contract_id'] = null;
             }
-            $dataArray['contract_id'] = $value_14;
         }
         if (array_key_exists('linkConsumerPortal', get_object_vars($data))) {
             $value_15 = $data->linkConsumerPortal;
@@ -616,8 +687,8 @@ class ShipmentDefsShipmentSecondaryShipmentsItemNormalizer implements Denormaliz
             if (null !== $data->shippedItems) {
                 $values_2 = [];
                 foreach ($data->shippedItems as $value_19) {
-                    $normalized_5 = $value_19 === null ? null : $this->normalizer->normalize($value_19, 'json', $context);
-                    $values_2[] = \is_iterable($normalized_5) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_5) : $normalized_5;
+                    $normalized_10 = $value_19 === null ? null : $this->normalizer->normalize($value_19, 'json', $nestedContext);
+                    $values_2[] = \is_iterable($normalized_10) ? new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\JsonObject($normalized_10) : $normalized_10;
                 }
             }
             $dataArray['shipped_items'] = $values_2;
@@ -628,14 +699,34 @@ class ShipmentDefsShipmentSecondaryShipmentsItemNormalizer implements Denormaliz
         if (null !== ($data->modified ?? null)) {
             $dataArray['modified'] = $data->modified;
         }
-        if (null !== ($data->createdBy ?? null)) {
-            $dataArray['created_by'] = $data->createdBy;
+        if (array_key_exists('createdBy', get_object_vars($data))) {
+            if (null !== $data->createdBy) {
+                $value_20 = $data->createdBy;
+                if (is_null($data->createdBy)) {
+                    $value_20 = $data->createdBy;
+                } elseif (is_int($data->createdBy)) {
+                    $value_20 = $data->createdBy;
+                }
+                $dataArray['created_by'] = $value_20;
+            } else {
+                $dataArray['created_by'] = null;
+            }
         }
-        if (null !== ($data->modifiedBy ?? null)) {
-            $dataArray['modified_by'] = $data->modifiedBy;
+        if (array_key_exists('modifiedBy', get_object_vars($data))) {
+            if (null !== $data->modifiedBy) {
+                $value_21 = $data->modifiedBy;
+                if (is_null($data->modifiedBy)) {
+                    $value_21 = $data->modifiedBy;
+                } elseif (is_int($data->modifiedBy)) {
+                    $value_21 = $data->modifiedBy;
+                }
+                $dataArray['modified_by'] = $value_21;
+            } else {
+                $dataArray['modified_by'] = null;
+            }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsShipmentSecondaryShipmentsItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsShipmentSecondaryShipmentsItemConstraint::class, static fn() => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Validator\ShipmentDefsShipmentSecondaryShipmentsItemConstraint()));
         }
         return $dataArray;
     }
