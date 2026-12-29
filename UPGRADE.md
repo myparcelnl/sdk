@@ -9,7 +9,7 @@ The PHP upgrade brings along some additional breaking changes to the SDK itself.
 
 ### The Jane clients
 
-v12 generates the clients of the Core API, the private Core API, the IAM API, the Order API and the e-commerce API with [Jane](https://github.com/janephp/janephp) instead of OpenAPI Generator. The clients send their requests with the Symfony HTTP client. The SDK no longer requires `guzzlehttp/guzzle`, `psr/http-client` and `psr/http-message`: when your own code uses one of them, require it in your own `composer.json`. The rules in this table hold for every service, factory and model on a Jane client. The sections after it name only what differs from these rules.
+v12 generates the clients of the Core API, the private Core API, the IAM API, the address API, the Order API and the e-commerce API with [Jane](https://github.com/janephp/janephp) instead of OpenAPI Generator. The clients send their requests with the Symfony HTTP client. The SDK no longer requires `guzzlehttp/guzzle`, `psr/http-client` and `psr/http-message`: when your own code uses one of them, require it in your own `composer.json`. The rules in this table hold for every service, factory and model on a Jane client. The sections after it name only what differs from these rules.
 
 These services run on the Jane Core API client:
 

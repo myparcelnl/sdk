@@ -391,7 +391,7 @@ the API sent.
 ## Generated API clients
 
 [Jane](https://github.com/janephp/janephp) generates the clients of the Core API, the private Core API, the IAM API,
-the Order API and the e-commerce API from their OpenAPI specs into `src/Client/Generated/Jane/`. The
+the address API, the Order API and the e-commerce API from their OpenAPI specs into `src/Client/Generated/Jane/`. The
 configuration is in `.jane-openapi`. `composer generate:api` generates all of them again.
 
 The services wrap these clients. To call the API yourself, build a client with a factory and call the generated
@@ -426,7 +426,8 @@ $isPrepaid = in_array($shop->billing->billingMethod, [
 An API key belongs to one shop, so `shops` holds only that shop. `getShops()` gives a 401 when the account has more than one shop. `getAccountsByIds()` and `getShopsByIds()` take one ID or several, as a string such as `'1;2'`.
 
 `IamApiFactory::make()` builds the IAM client. The client of `CoreApiFactory::make()` also has the methods for the
-webhook endpoints, such as `getWebhookSubscriptions()`. `EcommerceApiFactory::make()` builds the e-commerce client for a connected shop. The SDK has no factory for the private Core API client and the Order API client. [UPGRADE.md](UPGRADE.md) lists the
+webhook endpoints, such as `getWebhookSubscriptions()`. `EcommerceApiFactory::make()` builds the e-commerce client for a connected shop.
+`AddressApiFactory::make()` builds the address API client: see [Search and validate addresses]. The SDK has no factory for the private Core API client and the Order API client. [UPGRADE.md](UPGRADE.md) lists the
 differences with the openapi-generator clients of v11.
 
 ## Legacy services
@@ -469,6 +470,7 @@ Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on contributing to 
 [Labels of many shipments]: https://developer.myparcel.com/guides/php-sdk-v12.html#labels-of-many-shipments
 [MyParcel Connect in the PHP SDK v12 guide]: https://developer.myparcel.com/guides/php-sdk-v12.html#myparcel-connect
 [Receiving commands]: https://developer.myparcel.com/guides/php-sdk-v12.html#receiving-commands
+[Search and validate addresses]: https://developer.myparcel.com/guides/php-sdk-v12.html#search-and-validate-addresses
 [RFC 9421]: https://www.rfc-editor.org/rfc/rfc9421
 [RFC 9530]: https://www.rfc-editor.org/rfc/rfc9530
 [PHP SDK documentation]: https://developer.myparcel.nl/documentation/50.php-sdk.html
