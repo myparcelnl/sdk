@@ -117,6 +117,9 @@ in this file do. PHP then checks each type, and the enums list the values.
 | `ApiKeyService` | Validate API key, get principal info |
 | `ConnectService` | Connect a shop with MyParcel Connect and keep its access token usable |
 
+For the labels of many shipments, the API can prepare the PDF in the background. Download it with `getPdfByHash()` of the
+client that `CoreApiFactory::make()` builds: see [Labels of many shipments].
+
 See [UPGRADE.md](UPGRADE.md) for detailed before/after examples per service.
 
 ## MyParcel Connect
@@ -463,6 +466,7 @@ developers directly on [Slack].
 Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on contributing to this repository.
 
 [Slack]: https://join.slack.com/t/myparcel-dev/shared_invite/enQtNDkyNTg3NzA1MjM4LTM0Y2IzNmZlY2NkOWFlNTIyODY5YjFmNGQyYzZjYmQzMzliNDBjYzBkOGMwYzA0ZDYzNmM1NzAzNDY1ZjEzOTM
+[Labels of many shipments]: https://developer.myparcel.com/guides/php-sdk-v12.html#labels-of-many-shipments
 [MyParcel Connect in the PHP SDK v12 guide]: https://developer.myparcel.com/guides/php-sdk-v12.html#myparcel-connect
 [Receiving commands]: https://developer.myparcel.com/guides/php-sdk-v12.html#receiving-commands
 [RFC 9421]: https://www.rfc-editor.org/rfc/rfc9421
