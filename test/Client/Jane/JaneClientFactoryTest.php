@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace MyParcelNL\Sdk\Test\Client\Jane;
 
+use MyParcelNL\Sdk\Client\Generated\Jane\AddressApi\Client as AddressApiClient;
 use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Client as CoreApiClient;
 use MyParcelNL\Sdk\Client\Generated\Jane\IamApi\Client as IamApiClient;
 use MyParcelNL\Sdk\Client\Jane\JaneClientFactory;
@@ -68,6 +69,24 @@ final class JaneClientFactoryTest extends TestCase
         $client->getWhoami();
 
         self::assertSame('https://iam.acceptance.myparcel.nl/whoami', $this->requests[0]['url']);
+        self::assertSame('Bearer ' . base64_encode('my-api-key'), $this->header('authorization'));
+        self::assertSame('MyParcelNL-SDK/12.0.0', $this->header('user-agent'));
+        self::assertSame('enabled', $this->header('x-dmp-test-feature'));
+    }
+
+    public function testSendsTheAddressRequestsWithTheApiKeyTheUserAgentAndTheHostOverride(): void
+    {
+        $client = JaneClientFactory::addressApi(
+            'my-api-key',
+            'https://address.api.acceptance.myparcel.nl',
+            'MyParcelNL-SDK/12.0.0',
+            ['x-dmp-test-feature' => 'enabled'],
+            $this->mockHttpClient('{"valid":true}')
+        );
+
+        $client->getValidate(queryParameters: ['countryCode' => 'NL']);
+
+        self::assertSame('https://address.api.acceptance.myparcel.nl/validate?countryCode=NL', $this->requests[0]['url']);
         self::assertSame('Bearer ' . base64_encode('my-api-key'), $this->header('authorization'));
         self::assertSame('MyParcelNL-SDK/12.0.0', $this->header('user-agent'));
         self::assertSame('enabled', $this->header('x-dmp-test-feature'));
@@ -145,8 +164,9 @@ final class JaneClientFactoryTest extends TestCase
     public static function provideGeneratedClients(): array
     {
         return [
-            'Core API' => [CoreApiClient::class, JaneClientFactory::CORE_API_HOST],
-            'IAM API'  => [IamApiClient::class, JaneClientFactory::IAM_API_HOST],
+            'Core API'    => [CoreApiClient::class, JaneClientFactory::CORE_API_HOST],
+            'IAM API'     => [IamApiClient::class, JaneClientFactory::IAM_API_HOST],
+            'address API' => [AddressApiClient::class, JaneClientFactory::ADDRESS_API_HOST],
         ];
     }
 }
