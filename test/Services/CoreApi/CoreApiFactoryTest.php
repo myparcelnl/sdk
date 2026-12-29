@@ -7,16 +7,12 @@ namespace MyParcelNL\Sdk\Test\Services\CoreApi;
 use InvalidArgumentException;
 use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Client;
 use MyParcelNL\Sdk\Services\CoreApi\CoreApiFactory;
+use MyParcelNL\Sdk\Test\Bootstrap\MocksHttpClient;
 use MyParcelNL\Sdk\Test\Bootstrap\TestCase;
-use Symfony\Component\HttpClient\MockHttpClient;
-use Symfony\Component\HttpClient\Response\MockResponse;
 
 class CoreApiFactoryTest extends TestCase
 {
-    /**
-     * @var array{url: string, headers: array<string, string[]>}|null
-     */
-    private ?array $request = null;
+    use MocksHttpClient;
 
     public function testMakeReturnsTheJaneClient(): void
     {
@@ -37,21 +33,21 @@ class CoreApiFactoryTest extends TestCase
             'https://api.example.com',
             'MyApp/1.0',
             ['x-dmp-no-tracking' => 'true'],
-            $this->mockHttpClient()
+            $this->mockHttpClient('', 204)
         )->deleteShipments(ids: '1');
 
-        $this->assertSame('https://api.example.com/shipments/1', $this->request['url']);
-        $this->assertSame(['Bearer ' . base64_encode('test-key')], $this->request['headers']['authorization']);
-        $this->assertSame(['MyApp/1.0'], $this->request['headers']['user-agent']);
-        $this->assertSame(['true'], $this->request['headers']['x-dmp-no-tracking']);
+        $this->assertSame('https://api.example.com/shipments/1', $this->requests[0]['url']);
+        $this->assertSame('Bearer ' . base64_encode('test-key'), $this->header('authorization'));
+        $this->assertSame('MyApp/1.0', $this->header('user-agent'));
+        $this->assertSame('true', $this->header('x-dmp-no-tracking'));
     }
 
     public function testMakeWithoutHeadersSendsNoFeatureFlags(): void
     {
-        CoreApiFactory::make('test-key', null, null, [], $this->mockHttpClient())->deleteShipments(ids: '1');
+        CoreApiFactory::make('test-key', null, null, [], $this->mockHttpClient('', 204))->deleteShipments(ids: '1');
 
-        $this->assertSame('https://api.myparcel.nl/shipments/1', $this->request['url']);
-        $this->assertArrayNotHasKey('x-dmp-no-tracking', $this->request['headers']);
+        $this->assertSame('https://api.myparcel.nl/shipments/1', $this->requests[0]['url']);
+        $this->assertNull($this->header('x-dmp-no-tracking'));
     }
 
     public function testMakeReadsTheApiKeyFromTheEnvironment(): void
@@ -60,34 +56,16 @@ class CoreApiFactoryTest extends TestCase
         putenv('API_KEY=env-key');
 
         try {
-            CoreApiFactory::make(null, null, null, [], $this->mockHttpClient())->deleteShipments(ids: '1');
+            CoreApiFactory::make(null, null, null, [], $this->mockHttpClient('', 204))->deleteShipments(ids: '1');
         } finally {
             putenv(false === $previous ? 'API_KEY' : 'API_KEY=' . $previous);
         }
 
-        $this->assertSame(['Bearer ' . base64_encode('env-key')], $this->request['headers']['authorization']);
+        $this->assertSame('Bearer ' . base64_encode('env-key'), $this->header('authorization'));
     }
 
     public function testDefaultHttpTimeoutConstant(): void
     {
         $this->assertSame(10, CoreApiFactory::DEFAULT_HTTP_TIMEOUT);
-    }
-
-    private function mockHttpClient(): MockHttpClient
-    {
-        return new MockHttpClient(function (string $method, string $url, array $options): MockResponse {
-            $headers = [];
-
-            foreach ($options['normalized_headers'] as $name => $lines) {
-                $headers[$name] = array_map(
-                    static fn(string $line): string => substr($line, strlen($name) + 2),
-                    $lines
-                );
-            }
-
-            $this->request = ['url' => $url, 'headers' => $headers];
-
-            return new MockResponse('', ['http_code' => 204]);
-        });
     }
 }
