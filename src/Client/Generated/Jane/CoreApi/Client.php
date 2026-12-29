@@ -122,6 +122,40 @@ class Client extends \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Runtime\Clien
         return $this->executeEndpoint(new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Endpoint\GetDropOffPoints($queryParameters, $headerParameters, $accept));
     }
     /**
+     * Get a prepared PDF
+     *
+     * Download a PDF that the API prepares in the background, such as a PDF with shipment labels.
+     *
+     * To prepare shipment labels, call `GET /shipment_labels/{ids}` with the `Accept` header
+     * `application/vnd.shipment_label_link+json`. The `data.pdf.url` field in that response contains the path of this
+     * endpoint with the `hash` filled in, such as `/pdfs/461efc8b5c7e71dbd0c39a25067bda9455b0ca5a`.
+     *
+     * The response body of this endpoint is the binary content of the PDF file.
+     *
+     * This endpoint returns `HTTP 404 Not Found` until the PDF is ready. After that, you can download the PDF for one
+     * hour. If the preparation fails, this endpoint returns `HTTP 500 Internal Server Error` with the reason in the
+     * `error` field. Some failures are not reported and keep returning `HTTP 404 Not Found`, so limit how long you wait.
+     *
+     * @param string $hash The hash that identifies the PDF. It is the last part of the `url` that you get when you request the PDF.
+     * @param array{
+     *    "User-Agent"?: string, //To give us insight into where requests come from and API documentation usage, you should send a `User-Agent` header with all your requests. This header should include information about your integration, the CMS/platform and the backend you are using.
+     * } $headerParameters
+     * @param array $accept Accept content header application/pdf|application/json|application/problem+json
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetPdfByHashPaymentRequiredException
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetPdfByHashNotFoundException
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetPdfByHashNotAcceptableException
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetPdfByHashInternalServerErrorException
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetPdfByHashClientErrorException
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\GetPdfByHashServerErrorException
+     * @throws \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Exception\BadResponseException
+     *
+     * @return string
+     */
+    public function getPdfByHash(string $hash, array $headerParameters = [], array $accept = [])
+    {
+        return $this->executeEndpoint(new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Endpoint\GetPdfByHash($hash, $headerParameters, $accept));
+    }
+    /**
      * Get Pickup Locations
      * @param array{
      *    "cc"?: string, //The country code for which to fetch the delivery options.

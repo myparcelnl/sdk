@@ -18,6 +18,16 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
     use ValidatorTrait;
     protected $normalizers = [
         
+        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesPdfPaymentRequired::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesPdfPaymentRequiredNormalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesPdfPaymentRequiredData::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesPdfPaymentRequiredDataNormalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\BillingDefsPaymentData::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\BillingDefsPaymentDataNormalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\BillingDefsPaymentDataInvoices::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\BillingDefsPaymentDataInvoicesNormalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonDefsPrice::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonDefsPriceNormalizer::class,
+        
         \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesUserErrorNotFound::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonResponsesUserErrorNotFoundNormalizer::class,
         
         \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesUserErrorNotFoundErrorsItem::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonResponsesUserErrorNotFoundErrorsItemNormalizer::class,
@@ -29,6 +39,16 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesProblem::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonResponsesProblemNormalizer::class,
         
         \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesProblemErrorsItem::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonResponsesProblemErrorsItemNormalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesUserErrorInvalidAcceptHeader::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonResponsesUserErrorInvalidAcceptHeaderNormalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesUserErrorInvalidAcceptHeaderErrorsItem::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonResponsesUserErrorInvalidAcceptHeaderErrorsItemNormalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesPdfServerError::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesPdfServerErrorNormalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesSystemError::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonResponsesSystemErrorNormalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonErrorSystem::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonErrorSystemNormalizer::class,
         
         \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesPutShipmentsV12::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesPutShipmentsV12Normalizer::class,
         
@@ -108,12 +128,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\BillingDefsShipmentDataItem::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\BillingDefsShipmentDataItemNormalizer::class,
         
-        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\BillingDefsPaymentData::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\BillingDefsPaymentDataNormalizer::class,
-        
-        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\BillingDefsPaymentDataInvoices::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\BillingDefsPaymentDataInvoicesNormalizer::class,
-        
-        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonDefsPrice::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonDefsPriceNormalizer::class,
-        
         \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\AccountResponsesAccounts::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\AccountResponsesAccountsNormalizer::class,
         
         \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\AccountResponsesAccountsData::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\AccountResponsesAccountsDataNormalizer::class,
@@ -137,26 +151,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\AccountDefsShop::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\AccountDefsShopNormalizer::class,
         
         \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\AccountDefsShopFeatures::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\AccountDefsShopFeaturesNormalizer::class,
-        
-        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShopResponseBilling::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseBillingNormalizer::class,
-        
-        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShopResponseBillingAddress::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseBillingAddressNormalizer::class,
-        
-        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShopResponseReturn::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseReturnNormalizer::class,
-        
-        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShopResponseReturnAddress::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseReturnAddressNormalizer::class,
-        
-        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShopResponseReturnContribution::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseReturnContributionNormalizer::class,
-        
-        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShopResponseTracktrace::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseTracktraceNormalizer::class,
-        
-        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShopResponseGeneralSettings::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseGeneralSettingsNormalizer::class,
-        
-        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShopResponseGeneralSettingsUpsExpressSaverConsent::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseGeneralSettingsUpsExpressSaverConsentNormalizer::class,
-        
-        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShopResponseDeliveryAddress::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseDeliveryAddressNormalizer::class,
-        
-        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShopResponseBranding::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseBrandingNormalizer::class,
         
         \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShopReturnReasonSettingsPropertiesReturnReasonSettings::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopReturnReasonSettingsPropertiesReturnReasonSettingsNormalizer::class,
         
@@ -273,10 +267,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesShipmentLabels::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesShipmentLabelsNormalizer::class,
         
         \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesShipmentIdsPropertiesDataPropertiesIdsItem::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesShipmentIdsPropertiesDataPropertiesIdsItemNormalizer::class,
-        
-        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonResponsesSystemError::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonResponsesSystemErrorNormalizer::class,
-        
-        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\CommonErrorSystem::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonErrorSystemNormalizer::class,
         
         \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\ShipmentResponsesShipments::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesShipmentsNormalizer::class,
         
@@ -672,6 +662,26 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefWebhookWebhookV10::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefWebhookWebhookV10Normalizer::class,
         
+        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShopResponseBilling::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseBillingNormalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShopResponseBillingAddress::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseBillingAddressNormalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShopResponseReturn::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseReturnNormalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShopResponseReturnAddress::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseReturnAddressNormalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShopResponseReturnContribution::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseReturnContributionNormalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShopResponseTracktrace::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseTracktraceNormalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShopResponseGeneralSettings::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseGeneralSettingsNormalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShopResponseGeneralSettingsUpsExpressSaverConsent::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseGeneralSettingsUpsExpressSaverConsentNormalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShopResponseDeliveryAddress::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseDeliveryAddressNormalizer::class,
+        
+        \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\RefShopResponseBranding::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseBrandingNormalizer::class,
+        
         \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\GetResponse200::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\GetResponse200Normalizer::class,
         
         \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Model\Url::class => \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\UrlNormalizer::class,
@@ -731,12 +741,22 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
     private function initNormalizer(string $normalizerClass)
     {
         $normalizer = match ($normalizerClass) {
+            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesPdfPaymentRequiredNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesPdfPaymentRequiredNormalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesPdfPaymentRequiredDataNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesPdfPaymentRequiredDataNormalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\BillingDefsPaymentDataNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\BillingDefsPaymentDataNormalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\BillingDefsPaymentDataInvoicesNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\BillingDefsPaymentDataInvoicesNormalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonDefsPriceNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonDefsPriceNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonResponsesUserErrorNotFoundNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonResponsesUserErrorNotFoundNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonResponsesUserErrorNotFoundErrorsItemNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonResponsesUserErrorNotFoundErrorsItemNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonResponsesUserErrorNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonResponsesUserErrorNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonErrorUserNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonErrorUserNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonResponsesProblemNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonResponsesProblemNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonResponsesProblemErrorsItemNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonResponsesProblemErrorsItemNormalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonResponsesUserErrorInvalidAcceptHeaderNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonResponsesUserErrorInvalidAcceptHeaderNormalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonResponsesUserErrorInvalidAcceptHeaderErrorsItemNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonResponsesUserErrorInvalidAcceptHeaderErrorsItemNormalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesPdfServerErrorNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesPdfServerErrorNormalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonResponsesSystemErrorNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonResponsesSystemErrorNormalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonErrorSystemNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonErrorSystemNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesPutShipmentsV12Normalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesPutShipmentsV12Normalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesPutShipmentsV12DataNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesPutShipmentsV12DataNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentDefsShipmentNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentDefsShipmentNormalizer(),
@@ -776,9 +796,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesBulkShipmentLabelsPaymentRequiredDataNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesBulkShipmentLabelsPaymentRequiredDataNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesBulkShipmentLabelsPaymentRequiredDataShipmentsNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesBulkShipmentLabelsPaymentRequiredDataShipmentsNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\BillingDefsShipmentDataItemNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\BillingDefsShipmentDataItemNormalizer(),
-            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\BillingDefsPaymentDataNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\BillingDefsPaymentDataNormalizer(),
-            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\BillingDefsPaymentDataInvoicesNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\BillingDefsPaymentDataInvoicesNormalizer(),
-            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonDefsPriceNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonDefsPriceNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\AccountResponsesAccountsNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\AccountResponsesAccountsNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\AccountResponsesAccountsDataNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\AccountResponsesAccountsDataNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\AccountDefsAccountNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\AccountDefsAccountNormalizer(),
@@ -791,16 +808,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\AccountDefsContactResponseNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\AccountDefsContactResponseNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\AccountDefsShopNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\AccountDefsShopNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\AccountDefsShopFeaturesNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\AccountDefsShopFeaturesNormalizer(),
-            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseBillingNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseBillingNormalizer(),
-            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseBillingAddressNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseBillingAddressNormalizer(),
-            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseReturnNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseReturnNormalizer(),
-            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseReturnAddressNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseReturnAddressNormalizer(),
-            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseReturnContributionNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseReturnContributionNormalizer(),
-            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseTracktraceNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseTracktraceNormalizer(),
-            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseGeneralSettingsNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseGeneralSettingsNormalizer(),
-            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseGeneralSettingsUpsExpressSaverConsentNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseGeneralSettingsUpsExpressSaverConsentNormalizer(),
-            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseDeliveryAddressNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseDeliveryAddressNormalizer(),
-            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseBrandingNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseBrandingNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopReturnReasonSettingsPropertiesReturnReasonSettingsNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopReturnReasonSettingsPropertiesReturnReasonSettingsNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopReturnReasonSettingsPropertiesReturnReasonSettingsReturnReasonsItemNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopReturnReasonSettingsPropertiesReturnReasonSettingsReturnReasonsItemNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\AccountDefsUserNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\AccountDefsUserNormalizer(),
@@ -859,8 +866,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesShipmentIdsDataIdsItemNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesShipmentIdsDataIdsItemNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesShipmentLabelsNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesShipmentLabelsNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesShipmentIdsPropertiesDataPropertiesIdsItemNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesShipmentIdsPropertiesDataPropertiesIdsItemNormalizer(),
-            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonResponsesSystemErrorNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonResponsesSystemErrorNormalizer(),
-            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonErrorSystemNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\CommonErrorSystemNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesShipmentsNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesShipmentsNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesShipmentsDataNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesShipmentsDataNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesTracktracesNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\ShipmentResponsesTracktracesNormalizer(),
@@ -1058,6 +1063,16 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\WebhooksPostWebhookSubscriptionsRequestV10Normalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\WebhooksPostWebhookSubscriptionsRequestV10Normalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\WebhooksPostWebhookSubscriptionsRequestV10DataNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\WebhooksPostWebhookSubscriptionsRequestV10DataNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefWebhookWebhookV10Normalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefWebhookWebhookV10Normalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseBillingNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseBillingNormalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseBillingAddressNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseBillingAddressNormalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseReturnNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseReturnNormalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseReturnAddressNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseReturnAddressNormalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseReturnContributionNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseReturnContributionNormalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseTracktraceNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseTracktraceNormalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseGeneralSettingsNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseGeneralSettingsNormalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseGeneralSettingsUpsExpressSaverConsentNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseGeneralSettingsUpsExpressSaverConsentNormalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseDeliveryAddressNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseDeliveryAddressNormalizer(),
+            \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseBrandingNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\RefShopResponseBrandingNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\GetResponse200Normalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\GetResponse200Normalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\UrlNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\UrlNormalizer(),
             \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\OpeningHoursNormalizer::class => new \MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Normalizer\OpeningHoursNormalizer(),
