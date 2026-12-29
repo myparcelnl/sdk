@@ -1,0 +1,29 @@
+name: 'Sync review status to Jira'
+
+on:
+  pull_request_review:
+    types:
+      - submitted
+
+  pull_request:
+    types:
+      - review_requested
+
+# One run at a time for each pull request. With `queue: max`, a new run does not cancel a run
+# that waits, such as the sync of a request for changes. GitHub does not guarantee their order.
+concurrency:
+  group: '${{ github.workflow }}-${{ github.event.pull_request.number }}'
+  queue: max
+
+jobs:
+  sync:
+    # A pull request from a fork gets no secrets, so it cannot reach Jira.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    # GITHUB_TOKEN only reads the permission of the reviewer, which needs no extra permissions.
+    permissions: {}
+    steps:
+      - uses: myparcelnl/actions/pr-jira-sync@v6
+        with:
+          webhook-url: ${{ secrets.JIRA_REVIEW_WEBHOOK_URL }}
+          webhook-token: ${{ secrets.JIRA_REVIEW_WEBHOOK_TOKEN }}
