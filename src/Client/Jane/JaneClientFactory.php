@@ -13,6 +13,8 @@ use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Authentication\BearerAuthentica
 use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Client as CoreApiClient;
 use MyParcelNL\Sdk\Client\Generated\Jane\IamApi\Authentication\JwtAuthentication as IamApiAuthentication;
 use MyParcelNL\Sdk\Client\Generated\Jane\IamApi\Client as IamApiClient;
+use MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Authentication\JwtAuthentication as PrintingApiAuthentication;
+use MyParcelNL\Sdk\Client\Generated\Jane\PrintingApi\Client as PrintingApiClient;
 use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
@@ -37,6 +39,11 @@ final class JaneClientFactory
      * The address API host from the spec.
      */
     public const ADDRESS_API_HOST = 'https://address.api.myparcel.nl';
+
+    /**
+     * The Direct Printing API host from the spec.
+     */
+    public const PRINTING_API_HOST = 'https://printing.api.myparcel.nl';
 
     /**
      * Idle timeout in seconds of the HTTP client that this factory creates: a request stops when no
@@ -130,6 +137,36 @@ final class JaneClientFactory
             httpClient: self::createHttpClient(
                 $host ?: self::ADDRESS_API_HOST,
                 new AddressApiAuthentication(base64_encode($apiKey)),
+                $userAgent,
+                $headers,
+                $httpClient
+            ),
+            applyServerPlugins: false
+        );
+    }
+
+    /**
+     * Create a Direct Printing API client.
+     *
+     * The Direct Printing API accepts the base64-encoded API key as a bearer token.
+     *
+     * @param string                   $apiKey     The API key as the Backoffice shows it. This method encodes it.
+     * @param string|null              $host       Overrides the Direct Printing API host. An empty string uses the default.
+     * @param string|null              $userAgent  Sent as the User-Agent on every request.
+     * @param array<string, string>    $headers    Sent on every request.
+     * @param HttpClientInterface|null $httpClient Sends the requests, with its own options such as the timeout.
+     */
+    public static function printingApi(
+        string $apiKey,
+        ?string $host = null,
+        ?string $userAgent = null,
+        array $headers = [],
+        ?HttpClientInterface $httpClient = null
+    ): PrintingApiClient {
+        return PrintingApiClient::create(
+            httpClient: self::createHttpClient(
+                $host ?: self::PRINTING_API_HOST,
+                new PrintingApiAuthentication(base64_encode($apiKey)),
                 $userAgent,
                 $headers,
                 $httpClient

@@ -103,6 +103,7 @@ Jane generates the following APIs:
 - EcommerceApi: Also called "Order v2". Manage e-commerce orders, and connect via oauth MyParcel Connect.
 - IamApi: Identify and access management via the iam microservice.
 - OrderApi: To be phased out. API is not actually consumed - only some types are used in our plugins, but these should move to the new EcommerceApi.
+- PrintingApi: Lists the printer groups for direct printing. The client has only `GET /printer-groups`.
 
 The configuration is in `.jane-openapi`. `openapi/specs/` holds the specs that are not hosted.
 
