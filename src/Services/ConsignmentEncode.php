@@ -345,12 +345,13 @@ class ConsignmentEncode
     private function encodeCdCountryItem(MyParcelCustomsItem $customsItem): array
     {
         return [
-            'description'    => $customsItem->getDescription(),
-            'amount'         => $customsItem->getAmount(),
-            'weight'         => $customsItem->getWeight(),
-            'classification' => $customsItem->getClassification(),
-            'country'        => $customsItem->getCountry(),
-            'item_value'     => $customsItem->getItemValue(),
+            'description'                => $customsItem->getDescription(),
+            'amount'                     => $customsItem->getAmount(),
+            'weight'                     => $customsItem->getWeight(),
+            'classification'             => $customsItem->getClassification(),
+            'country'                    => $customsItem->getCountry(),
+            'item_value'                 => $customsItem->getItemValue(),
+            'external_product_reference' => $customsItem->getExternalProductReference(),
         ];
     }
 
