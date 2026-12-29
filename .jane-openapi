@@ -1,7 +1,7 @@
 <?php
 
-// Jane config for all generated clients: the Core API, the private Core API, the IAM API, the Order
-// API and the e-commerce API.
+// Jane config for all generated clients: the Core API, the private Core API, the IAM API, the address
+// API, the Order API and the e-commerce API.
 // Jane applies the top-level options to every spec in 'mapping'. In a 'mapping' entry, Jane reads only
 // 'namespace', 'directory' and the endpoint options, such as 'whitelisted-paths'.
 // `Jane` stays in the namespace, so a client of another generator can live next to it later.
@@ -22,6 +22,10 @@ return [
         'https://iam.api.myparcel.nl/openapi.json' => [
             'namespace' => 'MyParcelNL\Sdk\Client\Generated\Jane\IamApi',
             'directory' => __DIR__ . '/src/Client/Generated/Jane/IamApi',
+        ],
+        'https://address.api.myparcel.nl/openapi.json' => [
+            'namespace' => 'MyParcelNL\Sdk\Client\Generated\Jane\AddressApi',
+            'directory' => __DIR__ . '/src/Client/Generated/Jane/AddressApi',
         ],
         // No SDK code uses the Order API. The PDK and the Magento plugin use some of its models.
         // Jane always generates the client too.

@@ -7,6 +7,8 @@ namespace MyParcelNL\Sdk\Client\Jane;
 use Jane\Component\OpenApiRuntime\Client\AuthenticationPlugin;
 use Jane\Component\OpenApiRuntime\Client\Plugin\AuthenticationRegistry;
 use Jane\Component\OpenApiRuntime\Client\Plugin\ServerUrlHttpClient;
+use MyParcelNL\Sdk\Client\Generated\Jane\AddressApi\Authentication\JwtAuthentication as AddressApiAuthentication;
+use MyParcelNL\Sdk\Client\Generated\Jane\AddressApi\Client as AddressApiClient;
 use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Authentication\BearerAuthentication as CoreApiAuthentication;
 use MyParcelNL\Sdk\Client\Generated\Jane\CoreApi\Client as CoreApiClient;
 use MyParcelNL\Sdk\Client\Generated\Jane\IamApi\Authentication\JwtAuthentication as IamApiAuthentication;
@@ -30,6 +32,11 @@ final class JaneClientFactory
      * The IAM API host from the spec.
      */
     public const IAM_API_HOST = 'https://iam.api.myparcel.nl';
+
+    /**
+     * The address API host from the spec.
+     */
+    public const ADDRESS_API_HOST = 'https://address.api.myparcel.nl';
 
     /**
      * Idle timeout in seconds of the HTTP client that this factory creates: a request stops when no
@@ -93,6 +100,36 @@ final class JaneClientFactory
             httpClient: self::createHttpClient(
                 $host ?: self::IAM_API_HOST,
                 new IamApiAuthentication(base64_encode($apiKey)),
+                $userAgent,
+                $headers,
+                $httpClient
+            ),
+            applyServerPlugins: false
+        );
+    }
+
+    /**
+     * Create an address API client.
+     *
+     * The address API accepts the base64-encoded API key as the bearer token of its `jwt` scheme.
+     *
+     * @param string                   $apiKey     The API key as the Backoffice shows it. This method encodes it.
+     * @param string|null              $host       Overrides the address API host. An empty string uses the default.
+     * @param string|null              $userAgent  Sent as the User-Agent on every request.
+     * @param array<string, string>    $headers    Sent on every request.
+     * @param HttpClientInterface|null $httpClient Sends the requests, with its own options such as the timeout.
+     */
+    public static function addressApi(
+        string $apiKey,
+        ?string $host = null,
+        ?string $userAgent = null,
+        array $headers = [],
+        ?HttpClientInterface $httpClient = null
+    ): AddressApiClient {
+        return AddressApiClient::create(
+            httpClient: self::createHttpClient(
+                $host ?: self::ADDRESS_API_HOST,
+                new AddressApiAuthentication(base64_encode($apiKey)),
                 $userAgent,
                 $headers,
                 $httpClient
